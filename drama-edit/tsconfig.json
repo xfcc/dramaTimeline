@@ -5,16 +5,14 @@
     "module": "ESNext",
     "skipLibCheck": true,
     "moduleResolution": "bundler",
+    "allowJs": true,
     "strict": true,
     "noEmit": true,
     "jsx": "react-jsx",
     "isolatedModules": true,
     "resolveJsonModule": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "paths": {
-      "@shared-validation": ["../admin/src/lib/validation.ts"]
-    }
+    "noUnusedParameters": true
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"]
 }

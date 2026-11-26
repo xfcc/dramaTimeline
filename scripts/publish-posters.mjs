@@ -35,6 +35,10 @@ function hasUncommittedChanges() {
 }
 
 const shouldPush = process.argv.includes("--push");
+if (shouldPush && gitOutput(["branch", "--show-current"]) !== "main") {
+  console.error("Poster publishing with --push requires the main branch.");
+  process.exit(1);
+}
 const messageArgIndex = process.argv.indexOf("--message");
 const customMessage =
   messageArgIndex >= 0 && process.argv[messageArgIndex + 1]
@@ -60,7 +64,7 @@ if (gitOutput(["diff", "--cached", "--name-only", "--", ...TARGETS]).length === 
   process.exit(0);
 }
 
-run("git", ["commit", "-m", commitMessage]);
+run("git", ["commit", "--only", "-m", commitMessage, "--", ...changedTargets]);
 console.log("Committed:", commitMessage);
 
 if (shouldPush) {

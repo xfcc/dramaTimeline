@@ -12,16 +12,15 @@
   },
   "dependencies": {
     "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "zod": "^3.24.2"
+    "react-dom": "19.2.3"
   },
   "devDependencies": {
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
-    "electron": "^34.2.0",
-    "electron-builder": "^25.1.8",
+    "electron": "44.11.6",
+    "electron-builder": "26.15.3",
     "typescript": "^5",
     "vite": "^6.0.11",
     "wait-on": "^8.0.1"
@@ -38,13 +37,20 @@
     ],
     "mac": {
       "category": "public.app-category.productivity",
-      "target": ["zip"]
+      "target": [
+        "zip"
+      ]
     },
     "win": {
-      "target": ["portable", "zip"]
+      "target": [
+        "portable",
+        "zip"
+      ]
     },
     "linux": {
-      "target": ["AppImage"]
+      "target": [
+        "AppImage"
+      ]
     }
   }
 }

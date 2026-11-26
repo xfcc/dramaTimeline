@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 
-import type { Drama, Dynasty, DynastyId } from "@/types";
-
-const DRAWER_WIDTH = 480;
+import type { Drama, Dynasty } from "@/types";
 
 function formatRatingCount(count: number | null) {
   if (count == null) return null;
@@ -25,24 +23,33 @@ function categoryLabel(category: Drama["category"]) {
 export function DetailDrawer({
   drama,
   dynasties,
+  trigger,
   onClose,
 }: {
   drama: Drama;
   dynasties: Dynasty[];
+  trigger: HTMLButtonElement;
   onClose: () => void;
 }) {
-  const dynastyMap = new Map<DynastyId, string>(
+  const dynastyMap = new Map<string, string>(
     dynasties.map((d) => [d.id, d.name]),
   );
   const dynastyName = dynastyMap.get(drama.dynasty_id) ?? "";
 
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const platforms = drama.platforms.filter((platform) => platform.url.trim());
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    closeRef.current?.focus();
+    return () => {
+      dialog.close();
+      trigger.focus({ preventScroll: true });
     };
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [onClose]);
+  }, [trigger]);
 
   const ratingText =
     drama.douban_rating == null
@@ -50,37 +57,36 @@ export function DetailDrawer({
       : `${drama.douban_rating.toFixed(1)}（${formatRatingCount(drama.douban_rating_count) ?? "—"}）`;
 
   return (
-    <>
-      {/* Backdrop */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
-        className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px]"
-        aria-hidden
-        onClick={onClose}
-      />
-
-      {/* Panel */}
-      <motion.aside
-        initial={{ x: DRAWER_WIDTH }}
-        animate={{ x: 0 }}
-        exit={{ x: DRAWER_WIDTH }}
-        transition={{ type: "spring", stiffness: 400, damping: 36 }}
-        className="fixed right-0 top-0 z-50 flex h-full w-full max-w-[min(100vw,480px)] flex-col border-l border-white/10 bg-[color:var(--bg-primary)] shadow-[-8px_0_32px_rgba(0,0,0,0.4)]"
-        style={{ width: DRAWER_WIDTH }}
-        role="dialog"
-        aria-modal
+      <dialog
+        ref={dialogRef}
+        className="detail-drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[480px] flex-col border-l border-white/10 bg-[color:var(--bg-primary)] text-[color:var(--fg-primary)] shadow-[-8px_0_32px_rgba(0,0,0,0.4)] open:flex backdrop:bg-black/50 backdrop:backdrop-blur-[2px]"
         aria-label={`剧集详情：${drama.title}`}
+        onCancel={(event) => {
+          event.preventDefault();
+          onClose();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) onClose();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "Tab") return;
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
+          const edge = event.shiftKey ? controls[controls.length - 1] : controls[0];
+          const next = event.shiftKey ? controls[0] : controls[controls.length - 1];
+          if (document.activeElement === next) {
+            event.preventDefault();
+            edge?.focus();
+          }
+        }}
       >
-        <div className="flex flex-1 flex-col overflow-y-auto">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain scroll-pt-20">
           {/* Close button */}
           <div className="sticky top-0 z-10 flex justify-end border-b border-white/8 bg-[color:var(--bg-primary)]/90 p-3 backdrop-blur-sm">
             <button
+              ref={closeRef}
               type="button"
               onClick={onClose}
-              className="rounded-lg p-2 text-[color:var(--fg-muted)] hover:bg-white/10 hover:text-[color:var(--fg-primary)]"
+              className="grid size-11 place-items-center rounded-lg text-[color:var(--fg-muted)] hover:bg-white/10 hover:text-[color:var(--fg-primary)] focus-visible:outline-2 focus-visible:outline-[color:var(--timeline-gold)]"
               aria-label="关闭"
             >
               <svg
@@ -103,16 +109,19 @@ export function DetailDrawer({
             {/* Poster 2:3 */}
             <div className="flex justify-center">
               <div
-                className="relative overflow-hidden rounded-lg bg-white/10"
+                className="relative max-w-full overflow-hidden rounded-lg bg-white/10"
                 style={{
                   width: 240,
                   aspectRatio: "2/3",
                 }}
               >
                 {drama.poster_url ? (
-                  <img
+                  <Image
                     src={drama.poster_url}
                     alt=""
+                    width={240}
+                    height={360}
+                    unoptimized
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -208,54 +217,28 @@ export function DetailDrawer({
             </div>
 
             {/* Platforms */}
-            <div>
-              <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
-                在哪看
-              </div>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {drama.platforms.length ? (
-                  drama.platforms.map((p) => (
+            {platforms.length > 0 && (
+              <div>
+                <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
+                  在哪看
+                </div>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {platforms.map((p) => (
                     <a
-                      key={`${drama.id}-${p.name}`}
+                      key={`${p.name}-${p.url}`}
                       href={p.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-[color:var(--fg-primary)] hover:bg-white/10"
+                      className="max-w-full rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-sm break-words text-[color:var(--fg-primary)] hover:bg-white/10"
                     >
                       {p.name}
                     </a>
-                  ))
-                ) : (
-                  <span className="text-sm text-[color:var(--fg-muted)]">—</span>
-                )}
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
-      </motion.aside>
-    </>
-  );
-}
-
-export function DetailDrawerPortal({
-  state,
-  dynasties,
-  onClose,
-}: {
-  state: { open: false } | { open: true; drama: Drama };
-  dynasties: Dynasty[];
-  onClose: () => void;
-}) {
-  return (
-    <AnimatePresence>
-      {state.open ? (
-        <DetailDrawer
-          key={state.drama.id}
-          drama={state.drama}
-          dynasties={dynasties}
-          onClose={onClose}
-        />
-      ) : null}
-    </AnimatePresence>
+      </dialog>
   );
 }

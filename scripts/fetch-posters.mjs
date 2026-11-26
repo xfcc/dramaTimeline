@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 import {
@@ -15,10 +16,11 @@ const DOUBAN_BASE = "https://www.douban.com";
 const DOUBAN_IMAGE_REFERER = "https://movie.douban.com/";
 const USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
-const ROOT_DIR = path.resolve(process.cwd(), "..");
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DRAMAS_PATH = path.join(ROOT_DIR, "data", "dramas.json");
 const POSTERS_DIR = path.join(ROOT_DIR, "public", "posters");
 const SIZES = POSTER_SIZES;
+const MIN_MATCH_SCORE = 35;
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -34,7 +36,7 @@ function parseArgs() {
     const arg = args[i];
     if (arg === "--limit") {
       const val = Number(args[i + 1]);
-      if (!Number.isFinite(val) || val <= 0) {
+      if (!Number.isSafeInteger(val) || val <= 0) {
         throw new Error("Invalid --limit value");
       }
       options.limit = val;
@@ -109,11 +111,13 @@ function scoreCandidate(drama, candidate) {
   const n1 = normalize(title);
   const n2 = normalize(candidate.name ?? "");
   const n3 = normalize(altTitle);
+  if (!n1) return 0;
   let score = 0;
 
   if (n1 === n2 || n1 === n3) score += 100;
-  if (n2.includes(n1) || n1.includes(n2)) score += 30;
-  if (n3.includes(n1) || n1.includes(n3)) score += 20;
+  if (n2 && (n2.includes(n1) || n1.includes(n2))) score += 30;
+  if (n3 && (n3.includes(n1) || n1.includes(n3))) score += 20;
+  if (!score) return 0;
 
   const year = Number(drama.release_year);
   const firstAir = candidate.first_air_date?.slice(0, 4);
@@ -124,8 +128,6 @@ function scoreCandidate(drama, candidate) {
     else if (diff <= 3) score += 8;
   }
 
-  if (candidate.poster_path) score += 15;
-  if (candidate.popularity) score += Math.min(10, candidate.popularity / 10);
   if (candidate.posterPath) score += 10;
   return score;
 }
@@ -167,15 +169,14 @@ function parseSearchCandidates(html) {
       ).trim(),
     );
     const dateText = (dateMatch?.[1] ?? "").replace(/<[^>]+>/g, "").trim();
-    const firstAirYear = Number(dateText.slice(0, 4));
+    const firstAirYear = extractYear(dateText);
 
     candidates.push({
       name: title,
       original_name: title,
-      first_air_date: Number.isFinite(firstAirYear)
+      first_air_date: firstAirYear
         ? `${firstAirYear}-01-01`
         : null,
-      popularity: 0,
       posterPath: posterMatch?.[1] ? absoluteUrl(posterMatch[1]) : null,
       detailUrl: absoluteUrl(urlPath),
     });
@@ -220,7 +221,6 @@ function parseDoubanSearchCandidates(html) {
       name: title,
       original_name: title,
       first_air_date: year ? `${year}-01-01` : null,
-      popularity: 0,
       posterPath:
         rawPosterUrl && isUsablePosterUrl(rawPosterUrl)
           ? normalizeDoubanPosterUrl(rawPosterUrl)
@@ -273,16 +273,17 @@ async function searchTmdbTv(drama) {
   if (!results.length) return null;
 
   const sorted = results
-    .filter((item) => item.posterPath)
     .map((item) => ({ item, score: scoreCandidate(drama, item) }))
+    .filter(({ score }) => score >= MIN_MATCH_SCORE)
     .sort((a, b) => b.score - a.score);
 
   const best = sorted[0]?.item ?? null;
   if (!best) return null;
-  if (!best.posterPath && best.detailUrl) {
-    best.posterPath = await extractPosterFromDetail(best.detailUrl);
-  }
-  return best;
+  if (best.posterPath) return best;
+  const posterPath = await extractPosterFromDetail(best.detailUrl);
+  return posterPath
+    ? { ...best, posterPath }
+    : sorted.find(({ item }) => item.posterPath)?.item ?? null;
 }
 
 async function searchDoubanMovie(drama) {
@@ -310,10 +311,12 @@ async function searchDoubanMovie(drama) {
   return sorted[0]?.item ?? null;
 }
 
-async function searchPosterCandidate(drama) {
+export async function searchPosterCandidate(drama) {
   try {
     const doubanMatch = await searchDoubanMovie(drama);
-    if (doubanMatch?.posterPath) return doubanMatch;
+    if (doubanMatch && scoreCandidate(drama, doubanMatch) >= MIN_MATCH_SCORE) {
+      return doubanMatch;
+    }
   } catch (err) {
     console.error(`fallback(tmdb): ${drama.title} (${err.message})`);
   }
@@ -414,16 +417,16 @@ async function pauseBetweenRequests(options) {
 async function main() {
   const options = parseArgs();
   const dramas = await readJson(DRAMAS_PATH);
-  await ensurePosterDirs();
 
   const targets = dramas.filter((d) => options.force || !d.poster_url);
   const picked = targets.slice(0, options.limit);
+  if (picked.length && !options.dryRun) await ensurePosterDirs();
 
   let updated = 0;
   let skipped = 0;
   let failed = 0;
 
-  for (const drama of picked) {
+  for (const [index, drama] of picked.entries()) {
     try {
       const match = await searchPosterCandidate(drama);
       if (!match?.posterPath) {
@@ -433,7 +436,7 @@ async function main() {
       }
 
       const score = scoreCandidate(drama, match);
-      if (score < 35) {
+      if (score < MIN_MATCH_SCORE) {
         skipped += 1;
         console.log(`skip(low score ${score.toFixed(1)}): ${drama.title}`);
         continue;
@@ -456,9 +459,9 @@ async function main() {
     } catch (err) {
       failed += 1;
       console.error(`failed: ${drama.title} (${err.message})`);
+    } finally {
+      if (index < picked.length - 1) await pauseBetweenRequests(options);
     }
-
-    await pauseBetweenRequests(options);
   }
 
   if (!options.dryRun && updated > 0) {
@@ -468,9 +471,12 @@ async function main() {
   console.log(
     `done. selected=${picked.length}, updated=${updated}, skipped=${skipped}, failed=${failed}, dryRun=${options.dryRun}`,
   );
+  if (failed) process.exitCode = 1;
 }
 
-main().catch((err) => {
-  console.error(err.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err.message);
+    process.exitCode = 1;
+  });
+}

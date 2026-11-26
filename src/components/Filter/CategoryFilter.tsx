@@ -1,6 +1,6 @@
 "use client";
 
-import type { CategoryFilterValue } from "@/hooks/useFilter";
+import type { DramaCategory } from "@/types";
 
 function OptionButton({
   label,
@@ -32,8 +32,8 @@ export function CategoryFilter({
   value,
   onChange,
 }: {
-  value: CategoryFilterValue;
-  onChange: (v: CategoryFilterValue) => void;
+  value: DramaCategory;
+  onChange: (v: DramaCategory) => void;
 }) {
   return (
     <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-2 py-1 backdrop-blur-md">
@@ -51,4 +51,3 @@ export function CategoryFilter({
     </div>
   );
 }
-

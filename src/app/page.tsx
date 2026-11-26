@@ -1,8 +1,8 @@
 import { Timeline } from "@/components/Timeline/Timeline";
-import { getDramas, getDynasties } from "@/lib/data";
+import { getContent } from "@/lib/data";
 
 export default async function Home() {
-  const [dynasties, dramas] = await Promise.all([getDynasties(), getDramas()]);
+  const { dynasties, dramas } = await getContent();
 
   return (
     <main className="min-h-screen w-full">

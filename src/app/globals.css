@@ -55,3 +55,7 @@ body {
   color: var(--fg-primary);
   font-family: var(--font-noto-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+
+body:has(.detail-drawer:modal) {
+  overflow: hidden;
+}

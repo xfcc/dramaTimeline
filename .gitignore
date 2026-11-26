@@ -33,6 +33,9 @@ huaxia-content-*.zip
 .turbo/
 .cache/
 
+# Retired admin app; ignored leftovers may include local credentials and build output
+/admin/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

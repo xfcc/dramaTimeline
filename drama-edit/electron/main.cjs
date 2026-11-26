@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain, dialog } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs/promises");
+const { writeDataFiles } = require("./data-files.cjs");
 
 const isDev = !app.isPackaged;
 
@@ -50,13 +51,8 @@ ipcMain.handle("read-data-files", async (_event, dirPath) => {
 
 ipcMain.handle(
   "write-data-files",
-  async (_event, dirPath, dynastiesJson, dramasJson) => {
-    const dynPath = path.join(dirPath, "dynasties.json");
-    const dramaPath = path.join(dirPath, "dramas.json");
-    await fs.writeFile(dynPath, dynastiesJson, "utf-8");
-    await fs.writeFile(dramaPath, dramasJson, "utf-8");
-    return { ok: true };
-  },
+  (_event, dirPath, dynastiesJson, dramasJson) =>
+    writeDataFiles(dirPath, dynastiesJson, dramasJson),
 );
 
 app.whenReady().then(() => {

@@ -1,41 +1,12 @@
 export type DramaCategory = "serious" | "romance";
 
-export type DynastyId =
-  | "springAndAutumnWarringStates"
-  | "qin"
-  | "chuHan"
-  | "han"
-  | "westernHan"
-  | "xin"
-  | "easternHan"
-  | "threeKingdoms"
-  | "wei"
-  | "shu"
-  | "wu"
-  | "jin"
-  | "northernAndSouthern"
-  | "sui"
-  | "tang"
-  | "fiveDynastiesTenKingdoms"
-  | "songLiaoXiaJin"
-  | "song"
-  | "northernSong"
-  | "southernSong"
-  | "liao"
-  | "westernXia"
-  | "jinDynasty"
-  | "yuan"
-  | "ming"
-  | "qing"
-  | "republicOfChina";
-
 export type Dynasty = {
-  id: DynastyId;
+  id: string;
   name: string;
   start_year: number;
   end_year: number;
   display_order: number;
-  parent_id: DynastyId | null;
+  parent_id: string | null;
   track: string;
   color: string;
 };
@@ -55,9 +26,10 @@ export type Drama = {
   release_year: number;
   story_start_year: number;
   story_end_year: number;
-  dynasty_id: DynastyId;
+  dynasty_id: string;
   historical_anchor: string;
   core_tension: string;
   poster_url: string | null;
+  thumbnail_url?: string;
   platforms: Platform[];
 };

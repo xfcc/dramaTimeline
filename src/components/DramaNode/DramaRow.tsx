@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 import type { Drama } from "@/types";
 
@@ -17,16 +18,17 @@ export function DramaCard({
   onClick,
 }: {
   drama: Drama;
-  onClick?: (drama: Drama) => void;
+  onClick: (drama: Drama, trigger: HTMLButtonElement) => void;
 }) {
   const rating = formatRating(drama.douban_rating);
+  const poster = drama.thumbnail_url ?? drama.poster_url;
 
   return (
     <motion.button
       type="button"
       whileHover={{ y: -4, scale: 1.02 }}
       transition={{ type: "spring", stiffness: 400, damping: 28 }}
-      onClick={() => onClick?.(drama)}
+      onClick={(event) => onClick(drama, event.currentTarget)}
       className="group flex w-[120px] flex-col text-left"
     >
       {/* Poster */}
@@ -34,10 +36,13 @@ export function DramaCard({
         className="relative overflow-hidden rounded-lg bg-white/8 shadow-[0_4px_16px_rgba(0,0,0,0.3)] transition-shadow group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
         style={{ width: POSTER_W, height: POSTER_H }}
       >
-        {drama.poster_url ? (
-          <img
-            src={drama.poster_url}
+        {poster ? (
+          <Image
+            src={poster}
             alt=""
+            width={POSTER_W}
+            height={POSTER_H}
+            unoptimized
             className="h-full w-full object-cover"
           />
         ) : (

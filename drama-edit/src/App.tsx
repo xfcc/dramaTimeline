@@ -1,10 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
-import { z } from "zod";
-
-import { dramaSchema, dynastySchema } from "@shared-validation";
-
-const dynastiesFileSchema = z.array(dynastySchema);
-const dramasFileSchema = z.array(dramaSchema);
+import { useCallback, useState } from "react";
+import { validateContent } from "../../shared/content.mjs";
 
 type Tab = "dynasties" | "dramas";
 
@@ -30,24 +25,7 @@ function validatePair(dynastiesJson: string, dramasJson: string): string | null 
     return "dramas.json：JSON 语法错误";
   }
 
-  const dynResult = dynastiesFileSchema.safeParse(dynParsed);
-  if (!dynResult.success) {
-    return `dynasties.json：${dynResult.error.issues[0]?.message ?? "校验失败"}`;
-  }
-
-  const dramResult = dramasFileSchema.safeParse(dramParsed);
-  if (!dramResult.success) {
-    return `dramas.json：${dramResult.error.issues[0]?.message ?? "校验失败"}`;
-  }
-
-  const dynastyIds = new Set(dynResult.data.map((d) => d.id));
-  for (const d of dramResult.data) {
-    if (!dynastyIds.has(d.dynasty_id)) {
-      return `dramas.json：剧集「${d.title}」的 dynasty_id「${d.dynasty_id}」在 dynasties.json 中不存在`;
-    }
-  }
-
-  return null;
+  return validateContent(dynParsed, dramParsed);
 }
 
 export function App() {
@@ -60,22 +38,25 @@ export function App() {
     text: string;
   } | null>(null);
   const [loading, setLoading] = useState(false);
+  const [saved, setSaved] = useState({ dynasties: "", dramas: "" });
+  const dirty = dynastiesJson !== saved.dynasties || dramasJson !== saved.dramas;
 
-  const api = useMemo(() => window.dramaEdit, []);
+  const api = window.dramaEdit;
 
   const openFolder = useCallback(async () => {
+    if (dirty && !window.confirm("切换文件夹会丢弃尚未保存的修改，继续吗？")) return;
     setMessage(null);
     setLoading(true);
     try {
       const dir = await api.selectDataDir();
-      if (!dir) {
-        setLoading(false);
-        return;
-      }
+      if (!dir) return;
       const { dynastiesJson: d, dramasJson: dr } = await api.readDataFiles(dir);
       setDataDir(dir);
-      setDynastiesJson(formatJsonLabel(d));
-      setDramasJson(formatJsonLabel(dr));
+      const dynasties = formatJsonLabel(d);
+      const dramas = formatJsonLabel(dr);
+      setDynastiesJson(dynasties);
+      setDramasJson(dramas);
+      setSaved({ dynasties, dramas });
       setMessage({ type: "ok", text: "已加载数据文件夹。" });
     } catch (e) {
       setMessage({
@@ -88,17 +69,16 @@ export function App() {
     } finally {
       setLoading(false);
     }
-  }, [api]);
+  }, [api, dirty]);
 
   const runValidate = useCallback(() => {
     setMessage(null);
     const err = validatePair(dynastiesJson, dramasJson);
     if (err) {
       setMessage({ type: "error", text: err });
-      return false;
+      return;
     }
     setMessage({ type: "ok", text: "校验通过，可以保存。" });
-    return true;
   }, [dynastiesJson, dramasJson]);
 
   const save = useCallback(async () => {
@@ -117,6 +97,7 @@ export function App() {
       const outDyn = `${JSON.stringify(JSON.parse(dynastiesJson), null, 2)}\n`;
       const outDr = `${JSON.stringify(JSON.parse(dramasJson), null, 2)}\n`;
       await api.writeDataFiles(dataDir, outDyn, outDr);
+      setSaved({ dynasties: dynastiesJson, dramas: dramasJson });
       setMessage({ type: "ok", text: "已保存到磁盘。" });
     } catch (e) {
       setMessage({
@@ -183,6 +164,7 @@ export function App() {
       <div className="editor-wrap">
         {tab === "dynasties" ? (
           <textarea
+            disabled={loading || !dataDir}
             spellCheck={false}
             value={dynastiesJson}
             onChange={(e) => onChangeDyn(e.target.value)}
@@ -190,6 +172,7 @@ export function App() {
           />
         ) : (
           <textarea
+            disabled={loading || !dataDir}
             spellCheck={false}
             value={dramasJson}
             onChange={(e) => onChangeDram(e.target.value)}
