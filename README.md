@@ -1,43 +1,23 @@
 # 华夏剧典
 
-以朝代为锚点的华语历史剧索引。前台把剧集按历史时期编排为纵向时间线，提供「严肃正剧 / 史事演义」筛选、海报卡片和详情抽屉。
+华夏剧典是一份按故事发生年代编排的华语历史剧索引，从春秋战国排到民国。想找某个时期的剧，可以先沿时间线找到那个朝代，再看看这些剧分别讲了哪一段。
 
-## 当前形态
+## 为什么做这份索引
 
-- 对外页面是 Next.js 静态导出，不依赖运行时后端。
-- `data/*.json` 是内容事实源，`public/posters/` 保存四档 WebP 海报。
-- `drama-edit/` 是本地 Electron 数据编辑器，负责 JSON 编辑与保存前校验。
-- 已退役的在线管理后台不再属于当前系统。
+同样是唐朝，《贞观之治》讲玄武门之变后的初唐，《长安十二时辰》把故事放在天宝三载的长安。两部剧都可以贴上「唐朝」的标签，故事却相隔近百年。知道各自讲的是哪一段，才方便顺着一部剧找到同一时期的其他作品，或者接着看这一时期的前因后果。
 
-## 本地开发
+## 现在能看什么
 
-要求 Node.js 20.9 或更高版本。
+目前收录 89 部剧。时间线按朝代分组，可在「严肃正剧」和「史事演义」之间切换。点开海报，可以查看剧情年代、历史锚点、核心冲突、首播年份、集数和已有的豆瓣评分。
 
-```bash
-npm install
-npm run dev
-```
+「历史锚点」标出作品借用了哪段历史背景。剧情与真实史实的关系，还需要结合具体作品和史料判断。
 
-常用检查：
+## 后续想往哪里做
 
-```bash
-npm test
-npm run lint
-npm run build
-```
+- **把年代标得更细。** 补充剧集与关键事件的对应关系和可追溯的参考资料。遇到跨朝代的故事或同时存在的政权，探索用跨度和并行时间线呈现。
+- **增加沿人物和事件找剧的入口。** 比如从玄武门之变出发，查有哪些作品从不同人物的视角讲过这件事。
+- **在可维护的前提下补充观看入口。** 播放链接会失效，平台也可能有地区限制。等有办法定期核对，再逐步补录。
 
-本地编辑器：
+## 项目资料
 
-```bash
-npm --prefix drama-edit install
-npm --prefix drama-edit run typecheck
-npm --prefix drama-edit run dev
-```
-
-## 项目导航
-
-- [项目知识库](docs/knowledge/index.md)
-- [当前产品边界](docs/knowledge/product/current-scope.md)
-- [系统架构](docs/knowledge/architecture/system.md)
-- [内容与发布流程](docs/knowledge/operations/content-release.md)
-- [2026-09-02 项目 Review](docs/knowledge/reviews/2026-09-02-project-review.md)
+[产品范围与收录情况](docs/knowledge/product/current-scope.md) · [项目知识库](docs/knowledge/index.md) · [内容维护与发布](docs/knowledge/operations/content-release.md)
