@@ -11,25 +11,15 @@ async (page) => {
     await page.goto(home);
     await page.reload();
     await page.waitForLoadState("networkidle");
-    const count = () => page.locator("[data-drama-id]:visible").count();
-    const serious = await page.locator("[data-drama-id].serious").count();
-    const romance = await page.locator("[data-drama-id].romance").count();
-    assert(serious && romance && await count() === serious + romance, "full catalog");
+    const cards = page.locator("[data-drama-id]");
+    const count = await cards.count();
+    assert(count > 0 && await page.locator("[data-drama-id]:visible").count() === count, "full timeline");
+    assert(!await page.locator("input, select, [aria-pressed], #unassigned").count(), "timeline controls");
+    assert(!/待考|笑傲江湖/.test(await page.locator("main").innerText()), "unassigned entry");
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth), "overflow");
-    await page.getByRole("combobox").selectOption("tang");
-    for (const [name, size] of [["严肃正剧",serious],["史事演义",romance]]) {
-      await page.getByRole("button", {name: new RegExp(name)}).click();
-      await page.waitForFunction(() => Math.abs(document.getElementById("tang").getBoundingClientRect().top - 128) < 2,
-        undefined, {timeout:2500});
-      assert(await count() === size, name);
-    }
-    await page.getByRole("searchbox").fill("唐朝诡事录");
-    await page.locator('[data-drama-id="tangchaoguishiluzhixixing"]').waitFor();
-    assert(await count() === await page.locator("[data-drama-id].romance")
-      .filter({ hasText: "唐朝诡事录" }).count(), "search within category");
-    await page.getByRole("searchbox").fill("没有这样的剧集");
-    assert(await count() === 0, "empty search");
-    await page.getByRole("searchbox").fill("唐朝诡事录");
+    await page.goto(home + "#q=missing&type=serious&drama=xiaoaojianghu");
+    await page.waitForFunction(() => !location.hash);
+    assert(!await page.getByRole("dialog").count() && await cards.count() === count, "old link");
     const card = page.locator('[data-drama-id="tangchaoguishilu"]');
     await card.click();
     const dialog = page.getByRole("dialog");

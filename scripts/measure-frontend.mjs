@@ -64,21 +64,7 @@ async function sample(page) {
     };
   });
   if (!result.lcp) throw new Error("No LCP sample");
-  async function taskTime(run) {
-    const start = await metrics();
-    await run();
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    return (await metrics()).TaskDuration - start.TaskDuration;
-  }
-  const search = await taskTime(async () => {
-    const input = page.getByRole("searchbox");
-    for (const term of ["唐", "唐朝", "唐朝诡事录", "唐朝", "唐", ""]) await input.fill(term);
-  });
-  const filter = await taskTime(async () => {
-    for (const label of ["严肃正剧", "史事演义", "全部"])
-      await page.getByRole("button", { name: new RegExp("^" + label) }).first().click();
-  });
-  return { ...result, cpu: initial.TaskDuration, layout: initial.LayoutDuration, search, filter };
+  return { ...result, cpu: initial.TaskDuration, layout: initial.LayoutDuration };
 }
 
 const browser = await chromium.launch({ channel: "chrome" });

@@ -1,12 +1,15 @@
 import { readFile, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildIndex } from "../shared/timeline.mjs";
 import { POSTER_SIZES } from "./poster-assets.mjs";
 
 // Next copies all of public/. Only publish live variants referenced by this catalog.
 const root = fileURLToPath(new URL("../out/posters/", import.meta.url));
 const dramas = JSON.parse(await readFile(new URL("../data/dramas.json", import.meta.url), "utf8"));
-const names = new Set(dramas.filter(d => d.poster_url).map(d => d.id + ".webp"));
+const dynasties = JSON.parse(await readFile(new URL("../data/dynasties.json", import.meta.url), "utf8"));
+const published = buildIndex(dynasties, dramas).flatMap(row => row.dramas);
+const names = new Set(published.filter(d => d.poster_url).map(d => d.id + ".webp"));
 const sizes = new Set(POSTER_SIZES.map(s => s.name));
 for (const entry of await readdir(root, { withFileTypes: true })) {
   const dir = join(root, entry.name);

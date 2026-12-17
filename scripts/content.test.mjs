@@ -30,9 +30,9 @@ test("catalog catches empty inputs, invalid links, unknown fields and invented d
   assert.ok(validateContent(dynasties, [{ ...dramas[0], time_basis: "fictional" }]));
 });
 
-test("each drama stays in its root theme once, with undated works last", () => {
+test("each assigned drama stays in its root theme once, with undated works last", () => {
   const rows = buildIndex(dynasties, dramas);
-  assert.deepEqual(rows.flatMap(r => r.dramas.map(d => d.id)).sort(), dramas.map(d => d.id).sort());
+  assert.deepEqual(rows.flatMap(r => r.dramas.map(d => d.id)).sort(), dramas.filter(d => d.dynasty_id !== "unassigned").map(d => d.id).sort());
   for (const row of rows) {
     for (const d of row.dramas) {
       let node = dynasties.find(n => n.id === d.dynasty_id);
@@ -57,11 +57,11 @@ test("sourced catalog separates known periods from dates", () => {
     if (d.story_start_year == null) assert.deepEqual(d.periods, []);
     assert.ok(!d.periods.some(name => ["架空世界", "朝代待考"].includes(name)));
   }
-  assert.equal(years(null, null, "unknown", "战国"), "战国 · 起止待考");
+  assert.equal(years(null, null, "unknown", "战国"), "战国");
   const byTitle = title => entries.find(d => d.title === title);
   assert.equal(byTitle("贞观之治").story_start_year, 620);
   assert.equal(byTitle("长征").story_end_year, 1935);
-  assert.equal(byTitle("笑傲江湖").dynasty_id, "unassigned");
+  assert.equal(byTitle("笑傲江湖"), undefined);
   assert.equal(byTitle("武林外传").dynasty_id, "ming");
 });
 
@@ -95,23 +95,12 @@ test("watch links require a matching provider, dated HTTPS entry and no duplicat
     assert.match(check([{ ...p, ...patch }]), /platforms/);
 });
 
-import { buildSearchIndex, filterRows } from "../shared/timeline.mjs";
-
-test("indexed search preserves era, period, anchor, category and empty-state semantics", () => {
-  const rows = buildIndex(dynasties, dramas);
-  const index = buildSearchIndex(rows);
-  assert.equal(filterRows(rows, index, "all", ""), rows);
-  for (const category of ["all", "serious", "romance"]) {
-    for (const term of ["", "唐", "唐朝诡事录", "乾隆", "玄武门", "不存在的剧名"]) {
-      const expected = rows.map(({ dynasty, dramas }) => ({
-        dynasty,
-        dramas: dramas.filter(d => (category === "all" || category === d.category) &&
-          [d.title, d.theme, dynasty.name, d.historical_anchor, d.story_period ?? "", ...d.periods]
-            .some(t => t.toLowerCase().includes(term))),
-      })).filter(row => !term || row.dramas.length);
-      assert.deepEqual(filterRows(rows, index, category, term), expected);
-    }
-  }
+test("only historical eras are published, even when an unassigned drama has dates", () => {
+  const rows = buildIndex(dynasties, [{ ...dramas[0], dynasty_id: "unassigned" }]);
+  assert.ok(rows.every(row => row.dynasty.start_year !== null && row.dramas.length === 0));
+  const [entry] = buildIndex(dynasties, [{ ...dramas[0], time_basis: "unknown",
+    story_start_year: null, story_end_year: null, story_period: undefined }]).flatMap(row => row.dramas);
+  assert.equal(entry.story_period, entry.theme);
 });
 
 test("rejects values that cannot be indexed and misleading dates or sources", () => {

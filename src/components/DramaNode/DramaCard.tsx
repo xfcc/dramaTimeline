@@ -9,12 +9,10 @@ export const DramaCard = memo(function DramaCard({
   drama,
   onClick,
   priority,
-  hidden,
 }: {
   drama: Drama;
   onClick: (drama: Drama, trigger: HTMLButtonElement) => void;
   priority: boolean;
-  hidden: boolean;
 }) {
   const poster = drama.thumbnail_url ?? drama.poster_url;
   return (
@@ -22,8 +20,7 @@ export const DramaCard = memo(function DramaCard({
       type="button"
       data-drama-id={drama.id}
       onClick={(event) => onClick(drama, event.currentTarget)}
-      hidden={hidden}
-      className={`drama-card ${drama.category}`}
+      className="drama-card"
     >
       <div className="card-poster">
         {poster ? (
