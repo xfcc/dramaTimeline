@@ -25,7 +25,8 @@ export type Drama = {
   douban_rating_count: number | null;
   episode_count: number;
   release_year: number;
-  endingEra: string;
+  mainEra: string;
+  main_period?: string;
   periods: string[];
   time_basis: "recorded" | "approximate" | "unknown";
   story_period?: string;

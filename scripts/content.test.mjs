@@ -30,7 +30,7 @@ test("catalog catches empty inputs, invalid links, unknown fields and invented d
   assert.ok(validateContent(dynasties, [{ ...dramas[0], time_basis: "fictional" }]));
 });
 
-test("each published drama appears once in its closing era, ordered by ending", () => {
+test("each published drama appears once in its main era, ordered by narrative focus", () => {
   const rows = buildIndex(dynasties, dramas);
   assert.deepEqual(rows.flatMap(r => r.dramas.map(d => d.id)).sort(), dramas.filter(d => d.dynasty_id !== "unassigned").map(d => d.id).sort());
   for (const row of rows) {
@@ -39,42 +39,43 @@ test("each published drama appears once in its closing era, ordered by ending", 
       while (node.parent_id) node = dynasties.find(n => n.id === node.parent_id);
       assert.equal(row.dynasty.id, node.id);
     }
-    const ends = row.dramas.map(d => d.story_end_year ?? d.period_end_year ??
-      dynasties.find(n => n.id === d.dynasty_id).end_year ?? Infinity);
-    assert.deepEqual(ends, [...ends].sort((a,b) => a-b));
+    const ranks = row.dramas.map(d => d.display_order);
+    assert.deepEqual(ranks, [...ranks].sort((a,b) => a-b));
   }
   assert.equal(years(744,744), "744年");
   assert.equal(years(-361,-338,"approximate"), "约 前361 – 前338年");
 });
 
-test("validate the ending, allowing earlier starts and overlapping eras", () => {
-  const drama = dramas.find(d => d.title === "大宅门");
+test("main era must intersect a dated story, but can exclude both endpoints", () => {
+  const drama = dramas.find(d => d.title === "三国演义");
   assert.equal(validateContent(dynasties, [drama]), null);
-  assert.match(validateContent(dynasties, [{ ...drama, dynasty_id: "qing" }]), /结局超出/);
-  assert.match(validateContent(dynasties, [{ ...dramas[0], period_end_year: 2026 }]), /结局超出/);
-  assert.ok(validateContent(dynasties, [{ ...drama, period_end_year: 1945 }]));
-  const earlier = { ...drama, id: "earlier", story_start_year: 1912, story_end_year: 1917 };
-  const period = { ...drama, id: "period", time_basis: "unknown", story_start_year: null,
-    story_end_year: null, story_period: "北洋时期", period_end_year: 1928 };
-  const entries = buildIndex(dynasties, [drama, period, earlier]).flatMap(r => r.dramas);
-  assert.deepEqual(entries.map(d => d.id), ["earlier", "period", drama.id]);
-  assert.equal(entries[1].story_end_year, null);
-  assert.deepEqual(entries[2].periods, ["清", "民国"]);
+  for (const dynasty_id of ["qin", "qing"])
+    assert.match(validateContent(dynasties, [{ ...drama, dynasty_id }]), /没有交集/);
+  assert.match(validateContent(dynasties, [{ ...drama, display_order: undefined }]), /display_order/);
+  assert.ok(validateContent(dynasties, [{ ...drama, period_end_year: 280 }]));
+  const entries = buildIndex(dynasties, [...dramas].reverse()).flatMap(r => r.dramas);
+  const index = title => entries.findIndex(d => d.title === title);
+  assert.ok(index("三国演义") < index("风起陇西"));
+  assert.ok(index("亮剑") < index("北平无战事"));
+  assert.deepEqual(entries[index("大宅门")].periods, ["清", "民国"]);
+  assert.equal(entries[index("如懿传")].main_period, "乾隆朝");
 });
 
-test("historical finales take precedence over opening, narration and modern framing", () => {
+test("cross-era narratives keep their full dates independently of their main setting", () => {
   const entries = buildIndex(dynasties, dramas).flatMap(row => row.dramas);
   for (const [title, era, end] of [
-    ["大秦赋", "秦", -221], ["楚汉传奇", "西汉", null],
-    ["三国演义", "两晋", 280], ["新三国", "曹魏", 251],
-    ["隋唐英雄传", "唐", null], ["隋唐演义", "唐", null],
-    ["太平年", "北宋", 978], ["步步惊心", "清", null],
-    ["延禧攻略", "清", null], ["走向共和", "民国", 1917],
-    ["闯关东", "民国", 1932], ["大宅门", "民国", 1937],
-    ["亮剑", "中华人民共和国", 1955],
+    ["大秦赋", "春秋战国", -221], ["寻秦记", "春秋战国", null],
+    ["楚汉传奇", "楚汉之争", null], ["汉刘邦", "楚汉之争", null],
+    ["三国演义", "三国", 280], ["新三国", "三国", 251],
+    ["大军师司马懿之军师联盟", "东汉", null], ["大军师司马懿之虎啸龙吟", "曹魏", null],
+    ["隋唐英雄传", "隋", null], ["隋唐演义", "隋", null],
+    ["太平年", "五代十国", 978], ["步步惊心", "清", null],
+    ["延禧攻略", "清", null], ["走向共和", "清", 1917],
+    ["闯关东", "民国", 1932], ["大宅门", "清", 1937],
+    ["亮剑", "民国", 1955],
   ]) {
     const drama = entries.find(d => d.title === title);
-    assert.equal(drama.endingEra, era, title);
+    assert.equal(drama.mainEra, era, title);
     assert.equal(drama.story_end_year, end, title);
   }
 });
@@ -130,7 +131,7 @@ test("only historical eras are published, even when an unassigned drama has date
   assert.ok(rows.every(row => row.dynasty.start_year !== null && row.dramas.length === 0));
   const [entry] = buildIndex(dynasties, [{ ...dramas[0], time_basis: "unknown",
     story_start_year: null, story_end_year: null, story_period: undefined }]).flatMap(row => row.dramas);
-  assert.equal(entry.story_period, entry.endingEra);
+  assert.equal(entry.story_period, entry.mainEra);
 });
 
 test("rejects values that cannot be indexed and misleading dates or sources", () => {

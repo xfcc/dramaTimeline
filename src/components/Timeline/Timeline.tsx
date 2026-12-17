@@ -78,7 +78,7 @@ export function Timeline({ rows }: { rows: Row[] }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 md:px-10 md:py-12">
       <h1 className="font-serif text-3xl tracking-wide">华夏剧典</h1>
-      <p className="mt-3 mb-2 text-sm text-[var(--fg-muted)]">按历史主线结束的年代排列，卡片标出故事跨度。</p>
+      <p className="mt-3 mb-2 text-sm text-[var(--fg-muted)]">按主要剧情所处的时代排列，卡片标出故事跨度。</p>
       <div role="group" aria-label="剧集类型" ref={toolbar}
         className="sticky top-0 z-20 mb-6 flex gap-1 border-b border-white/10 bg-[var(--bg-primary)] py-3">
         {(Object.keys(labels) as Filter[]).map(key => (

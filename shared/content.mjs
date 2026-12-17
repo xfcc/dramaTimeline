@@ -71,7 +71,8 @@ export const dramaSchema = z
     release_year: z.number().int().positive(),
     time_basis: z.enum(["recorded", "approximate", "unknown"]),
     story_period: text.optional(),
-    period_end_year: year.optional(),
+    main_period: text.optional(),
+    display_order: z.number().int().nonnegative().optional(),
     sources: z.array(link).min(1, "至少提供一条剧情来源"),
     rating_source: z.string().regex(/^https:\/\/movie\.douban\.com\/subject\/[1-9]\d*\/$/, "请填写豆瓣剧集条目链接").optional(),
     rating_date: checkedDate.optional(),
@@ -86,7 +87,7 @@ export const dramaSchema = z
       list => new Set(list.map(p => p.url)).size === list.length, "播放链接重复"
     ),
   })
-  .refine(d => (!d.story_period && d.period_end_year == null) || d.time_basis === "unknown", "仅在起止年份待考时填写时期")
+  .refine(d => !d.story_period || d.time_basis === "unknown", "仅在起止年份待考时填写时期")
   .refine(d => d.douban_rating === null
     ? d.douban_rating_count === null && !d.rating_source && !d.rating_date
     : Boolean(d.rating_source && d.rating_date), {
@@ -152,10 +153,12 @@ export function validateContent(dynasties, dramas) {
       return `dramas.json：剧集「${drama.title}」的 dynasty_id「${drama.dynasty_id}」不存在`;
     }
     const era = byId.get(drama.dynasty_id);
-    const end = drama.story_end_year ?? drama.period_end_year;
-    if (end != null && era.start_year != null &&
-        (end < era.start_year || (era.end_year != null && end > era.end_year))) {
-      return `dramas.json：剧集「${drama.title}」结局超出所属时段「${era.name}」`;
+    if (era.start_year == null) continue;
+    if (drama.display_order == null) return `dramas.json：剧集「${drama.title}」缺少主线排序 display_order`;
+    if (drama.story_start_year != null &&
+        (drama.story_end_year < era.start_year ||
+         (era.end_year != null && drama.story_start_year > era.end_year))) {
+      return `dramas.json：剧集「${drama.title}」剧情年代与所属时段「${era.name}」没有交集`;
     }
   }
   return null;

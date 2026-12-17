@@ -136,27 +136,27 @@ export function DetailDrawer({
               </p>
             </div>
 
-            {/* Historical ending */}
+            {/* Main setting */}
             <div>
               <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
-                主线结束时的年代
+                主要剧情背景
               </div>
               <p className="mt-1.5 text-sm text-[color:var(--fg-primary)]">
-                {drama.endingEra}
+                {drama.mainEra}{drama.main_period && ` · ${drama.main_period}`}
               </p>
             </div>
 
             {/* Timeline span */}
             <div>
               <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
-                剧情年代
+                故事跨度
               </div>
               <p className="mt-1.5 text-sm text-[color:var(--fg-primary)]">
                 {years(drama.story_start_year, drama.story_end_year, drama.time_basis, drama.story_period)}
               </p>
             </div>
 
-            {drama.periods.length > 0 && drama.periods.join() !== drama.endingEra && (
+            {drama.periods.length > 0 && drama.periods.join() !== drama.mainEra && (
               <p className="text-sm text-[var(--fg-muted)]">与剧情年代重叠的时段 · {drama.periods.join("、")}</p>
             )}
             {drama.sources && <div className="flex flex-wrap gap-3 text-sm">{drama.sources.map((url,i) =>

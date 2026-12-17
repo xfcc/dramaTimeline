@@ -18,12 +18,12 @@ async (page) => {
     assert(!/待考|笑傲江湖/.test(await page.locator("main").innerText()), "unassigned entry");
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth), "overflow");
     for (const [era, id] of [
-      ["threeKingdoms", "xinsanguo"], ["jin", "sanguoyanyi"], ["songLiaoXiaJin", "taipingnian"],
-      ["qing", "bubujingxin"], ["republicOfChina", "dazhaimeng"], ["prc", "liangjian"],
+      ["threeKingdoms", "xinsanguo"], ["threeKingdoms", "sanguoyanyi"], ["fiveDynastiesTenKingdoms", "taipingnian"],
+      ["qing", "bubujingxin"], ["qing", "dazhaimeng"], ["republicOfChina", "liangjian"],
     ]) assert(await page.locator(`#${era} [data-drama-id="${id}"]`).count() === 1, id);
     await page.locator('[data-drama-id="xinsanguo"]').click();
-    const ending = await page.getByRole("dialog").innerText();
-    assert(ending.includes("曹魏") && ending.includes("251年"), "historical ending");
+    const detail = await page.getByRole("dialog").innerText();
+    assert(detail.includes("三国鼎立") && detail.includes("251年"), "main setting and full span");
     await page.keyboard.press("Escape");
     const button = label => page.getByRole("button", { name: new RegExp("^" + label + " ") });
     const serious = Number((await button("正剧").innerText()).split(" ").at(-1));

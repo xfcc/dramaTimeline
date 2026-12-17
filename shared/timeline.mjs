@@ -5,7 +5,7 @@ export function years(start, end, basis, period = "") {
     (start === end ? "" : " – " + format(end)) + "年";
 }
 
-// Input is validated first. The final historical scene determines the era, including at disputed boundaries.
+// Input is validated first. An editorial choice places each story in its main era, independently of its span.
 export function buildIndex(dynasties, dramas) {
   const nodes = new Map(dynasties.map(d => [d.id, d]));
   const groups = new Map(dynasties.filter(d => !d.parent_id && d.start_year !== null)
@@ -18,14 +18,14 @@ export function buildIndex(dynasties, dramas) {
   }
   const periods = [...groups.values()].map(row => row.dynasty).filter(d => d.start_year != null);
   for (const drama of dramas) {
-    const endingEra = nodes.get(drama.dynasty_id);
-    const group = groups.get(root(endingEra));
-    if (!group || endingEra.start_year === null) continue;
+    const mainEra = nodes.get(drama.dynasty_id);
+    const group = groups.get(root(mainEra));
+    if (!group || mainEra.start_year === null) continue;
     const entry = { ...drama };
     delete entry.poster_source; // The browser only needs the local poster paths.
     group.dramas.push({
-      ...entry, endingEra: endingEra.name,
-      story_period: drama.story_period ?? endingEra.name,
+      ...entry, mainEra: mainEra.name,
+      story_period: drama.story_period ?? mainEra.name,
       periods: drama.story_start_year == null ? [] : periods
         .filter(p => (p.id === group.dynasty.id ||
           (p.start_year < drama.story_end_year && (p.end_year ?? Infinity) > drama.story_start_year)))
@@ -33,12 +33,8 @@ export function buildIndex(dynasties, dramas) {
       thumbnail_url: drama.poster_url?.replace("/medium/", "/thumb/") ?? null,
     });
   }
-  // A period's upper bound is a sorting aid only, never a claimed date.
-  const endOf = d => d.story_end_year ?? d.period_end_year ?? nodes.get(d.dynasty_id).end_year ?? Infinity;
   for (const row of groups.values()) {
-    row.dramas.sort((a,b) => endOf(a) - endOf(b)
-      || (a.story_start_year ?? Infinity) - (b.story_start_year ?? Infinity)
-      || a.release_year - b.release_year);
+    row.dramas.sort((a,b) => a.display_order - b.display_order || a.release_year - b.release_year);
   }
   return [...groups.values()];
 }

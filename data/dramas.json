@@ -10,6 +10,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 10,
+    "main_period": "春秋列国争霸",
     "historical_anchor": "从周幽王烽火戏诸侯到春秋列国争霸、吴越交锋",
     "core_tension": "礼崩乐坏中的王道与霸道之争",
     "poster_url": "/posters/medium/dongzhoulieguochunqiu.webp",
@@ -27,8 +29,7 @@
     ],
     "story_period": "西周末至春秋",
     "rating_source": "https://movie.douban.com/subject/2341884/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -476
+    "rating_date": "2026-12-17"
   },
   {
     "id": "dongzhoulieguozhanguo",
@@ -41,6 +42,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 60,
+    "main_period": "战国列国争雄",
     "historical_anchor": "从豫让刺赵襄子等列国故事讲到荆轲刺秦王",
     "core_tension": "合纵连横间的存亡博弈",
     "poster_url": "/posters/medium/dongzhoulieguozhanguo.webp",
@@ -59,8 +62,7 @@
     ],
     "story_period": "战国·至荆轲刺秦王",
     "rating_source": "https://movie.douban.com/subject/2972189/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -227
+    "rating_date": "2026-12-17"
   },
   {
     "id": "daqindiguozhiliebian",
@@ -73,6 +75,8 @@
     "story_start_year": -362,
     "story_end_year": -338,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 70,
+    "main_period": "商鞅变法",
     "historical_anchor": "秦魏少梁交战，秦孝公求贤，卫鞅在秦国推行变法",
     "core_tension": "一场以生命为赌注的制度革命",
     "poster_url": "/posters/medium/daqindiguozhiliebian.webp",
@@ -109,6 +113,8 @@
     "story_start_year": -338,
     "story_end_year": -307,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 90,
+    "main_period": "秦惠文王时期",
     "historical_anchor": "从商鞅身后秦国政局变化、六国合纵抗秦，讲到秦武王举鼎身亡",
     "core_tension": "国家博弈中的纵横捭阖",
     "poster_url": "/posters/medium/daqindiguozhizongheng.webp",
@@ -139,6 +145,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 20,
     "historical_anchor": "剧中屠岸贾构陷赵氏，程婴冒死保住赵氏孤儿",
     "core_tension": "复仇与正义在权力面前的艰难抉择",
     "poster_url": "/posters/medium/zhaoshigueran.webp",
@@ -155,8 +162,7 @@
     ],
     "story_period": "春秋·晋国",
     "rating_source": "https://movie.douban.com/subject/10527293/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -476
+    "rating_date": "2026-12-17"
   },
   {
     "id": "miyuezhuan",
@@ -169,6 +175,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 100,
     "historical_anchor": "芈月从楚国进入秦宫，成为秦宣太后",
     "core_tension": "从楚国公主到大秦太后的权谋人生",
     "poster_url": "/posters/medium/miyuezhuan.webp",
@@ -186,8 +193,7 @@
     ],
     "story_period": "战国·秦宣太后时期",
     "rating_source": "https://movie.douban.com/subject/21766654/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -265
+    "rating_date": "2026-12-17"
   },
   {
     "id": "daqindiguozhijueqi",
@@ -200,6 +206,8 @@
     "story_start_year": -306,
     "story_end_year": -251,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 110,
+    "main_period": "秦昭襄王时期",
     "historical_anchor": "以秦昭襄王在位时期为主轴，讲述嬴稷掌权、长平之战和秦取九鼎",
     "core_tension": "统一进程中的铁血与人性",
     "poster_url": "/posters/medium/daqindiguozhijueqi.webp",
@@ -230,7 +238,9 @@
     "release_year": 2020,
     "story_start_year": -259,
     "story_end_year": -221,
-    "dynasty_id": "qin",
+    "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 150,
+    "main_period": "战国末年，秦灭六国",
     "historical_anchor": "从邯郸之战与嬴政出生到秦灭六国、统一天下",
     "core_tension": "统一的代价：法与人、国与家的碰撞",
     "poster_url": "/posters/medium/daqinfu.webp",
@@ -260,7 +270,9 @@
     "release_year": 2012,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "westernHan",
+    "dynasty_id": "chuHan",
+    "display_order": 10,
+    "main_period": "刘邦与项羽争夺天下",
     "historical_anchor": "从秦末起兵、楚汉相争，讲到刘邦建立西汉后的晚年",
     "core_tension": "英雄竞逐：项羽与刘邦的时代分野",
     "poster_url": "/posters/medium/chuhanchuanqi.webp",
@@ -280,8 +292,7 @@
     ],
     "story_period": "秦末至汉初",
     "rating_source": "https://movie.douban.com/subject/6804373/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -195
+    "rating_date": "2026-12-17"
   },
   {
     "id": "dahantianzi",
@@ -294,6 +305,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "westernHan",
+    "display_order": 30,
     "historical_anchor": "青年刘彻走上皇位，面对宫廷内外的权力争夺",
     "core_tension": "少年天子的热血与宫廷暗流",
     "poster_url": "/posters/medium/dahantianzi.webp",
@@ -311,8 +323,7 @@
     ],
     "story_period": "西汉·武帝早年",
     "rating_source": "https://movie.douban.com/subject/2343687/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -87
+    "rating_date": "2026-12-17"
   },
   {
     "id": "hanwudadi",
@@ -325,6 +336,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "westernHan",
+    "display_order": 40,
+    "main_period": "汉武帝时期",
     "historical_anchor": "从景帝平定七国之乱讲到刘彻执政与汉匈交锋",
     "core_tension": "文治武功背后的帝王孤独",
     "poster_url": "/posters/medium/hanwudadi.webp",
@@ -341,8 +354,7 @@
     ],
     "story_period": "西汉·景帝至武帝",
     "rating_source": "https://movie.douban.com/subject/2411184/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -87
+    "rating_date": "2026-12-17"
   },
   {
     "id": "meirenxinji",
@@ -355,6 +367,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "westernHan",
+    "display_order": 20,
+    "main_period": "文景时期",
     "historical_anchor": "窦漪房从宫女走到太皇太后的位置，晚年见到入宫的卫子夫",
     "core_tension": "乱世美人以智慧在后宫中求生",
     "poster_url": "/posters/medium/meirenxinji.webp",
@@ -372,8 +386,7 @@
     ],
     "story_period": "西汉初年至武帝初年",
     "rating_source": "https://movie.douban.com/subject/3933008/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -87
+    "rating_date": "2026-12-17"
   },
   {
     "id": "sanguoyanyi",
@@ -385,7 +398,9 @@
     "release_year": 1994,
     "story_start_year": 184,
     "story_end_year": 280,
-    "dynasty_id": "jin",
+    "dynasty_id": "threeKingdoms",
+    "display_order": 10,
+    "main_period": "东汉末年群雄割据至三国鼎立",
     "historical_anchor": "黄巾起事背景下刘关张结义，魏蜀吴相争，最终三国归晋",
     "core_tension": "群雄逐鹿：权力、忠义与宿命的史诗",
     "poster_url": "/posters/medium/sanguoyanyi.webp",
@@ -415,7 +430,9 @@
     "release_year": 2010,
     "story_start_year": 189,
     "story_end_year": 251,
-    "dynasty_id": "wei",
+    "dynasty_id": "threeKingdoms",
+    "display_order": 20,
+    "main_period": "东汉末年群雄割据至三国鼎立",
     "historical_anchor": "从董卓入京讲到高平陵之变与司马懿去世，三国归晋由旁白交代",
     "core_tension": "乱世枭雄的权谋与悲歌",
     "poster_url": "/posters/medium/xinsanguo.webp",
@@ -448,7 +465,9 @@
     "release_year": 2017,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "wei",
+    "dynasty_id": "easternHan",
+    "display_order": 50,
+    "main_period": "曹操掌权与曹丕、曹植争储",
     "historical_anchor": "官渡之战前许都政争牵连司马家，司马懿后来辅佐曹丕",
     "core_tension": "乱世之中如何以隐忍换取生存空间",
     "poster_url": "/posters/medium/junshilianmeng.webp",
@@ -464,12 +483,12 @@
     "sources": [
       "https://ent.cctv.com/2017/06/23/ARTIxarTTvo8V4aA3n6Yri1v170623.shtml",
       "https://www.sohu.com/a/150071054_123753",
-      "https://www.tvmao.com/drama/YyoyIjA%3D"
+      "https://www.tvmao.com/drama/YyoyIjA%3D",
+      "https://www.tvmao.com/drama/YyoyIjA%3D/episode/8-26"
     ],
     "story_period": "东汉末至曹魏初年",
     "rating_source": "https://movie.douban.com/subject/26605881/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 226
+    "rating_date": "2026-12-17"
   },
   {
     "id": "huxiaolongyin",
@@ -482,6 +501,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "wei",
+    "display_order": 40,
     "historical_anchor": "曹叡继位后，司马懿对阵诸葛亮，又与曹爽争夺朝政，故事讲到司马懿晚年",
     "core_tension": "两个天才的宿命对决与权力的终极归宿",
     "poster_url": "/posters/medium/huxiaolongyin.webp",
@@ -502,8 +522,7 @@
     ],
     "story_period": "三国·曹魏",
     "rating_source": "https://movie.douban.com/subject/27087788/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 251
+    "rating_date": "2026-12-17"
   },
   {
     "id": "fengqilongxi",
@@ -516,6 +535,8 @@
     "story_start_year": 228,
     "story_end_year": 228,
     "dynasty_id": "threeKingdoms",
+    "display_order": 30,
+    "main_period": "诸葛亮北伐",
     "historical_anchor": "以诸葛亮第一次北伐失利至第二次北伐为主线，魏蜀暗战围绕泄密案展开",
     "core_tension": "谍影重重中的忠诚与背叛",
     "poster_url": "/posters/medium/fengqilongxi.webp",
@@ -546,6 +567,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernAndSouthern",
+    "display_order": 40,
     "historical_anchor": "北齐兰陵王高长恭在北齐与北周的纷争中与杨雪舞相恋",
     "core_tension": "战神的柔情与宿命",
     "poster_url": "/posters/medium/lanlingwang.webp",
@@ -563,8 +585,7 @@
     ],
     "story_period": "南北朝·北齐",
     "rating_source": "https://movie.douban.com/subject/10566582/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 577
+    "rating_date": "2026-12-17"
   },
   {
     "id": "suitangyingxiongzhuan",
@@ -576,7 +597,9 @@
     "release_year": 2003,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "tang",
+    "dynasty_id": "sui",
+    "display_order": 20,
+    "main_period": "隋末群雄与瓦岗起义",
     "historical_anchor": "秦琼等人从瓦岗起义走到唐初的玄武门之变",
     "core_tension": "乱世英雄的义与命",
     "poster_url": "/posters/medium/suitangyingxiongzhuan.webp",
@@ -591,12 +614,12 @@
     "sources": [
       "https://www.iqiyi.com/a_19rrj5onv5.html",
       "https://www.tvmao.com/drama/VyQ1/episode/13-40",
-      "https://qspfw.moe.gov.cn/html/seeworld/20220311/19351.html"
+      "https://qspfw.moe.gov.cn/html/seeworld/20220311/19351.html",
+      "https://ent.sina.com.cn/v/2003-06-06/1431153793.html"
     ],
     "story_period": "隋末至唐初",
     "rating_source": "https://movie.douban.com/subject/2364060/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 626
+    "rating_date": "2026-12-17"
   },
   {
     "id": "wuzetian",
@@ -609,6 +632,8 @@
     "story_start_year": 641,
     "story_end_year": 705,
     "dynasty_id": "tang",
+    "display_order": 40,
+    "main_period": "唐高宗朝至武周",
     "historical_anchor": "从贞观十五年的唐宫生活讲到武则天称帝与晚年",
     "core_tension": "一个女人如何颠覆千年帝制规则",
     "poster_url": "/posters/medium/wuzetian.webp",
@@ -638,6 +663,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "tang",
+    "display_order": 70,
     "historical_anchor": "武则天当政，狄仁杰追查突厥使团遇袭等案",
     "core_tension": "以探案守护正义与苍生",
     "poster_url": "/posters/medium/shentandirenjie.webp",
@@ -656,8 +682,7 @@
     ],
     "story_period": "武周",
     "rating_source": "https://movie.douban.com/subject/2995948/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 705
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhenguanzhizhi",
@@ -670,6 +695,8 @@
     "story_start_year": 620,
     "story_end_year": 649,
     "dynasty_id": "tang",
+    "display_order": 20,
+    "main_period": "贞观年间",
     "historical_anchor": "李世民东征洛阳，经历玄武门之变、贞观施政，直至病逝",
     "core_tension": "以制度与用人塑造盛世：权力如何被驯化",
     "poster_url": "/posters/medium/zhenguanzhizhi.webp",
@@ -699,6 +726,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "tang",
+    "display_order": 150,
     "historical_anchor": "沈珍珠与广平王李俶因安史之乱离散",
     "core_tension": "盛世崩塌中的爱情与家国",
     "poster_url": "/posters/medium/datangrongyao.webp",
@@ -716,8 +744,7 @@
     ],
     "story_period": "唐·安史之乱前后",
     "rating_source": "https://movie.douban.com/subject/24827545/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 763
+    "rating_date": "2026-12-17"
   },
   {
     "id": "changan12shichen",
@@ -730,6 +757,7 @@
     "story_start_year": 744,
     "story_end_year": 744,
     "dynasty_id": "tang",
+    "display_order": 130,
     "historical_anchor": "以天宝三载上元节为原型，张小敬在一天内追查长安危局",
     "core_tension": "一日之内的生死竞速：秩序与恐惧的对抗",
     "poster_url": "/posters/medium/changan12shichen.webp",
@@ -759,6 +787,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
+    "display_order": 30,
     "historical_anchor": "开封府包拯审理秦香莲等民间公案",
     "core_tension": "铁面无私背后的人情与法理",
     "poster_url": "/posters/medium/baoqingtian.webp",
@@ -776,8 +805,7 @@
     ],
     "story_period": "北宋·仁宗朝",
     "rating_source": "https://movie.douban.com/subject/2156704/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1063
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shuihuzhuan",
@@ -790,6 +818,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
+    "display_order": 70,
     "historical_anchor": "官府逼迫各路好汉聚义梁山，继而接受招安",
     "core_tension": "反抗与招安：草莽理想如何被体制吞噬",
     "poster_url": "/posters/medium/shuihuzhuan.webp",
@@ -806,8 +835,7 @@
     ],
     "story_period": "北宋·徽宗朝",
     "rating_source": "https://movie.douban.com/subject/3904560/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1126
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shaonianbaoqingtian",
@@ -820,6 +848,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
+    "display_order": 20,
     "historical_anchor": "青年包拯在庐州求学，卷入辽使来访引出的疑案",
     "core_tension": "探案背后的正邪较量",
     "poster_url": "/posters/medium/shaonianbaoqingtian.webp",
@@ -837,8 +866,7 @@
     ],
     "story_period": "北宋·仁宗朝",
     "rating_source": "https://movie.douban.com/subject/2157131/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1063
+    "rating_date": "2026-12-17"
   },
   {
     "id": "tianlongbabu",
@@ -851,6 +879,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
+    "display_order": 60,
     "historical_anchor": "宋、辽、西夏并立，乔峰的契丹身世使他陷入两难",
     "core_tension": "武侠世界中的身世之谜与家国大义",
     "poster_url": "/posters/medium/tianlongbabu.webp",
@@ -880,6 +909,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "southernSong",
+    "display_order": 100,
     "historical_anchor": "从牛家村郭杨两家的变故讲起，郭靖在蒙古与南宋之间作出选择",
     "core_tension": "侠之大者为国为民",
     "poster_url": "/posters/medium/shediaoyingxiongzhuan.webp",
@@ -897,8 +927,7 @@
     ],
     "story_period": "南宋·成吉思汗时期",
     "rating_source": "https://movie.douban.com/subject/2245704/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1227
+    "rating_date": "2026-12-17"
   },
   {
     "id": "dasongtixingguan",
@@ -911,6 +940,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "southernSong",
+    "display_order": 110,
     "historical_anchor": "以宋慈和《洗冤集录》为创作依据，讲述他检验尸伤、查办疑案的故事",
     "core_tension": "以法对抗权：真相如何穿透人情网",
     "poster_url": "/posters/medium/dasongtixingguan.webp",
@@ -940,6 +970,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "southernSong",
+    "display_order": 90,
+    "main_period": "南宋初年，岳飞抗金",
     "historical_anchor": "金兵南下、徽宗禅位，岳飞从军抗金，至南宋绍兴年间蒙冤入狱",
     "core_tension": "忠义与冤屈：一代名将的悲壮命运",
     "poster_url": "/posters/medium/jingzhongyuefei.webp",
@@ -958,8 +990,7 @@
     ],
     "story_period": "北宋末至南宋初",
     "rating_source": "https://movie.douban.com/subject/6539421/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1162
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhifouzhifou",
@@ -972,6 +1003,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
+    "display_order": 50,
     "historical_anchor": "以北宋士大夫家庭为原型，借盛明兰的婚姻和家事描写当时的社会生活",
     "core_tension": "宅门闺秀的成长与命运抗争",
     "poster_url": "/posters/medium/zhifouzhifou.webp",
@@ -1003,6 +1035,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
+    "display_order": 10,
     "historical_anchor": "赵盼儿、孙三娘、宋引章在东京开封合伙谋生",
     "core_tension": "底层女性的自我救赎与反击",
     "poster_url": "/posters/medium/menghualu.webp",
@@ -1020,8 +1053,7 @@
     ],
     "story_period": "北宋·约真宗年间",
     "rating_source": "https://movie.douban.com/subject/35231822/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1022
+    "rating_date": "2026-12-17"
   },
   {
     "id": "yitiantulongji",
@@ -1034,6 +1066,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "yuan",
+    "display_order": 10,
     "historical_anchor": "张无忌卷入倚天剑、屠龙刀之争，江湖纷争与反元起事交织",
     "core_tension": "江湖恩怨与反元复国的交织",
     "poster_url": "/posters/medium/yitiantulongji.webp",
@@ -1064,6 +1097,8 @@
     "story_start_year": 1162,
     "story_end_year": 1227,
     "dynasty_id": "mongol",
+    "display_order": 10,
+    "main_period": "蒙古诸部统一与西征",
     "historical_anchor": "铁木真统一蒙古诸部、建立大蒙古国，随后西征并在征战中去世",
     "core_tension": "草原霸主的崛起与征服的代价",
     "poster_url": "/posters/medium/chengjisihan.webp",
@@ -1129,6 +1164,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "ming",
+    "display_order": 10,
+    "main_period": "明朝建立与洪武年间",
     "historical_anchor": "朱元璋从乱世贫民投身反元起义，建立明朝",
     "core_tension": "底层逆袭者如何缔造与摧毁理想秩序",
     "poster_url": "/posters/medium/zhuyuanzhang.webp",
@@ -1145,8 +1182,7 @@
     ],
     "story_period": "元末明初",
     "rating_source": "https://movie.douban.com/subject/3055467/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1398
+    "rating_date": "2026-12-17"
   },
   {
     "id": "damingwangchao1566",
@@ -1159,6 +1195,8 @@
     "story_start_year": 1560,
     "story_end_year": 1566,
     "dynasty_id": "ming",
+    "display_order": 60,
+    "main_period": "嘉靖末年",
     "historical_anchor": "嘉靖末年朝廷财政吃紧，浙江改稻为桑，海瑞上疏",
     "core_tension": "嘉靖、严嵩、海瑞的三角权力绞杀",
     "poster_url": "/posters/medium/damingwangchao1566.webp",
@@ -1187,6 +1225,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "ming",
+    "display_order": 30,
+    "main_period": "永乐至景泰年间",
     "historical_anchor": "孙若微从靖难遗孤成为皇太后，经历土木之变与英宗复辟",
     "core_tension": "权力更迭下的宫廷生存与家国抉择",
     "poster_url": "/posters/medium/damingfenghua.webp",
@@ -1206,8 +1246,7 @@
     ],
     "story_period": "明·靖难之役至英宗复辟后",
     "rating_source": "https://movie.douban.com/subject/27094895/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1464
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shanheyueming",
@@ -1220,6 +1259,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "ming",
+    "display_order": 20,
+    "main_period": "洪武年间至靖难之役",
     "historical_anchor": "朱棣从少年随军征战到登基，开创永乐局面",
     "core_tension": "从开国到靖难：皇权与亲情的撕裂",
     "poster_url": "/posters/medium/shanheyueming.webp",
@@ -1238,8 +1279,7 @@
     ],
     "story_period": "明·洪武至永乐",
     "rating_source": "https://movie.douban.com/subject/30122636/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1424
+    "rating_date": "2026-12-17"
   },
   {
     "id": "xishuoqianlong",
@@ -1252,6 +1292,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 150,
     "historical_anchor": "乾隆三次微服出巡，查办贪腐并卷入民间情事",
     "core_tension": "帝王微服下的江湖传奇与情感纠葛",
     "poster_url": "/posters/medium/xishuoqianlong.webp",
@@ -1269,8 +1310,7 @@
     ],
     "story_period": "清·乾隆朝",
     "rating_source": "https://movie.douban.com/subject/2154868/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1795
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zaixiangliuluoguo",
@@ -1283,6 +1323,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 170,
+    "main_period": "乾隆朝",
     "historical_anchor": "刘墉在乾隆朝与和珅斗智，嘉庆四年太上皇去世，和珅被捕",
     "core_tension": "智慧与权谋的喜剧对决",
     "poster_url": "/posters/medium/zaixiangliuluoguo.webp",
@@ -1300,8 +1342,7 @@
     ],
     "story_period": "清·乾隆至嘉庆四年",
     "rating_source": "https://movie.douban.com/subject/2239286/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1799
+    "rating_date": "2026-12-17"
   },
   {
     "id": "huanzhugegeI",
@@ -1314,6 +1355,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 140,
     "historical_anchor": "紫薇托小燕子向乾隆传信，围场认亲错位引出宫廷风波",
     "core_tension": "皇家认亲闹剧中的真情与荒诞",
     "poster_url": "/posters/medium/huanzhugegeI.webp",
@@ -1331,8 +1373,7 @@
     ],
     "story_period": "清·乾隆朝",
     "rating_source": "https://movie.douban.com/subject/1786739/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1795
+    "rating_date": "2026-12-17"
   },
   {
     "id": "yongzhengwangchao",
@@ -1345,6 +1386,8 @@
     "story_start_year": 1707,
     "story_end_year": 1735,
     "dynasty_id": "qing",
+    "display_order": 90,
+    "main_period": "雍正朝新政",
     "historical_anchor": "从康熙四十六年黄河决口讲到胤禛夺嫡、推行新政与病逝",
     "core_tension": "改革者的铁腕与孤绝",
     "poster_url": "/posters/medium/yongzhengwangchao.webp",
@@ -1375,6 +1418,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 60,
     "historical_anchor": "康熙隐去身份查访民间冤案，惩办贪官",
     "core_tension": "帝王走入市井的传奇与荒诞",
     "poster_url": "/posters/medium/kangxiweifusifangji.webp",
@@ -1392,8 +1436,7 @@
     ],
     "story_period": "清·康熙朝",
     "rating_source": "https://movie.douban.com/subject/2252736/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1722
+    "rating_date": "2026-12-17"
   },
   {
     "id": "kangxiwangchao",
@@ -1406,6 +1449,8 @@
     "story_start_year": 1661,
     "story_end_year": 1722,
     "dynasty_id": "qing",
+    "display_order": 50,
+    "main_period": "康熙朝",
     "historical_anchor": "从顺治末年玄烨登基讲起，历经擒鳌拜、平三藩等大事",
     "core_tension": "少年天子在内忧外患中完成帝国整合",
     "poster_url": "/posters/medium/kangxiwangchao.webp",
@@ -1437,7 +1482,9 @@
     "release_year": 2001,
     "story_start_year": 1880,
     "story_end_year": 1937,
-    "dynasty_id": "republicOfChina",
+    "dynasty_id": "qing",
+    "display_order": 210,
+    "main_period": "晚清白家与百草厅的兴衰",
     "historical_anchor": "从光绪六年白詹两家结怨讲到北平沦陷，日军逼白景琦交出秘方",
     "core_tension": "家族命运与时代洪流的碰撞",
     "poster_url": "/posters/medium/dazhaimeng.webp",
@@ -1452,7 +1499,8 @@
     "sources": [
       "https://tvguide.cctv.com/tvguide/drama/dazhaimen/index.html",
       "https://tvguide.cctv.com/tvguide/drama/dazhaimen/more/dths_0417a.html",
-      "https://tv.cctv.com/2012/04/15/VIDE1355154824947632.shtml"
+      "https://tv.cctv.com/2012/04/15/VIDE1355154824947632.shtml",
+      "https://thetvdb.com/series/the-grand-mansion-gate/allseasons/official"
     ],
     "rating_source": "https://movie.douban.com/subject/2181930/",
     "rating_date": "2026-12-17"
@@ -1468,6 +1516,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 160,
     "historical_anchor": "纪晓岚与和珅围绕朝政和民间案件交锋",
     "core_tension": "亦庄亦谐的忠奸博弈",
     "poster_url": "/posters/medium/tiechitongyajixiaolan.webp",
@@ -1484,8 +1533,7 @@
     ],
     "story_period": "清·乾隆朝",
     "rating_source": "https://movie.douban.com/subject/2248757/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1795
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zouxianggonghe",
@@ -1497,7 +1545,9 @@
     "release_year": 2003,
     "story_start_year": 1890,
     "story_end_year": 1917,
-    "dynasty_id": "republicOfChina",
+    "dynasty_id": "qing",
+    "display_order": 230,
+    "main_period": "晚清变局与辛亥革命",
     "historical_anchor": "从晚清变局讲到民国初年的张勋复辟，立宪与革命两种道路交锋",
     "core_tension": "旧制度的挣扎与新秩序的阵痛",
     "poster_url": "/posters/medium/zouxianggonghe.webp",
@@ -1506,7 +1556,8 @@
     "sources": [
       "https://www.cctv.com/advertisement/content/20030306/44/index.html",
       "https://ent.sina.com.cn/v/2003-05-14/1410149542.html",
-      "https://www.cctv.cn/teleplay/special/zxgh/20030411/101387.shtml"
+      "https://www.cctv.cn/teleplay/special/zxgh/20030411/101387.shtml",
+      "https://www.cctv.com/teleplay/special/zxgh/20030408/100571.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/1441794/",
     "rating_date": "2026-12-17"
@@ -1522,6 +1573,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 240,
     "historical_anchor": "透过春儿和梁文秀的不同际遇看清廷维新与守旧之争",
     "core_tension": "末世帝国最后的挣扎与幻灭",
     "poster_url": "/posters/medium/cangqiongzhimao.webp",
@@ -1539,8 +1591,7 @@
     ],
     "story_period": "晚清·戊戌变法前后",
     "rating_source": "https://movie.douban.com/subject/4226460/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1908
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhenhuanzhuan",
@@ -1553,6 +1604,8 @@
     "story_start_year": 1722,
     "story_end_year": 1735,
     "dynasty_id": "qing",
+    "display_order": 100,
+    "main_period": "雍正朝",
     "historical_anchor": "雍正登基后甄嬛入宫，至弘历继位、甄嬛成为太后",
     "core_tension": "后宫权力游戏：情感与生存的零和博弈",
     "poster_url": "/posters/medium/zhenhuanzhuan.webp",
@@ -1584,6 +1637,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 70,
+    "main_period": "康熙末年九子夺嫡",
     "historical_anchor": "若曦卷入康熙诸子的储位之争，与四阿哥的纠葛延续到雍正朝",
     "core_tension": "穿越者在历史漩涡中的无力与抉择",
     "poster_url": "/posters/medium/bubujingxin.webp",
@@ -1603,8 +1658,7 @@
     ],
     "story_period": "清·康熙至雍正年间",
     "rating_source": "https://movie.douban.com/subject/5384548/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1735
+    "rating_date": "2026-12-17"
   },
   {
     "id": "yuchenglong",
@@ -1617,6 +1671,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 30,
+    "main_period": "康熙年间",
     "historical_anchor": "清初圈地风波牵动于家，于成龙步入仕途后整饬吏治",
     "core_tension": "一代廉吏在浊世中的坚守",
     "poster_url": "/posters/medium/yuchenglong.webp",
@@ -1634,8 +1690,7 @@
     ],
     "story_period": "清·顺治至康熙",
     "rating_source": "https://movie.douban.com/subject/26745143/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1722
+    "rating_date": "2026-12-17"
   },
   {
     "id": "nanianhuakaiyuezhenguan",
@@ -1648,6 +1703,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 220,
+    "main_period": "光绪年间",
     "historical_anchor": "周莹辗转进入泾阳商户，后来承担起吴家东院的生意",
     "core_tension": "女性在商场与家族中的突围",
     "poster_url": "/posters/medium/nanianhuakaiyuezhenguan.webp",
@@ -1665,8 +1722,7 @@
     ],
     "story_period": "清末·光绪年间",
     "rating_source": "https://movie.douban.com/subject/26801052/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1908
+    "rating_date": "2026-12-17"
   },
   {
     "id": "ruyizhuan",
@@ -1679,6 +1735,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 120,
+    "main_period": "乾隆朝",
     "historical_anchor": "青樱与弘历从少年相知到帝后离心，嘉庆四年，已是太上皇的弘历再看如懿的断发",
     "core_tension": "帝后之间从深情到决裂的悲剧",
     "poster_url": "/posters/medium/ruyizhuan.webp",
@@ -1698,8 +1756,7 @@
     ],
     "story_period": "清·雍正至嘉庆四年",
     "rating_source": "https://movie.douban.com/subject/25812730/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1799
+    "rating_date": "2026-12-17"
   },
   {
     "id": "yanxigonglue",
@@ -1712,6 +1769,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 130,
+    "main_period": "乾隆朝",
     "historical_anchor": "乾隆六年魏璎珞入宫查明姐姐死因，后来继后断发，璎珞受封皇贵妃",
     "core_tension": "宫女逆袭复仇的爽感叙事",
     "poster_url": "/posters/medium/yanxigonglue.webp",
@@ -1729,8 +1788,7 @@
     ],
     "rating_source": "https://movie.douban.com/subject/26999852/",
     "rating_date": "2026-12-17",
-    "story_period": "清·乾隆年间",
-    "period_end_year": 1795
+    "story_period": "清·乾隆年间"
   },
   {
     "id": "tianxiachanghe",
@@ -1743,6 +1801,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 40,
+    "main_period": "康熙年间治河",
     "historical_anchor": "黄河大水后靳辅与陈潢合力治河，康熙后来将陈潢的治河著述交给于振甲",
     "core_tension": "治水理想与官场现实的博弈",
     "poster_url": "/posters/medium/tianxiachanghe.webp",
@@ -1761,8 +1821,7 @@
     ],
     "story_period": "清·康熙年间",
     "rating_source": "https://movie.douban.com/subject/35517425/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1722
+    "rating_date": "2026-12-17"
   },
   {
     "id": "changzheng",
@@ -1775,6 +1834,8 @@
     "story_start_year": 1934,
     "story_end_year": 1935,
     "dynasty_id": "republicOfChina",
+    "display_order": 90,
+    "main_period": "中央红军长征",
     "historical_anchor": "中央红军从瑞金出发，经湘江、遵义和赤水，最终抵达陕北",
     "core_tension": "绝境中的信念与生死抉择",
     "poster_url": "/posters/medium/changzheng.webp",
@@ -1804,6 +1865,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "republicOfChina",
+    "display_order": 60,
+    "main_period": "民族染织业的兴衰",
     "historical_anchor": "陈寿亭从周村染坊学徒成长为山东印染业经营者",
     "core_tension": "实业救国理想在乱世中的起落",
     "poster_url": "/posters/medium/daranfang.webp",
@@ -1822,8 +1885,7 @@
     ],
     "story_period": "清末至民国",
     "rating_source": "https://movie.douban.com/subject/2248529/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1945
+    "rating_date": "2026-12-17"
   },
   {
     "id": "liangjian",
@@ -1835,7 +1897,9 @@
     "release_year": 2005,
     "story_start_year": 1937,
     "story_end_year": 1955,
-    "dynasty_id": "prc",
+    "dynasty_id": "republicOfChina",
+    "display_order": 130,
+    "main_period": "抗日战争与解放战争",
     "historical_anchor": "李云龙在晋西北抗日，经历解放战争，至1955年获授少将军衔",
     "core_tension": "军人的血性与时代的变迁",
     "poster_url": "/posters/medium/liangjian.webp",
@@ -1850,7 +1914,8 @@
     "time_basis": "approximate",
     "sources": [
       "https://tv.cctv.com/2012/12/03/VIDA1354512311612143.shtml",
-      "https://www.iqiyi.com/dianshiju/lj/fjjs.html"
+      "https://www.iqiyi.com/dianshiju/lj/fjjs.html",
+      "https://tv.cctv.com/v/v4/VIDERHJIsap7NLOUXDfjhItC130830.html"
     ],
     "rating_source": "https://movie.douban.com/subject/2254648/",
     "rating_date": "2026-12-17"
@@ -1866,6 +1931,8 @@
     "story_start_year": 1913,
     "story_end_year": 1918,
     "dynasty_id": "republicOfChina",
+    "display_order": 10,
+    "main_period": "民国初年，湖南一师求学时期",
     "historical_anchor": "毛泽东、蔡和森等人在湖南第一师范求学，探索救国道路",
     "core_tension": "少年意气与时代使命的碰撞",
     "poster_url": "/posters/medium/qiatongxueshaonian.webp",
@@ -1895,6 +1962,8 @@
     "story_start_year": 1904,
     "story_end_year": 1932,
     "dynasty_id": "republicOfChina",
+    "display_order": 40,
+    "main_period": "东北垦殖与经商",
     "historical_anchor": "朱开山一家从山东闯荡东北，哈尔滨沦陷后再度举家离开",
     "core_tension": "流离中的生存意志与家国情怀",
     "poster_url": "/posters/medium/chuangguandong.webp",
@@ -1914,7 +1983,8 @@
     "sources": [
       "https://news.cctv.com/xwlb/20080102/105961.shtml",
       "https://dianshiju.cctv.com/2012/10/23/VIDE1355983830036818.shtml",
-      "https://wlt.hlj.gov.cn/wlt/c114274/202508/c00_31864813.shtml"
+      "https://wlt.hlj.gov.cn/wlt/c114274/202508/c00_31864813.shtml",
+      "https://dianshiju.cctv.com/2012/10/16/VIDE1355934550037996.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/2373267/",
     "rating_date": "2026-12-17"
@@ -1930,6 +2000,8 @@
     "story_start_year": 1925,
     "story_end_year": 1949,
     "dynasty_id": "republicOfChina",
+    "display_order": 70,
+    "main_period": "国共合作、分裂与内战",
     "historical_anchor": "杨家兄妹经历国共合作、分裂与内战，上海解放后家人在父亲墓前祭扫",
     "core_tension": "兄弟分属两党的信仰抉择",
     "poster_url": "/posters/medium/renjianzhdaoshicangshang.webp",
@@ -1959,6 +2031,8 @@
     "story_start_year": 1945,
     "story_end_year": 1949,
     "dynasty_id": "republicOfChina",
+    "display_order": 160,
+    "main_period": "抗战胜利后的天津",
     "historical_anchor": "抗战末期余则成转入地下工作，天津解放前夕被带往台湾，随后接到与晚秋搭档的新任务",
     "core_tension": "潜伏者在信仰与生存间的极限博弈",
     "poster_url": "/posters/medium/qianfu.webp",
@@ -1991,6 +2065,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "republicOfChina",
+    "display_order": 110,
+    "main_period": "抗战时期的上海孤岛",
     "historical_anchor": "淞沪会战后徐天卷入上海地下斗争，战火延续至太平洋战争爆发",
     "core_tension": "乱世平民被卷入历史洪流的宿命",
     "poster_url": "/posters/medium/hongse.webp",
@@ -2008,8 +2084,7 @@
     ],
     "story_period": "民国·淞沪会战后至太平洋战争初期",
     "rating_source": "https://movie.douban.com/subject/25966028/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1945
+    "rating_date": "2026-12-17"
   },
   {
     "id": "beipingwuzhanshi",
@@ -2022,6 +2097,8 @@
     "story_start_year": 1948,
     "story_end_year": 1949,
     "dynasty_id": "republicOfChina",
+    "display_order": 170,
+    "main_period": "北平和平解放前夕",
     "historical_anchor": "北平经济危机中方孟敖执行秘密任务，故事止于北平和平解放",
     "core_tension": "大厦将倾时每个人的选择",
     "poster_url": "/posters/medium/beipingwuzhanshi.webp",
@@ -2051,6 +2128,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "republicOfChina",
+    "display_order": 140,
     "historical_anchor": "上海明家兄弟在汪伪、军统与地下组织之间执行秘密任务",
     "core_tension": "乱世中的信仰抉择与兄弟情义",
     "poster_url": "/posters/medium/weizhuangzhe.webp",
@@ -2068,8 +2146,7 @@
     ],
     "story_period": "抗战时期",
     "rating_source": "https://movie.douban.com/subject/25994712/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1945
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shaoshuai",
@@ -2082,6 +2159,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "republicOfChina",
+    "display_order": 50,
+    "main_period": "奉系军阀与东北易帜",
     "historical_anchor": "从张学良少年经历讲到西安事变，穿插晚年回忆",
     "core_tension": "少帅在历史漩涡中的抉择与遗憾",
     "poster_url": "/posters/medium/shaoshuai.webp",
@@ -2101,8 +2180,7 @@
     ],
     "story_period": "民国·张学良少年时期至西安事变",
     "rating_source": "https://movie.douban.com/subject/25986654/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1936
+    "rating_date": "2026-12-17"
   },
   {
     "id": "juexingniandai",
@@ -2115,6 +2193,8 @@
     "story_start_year": 1915,
     "story_end_year": 1921,
     "dynasty_id": "republicOfChina",
+    "display_order": 20,
+    "main_period": "新文化运动与五四运动",
     "historical_anchor": "从《青年杂志》创刊，经新文化运动和五四运动到中国共产党成立",
     "core_tension": "思想革命如何点燃一个时代",
     "poster_url": "/posters/medium/juexingniandai.webp",
@@ -2143,6 +2223,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "republicOfChina",
+    "display_order": 120,
+    "main_period": "长沙会战",
     "historical_anchor": "文夕大火与长沙会战改变了胡家人的命运，抗战胜利后湘湘与顾清明重回长沙",
     "core_tension": "战火下普通家庭在生存与家国之间的撕扯",
     "poster_url": "/posters/medium/zhanchangsha.webp",
@@ -2161,8 +2243,7 @@
     ],
     "story_period": "民国·文夕大火至抗战胜利",
     "rating_source": "https://movie.douban.com/subject/20258941/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1945
+    "rating_date": "2026-12-17"
   },
   {
     "id": "xunqinji",
@@ -2174,7 +2255,9 @@
     "release_year": 2001,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "qin",
+    "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 140,
+    "main_period": "战国末年，赵秦两国的王位之争",
     "historical_anchor": "项少龙在战国末年卷入秦国王位之争，嬴政后来下令抹去他的事迹",
     "core_tension": "现代人闯入战国末局并试图改写宿命",
     "poster_url": "/posters/medium/xunqinji.webp",
@@ -2206,7 +2289,9 @@
     "release_year": 2026,
     "story_start_year": 941,
     "story_end_year": 978,
-    "dynasty_id": "northernSong",
+    "dynasty_id": "fiveDynastiesTenKingdoms",
+    "display_order": 10,
+    "main_period": "吴越国与中原政权更替",
     "historical_anchor": "从吴越王钱元瓘去世、王室继位风波到钱弘俶纳土归宋",
     "core_tension": "面对北宋统一的局势，钱弘俶要在守住吴越王位和让百姓免于战火之间作出选择。",
     "poster_url": "/posters/medium/taipingnian.webp",
@@ -2228,7 +2313,8 @@
       "https://hznews.hangzhou.com.cn/wenti/content/2026-02/01/content_9171698.htm",
       "https://tv.cctv.com/2026/02/02/VIDEXlZtL2Ss4jUKz8ZhWVUx260202.shtml",
       "https://www.mgtv.com/h/701156.html",
-      "https://app7.rthk.hk/special/chinaseries830/swordsintoplowshares/epinfo.php"
+      "https://app7.rthk.hk/special/chinaseries830/swordsintoplowshares/epinfo.php",
+      "https://www.news.cn/ent/20260128/5763c0769d044538bbbe2ae3ba32b00c/c.html"
     ],
     "rating_source": "https://movie.douban.com/subject/36317421/",
     "rating_date": "2026-12-17"
@@ -2244,6 +2330,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 130,
+    "main_period": "战国末年，秦国王位之争",
     "historical_anchor": "吕不韦在邯郸结识秦国质子异人，参与秦国王位之争",
     "core_tension": "商贾入局后在权力与血脉间的豪赌",
     "poster_url": "/posters/medium/lvbuweichuanqi.webp",
@@ -2261,8 +2349,7 @@
     ],
     "story_period": "战国末年·秦王政时期",
     "rating_source": "https://movie.douban.com/subject/3018524/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -221
+    "rating_date": "2026-12-17"
   },
   {
     "id": "wulinwaizhuan",
@@ -2275,6 +2362,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "ming",
+    "display_order": 80,
     "historical_anchor": "以虚构的七侠镇为舞台，讲述同福客栈众人的市井生活",
     "core_tension": "江湖理想与现实烟火在嬉笑中反复碰撞",
     "poster_url": "/posters/medium/wulinwaizhuan.webp",
@@ -2291,8 +2379,7 @@
     ],
     "story_period": "明·约万历年间",
     "rating_source": "https://movie.douban.com/subject/3882715/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 1620
+    "rating_date": "2026-12-17"
   },
   {
     "id": "tangchaoguishilu",
@@ -2305,6 +2392,8 @@
     "story_start_year": 711,
     "story_end_year": 711,
     "dynasty_id": "tang",
+    "display_order": 90,
+    "main_period": "景云二年",
     "historical_anchor": "第一季以唐睿宗景云二年为背景，苏无名与卢凌风联手查案",
     "core_tension": "盛唐秩序下的暗流如何吞噬地方人心",
     "poster_url": "/posters/medium/tangchaoguishilu.webp",
@@ -2334,6 +2423,8 @@
     "story_start_year": 1589,
     "story_end_year": 1609,
     "dynasty_id": "ming",
+    "display_order": 70,
+    "main_period": "万历三十七年",
     "historical_anchor": "万历三十七年蠹县连环命案牵出二十年前陆宅大火，两条时间线交错",
     "core_tension": "旧案重启后，地方权力网络层层反噬真相",
     "poster_url": "/posters/medium/fanchengzhixia.webp",
@@ -2363,6 +2454,7 @@
     "story_start_year": -496,
     "story_end_year": -473,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 30,
     "historical_anchor": "从越王勾践即位、吴越交战到越军攻入吴都",
     "core_tension": "亡国之辱与复仇大业之间的人性消磨",
     "poster_url": "/posters/medium/woxinchangdan.webp",
@@ -2393,6 +2485,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 40,
     "historical_anchor": "吴越交战，勾践败后忍辱谋求复国",
     "core_tension": "君王意志与国运重建在漫长忍辱中较量",
     "poster_url": "/posters/medium/yuewanggoujian.webp",
@@ -2410,8 +2503,7 @@
     ],
     "story_period": "春秋末年",
     "rating_source": "https://movie.douban.com/subject/3012780/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -476
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhengbachuanqi",
@@ -2424,6 +2516,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 50,
     "historical_anchor": "越国战败后范蠡随勾践入吴，谋划复国",
     "core_tension": "霸业野心与家国责任在乱世里反复撕裂",
     "poster_url": "/posters/medium/zhengbachuanqi.webp",
@@ -2441,8 +2534,7 @@
     ],
     "story_period": "春秋末年",
     "rating_source": "https://movie.douban.com/subject/3113473/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -476
+    "rating_date": "2026-12-17"
   },
   {
     "id": "sunzibingfayusanshiliuji",
@@ -2455,6 +2547,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 80,
     "historical_anchor": "孙膑与庞涓斗智，马陵之战后孙膑辞别田忌",
     "core_tension": "战争谋略与政治伦理在实战中的冲突",
     "poster_url": "/posters/medium/sunzibingfayusanshiliuji.webp",
@@ -2467,8 +2560,7 @@
     ],
     "story_period": "战国·马陵之战前后",
     "rating_source": "https://movie.douban.com/subject/3145159/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -341
+    "rating_date": "2026-12-17"
   },
   {
     "id": "hufuchuanqi",
@@ -2481,6 +2573,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
+    "display_order": 120,
     "historical_anchor": "以战国四公子为背景，讲述信陵君与如姬窃符救赵的故事",
     "core_tension": "家国大义与儿女情长在虎符之争中并行",
     "poster_url": "/posters/medium/hufuchuanqi.webp",
@@ -2498,8 +2591,7 @@
     ],
     "story_period": "战国·信陵君时期",
     "rating_source": "https://movie.douban.com/subject/5948592/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -243
+    "rating_date": "2026-12-17"
   },
   {
     "id": "hanliubang",
@@ -2511,7 +2603,9 @@
     "release_year": 1998,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "westernHan",
+    "dynasty_id": "chuHan",
+    "display_order": 20,
+    "main_period": "刘邦起兵与楚汉相争",
     "historical_anchor": "刘邦起兵反秦，与项羽争夺天下，建立西汉",
     "core_tension": "草根领袖如何在群雄并起中夺得天下",
     "poster_url": "/posters/medium/hanliubang.webp",
@@ -2524,12 +2618,12 @@
     ],
     "time_basis": "unknown",
     "sources": [
-      "https://www.rmrb.zhouenlai.info/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%881946-2003%EF%BC%89/1999/05/1999-05-28.htm"
+      "https://www.rmrb.zhouenlai.info/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%881946-2003%EF%BC%89/1999/05/1999-05-28.htm",
+      "https://zh.wikipedia.org/wiki/%E6%B1%89%E5%88%98%E9%82%A6"
     ],
     "story_period": "秦末至西汉初",
     "rating_source": "https://movie.douban.com/subject/3757267/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -195
+    "rating_date": "2026-12-17"
   },
   {
     "id": "dafengge",
@@ -2542,6 +2636,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "westernHan",
+    "display_order": 10,
+    "main_period": "汉文帝时期",
     "historical_anchor": "汉文帝刘恒即位后，推行节俭、休养生息的治国方略",
     "core_tension": "开国秩序初定后的皇权与功臣博弈",
     "poster_url": "/posters/medium/dafengge.webp",
@@ -2559,8 +2655,7 @@
     ],
     "story_period": "西汉初年",
     "rating_source": "https://movie.douban.com/subject/7058611/",
-    "rating_date": "2026-12-17",
-    "period_end_year": -157
+    "rating_date": "2026-12-17"
   },
   {
     "id": "suitangyanyi",
@@ -2572,7 +2667,9 @@
     "release_year": 2013,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "tang",
+    "dynasty_id": "sui",
+    "display_order": 10,
+    "main_period": "隋末群雄与瓦岗起义",
     "historical_anchor": "秦琼等人从瓦岗走向唐营，随李世民攻下洛阳，接受封赏",
     "core_tension": "王朝崩解时个人义气与天下归属的抉择",
     "poster_url": "/posters/medium/suitangyanyi.webp",
@@ -2587,12 +2684,12 @@
     "sources": [
       "https://ent.sina.com.cn/v/2012-06-08/15523652807.shtml",
       "https://www.gsjn.gov.cn/zjjn/cjmr/art/2022/art_414aaa13d1e546f0a1f28312d0f7d978.html",
-      "https://www.tvmao.com/drama/Jy8cNGI%3D/episode/20-62"
+      "https://www.tvmao.com/drama/Jy8cNGI%3D/episode/20-62",
+      "https://www.iqiyi.com/a_19rrh7frc5.html"
     ],
     "story_period": "隋末至唐初",
     "rating_source": "https://movie.douban.com/subject/7062604/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 621
+    "rating_date": "2026-12-17"
   },
   {
     "id": "daminggongci",
@@ -2605,6 +2702,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "tang",
+    "display_order": 60,
+    "main_period": "唐高宗朝至武周",
     "historical_anchor": "从太平公主降生到她与李隆基的权力之争，贯穿唐与武周的皇位更替",
     "core_tension": "皇权深宫里的亲情、欲望与政治困局",
     "poster_url": "/posters/medium/daminggongci.webp",
@@ -2624,8 +2723,7 @@
     ],
     "story_period": "唐高宗至唐玄宗初年",
     "rating_source": "https://movie.douban.com/subject/2154859/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 713
+    "rating_date": "2026-12-17"
   },
   {
     "id": "wumeiniangchuanqi",
@@ -2638,6 +2736,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "tang",
+    "display_order": 50,
+    "main_period": "唐太宗、高宗时期至武周",
     "historical_anchor": "武如意从贞观年间入宫，历经称帝、神龙政变与李唐复位",
     "core_tension": "女性在帝国权力中心的自我塑造与代价",
     "poster_url": "/posters/medium/wumeiniangchuanqi.webp",
@@ -2657,8 +2757,7 @@
     ],
     "story_period": "唐贞观年间至神龙元年",
     "rating_source": "https://movie.douban.com/subject/6984046/",
-    "rating_date": "2026-12-17",
-    "period_end_year": 705
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shendiaoxialv1995",
@@ -2671,6 +2770,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "southernSong",
+    "display_order": 120,
     "historical_anchor": "蒙古攻宋，郭靖与黄蓉镇守襄阳",
     "core_tension": "杨过与小龙女的师徒之恋遭遇礼教阻力，襄阳又面临战事",
     "poster_url": "/posters/medium/shendiaoxialv1995.webp",
@@ -2703,6 +2803,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "republicOfChina",
+    "display_order": 100,
+    "main_period": "全面抗战前后的上海",
     "historical_anchor": "上海陆家姐妹在全面抗战中经历离散，抗战胜利后依萍在车站等候书桓",
     "core_tension": "依萍想报复父亲一家，却在与书桓的交往中动了真情",
     "poster_url": "/posters/medium/qingshenshenyumengmeng.webp",
@@ -2723,8 +2825,7 @@
     "story_period": "民国·七七事变前后至抗战胜利",
     "rating_source": "https://movie.douban.com/subject/1786742/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/vM52TSVNV3GV7Z6iKp8j97ILuPA.jpg",
-    "period_end_year": 1945
+    "poster_source": "https://image.tmdb.org/t/p/original/vM52TSVNV3GV7Z6iKp8j97ILuPA.jpg"
   },
   {
     "id": "xiaozhuangmishi",
@@ -2737,6 +2838,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 10,
+    "main_period": "清初皇位更替与顺治朝",
     "historical_anchor": "大玉儿嫁给皇太极，后来辅佐幼子福临",
     "core_tension": "大玉儿与多尔衮的感情如何经受皇位之争",
     "poster_url": "/posters/medium/xiaozhuangmishi.webp",
@@ -2754,8 +2857,7 @@
     "story_period": "明末至清初",
     "rating_source": "https://movie.douban.com/subject/2157146/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://bkimg.cdn.bcebos.com/pic/4610b912c8fcc3cec3fdfde52212c188d43f86948a94",
-    "period_end_year": 1722
+    "poster_source": "https://bkimg.cdn.bcebos.com/pic/4610b912c8fcc3cec3fdfde52212c188d43f86948a94"
   },
   {
     "id": "tianxialiangcang",
@@ -2768,6 +2870,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 110,
     "historical_anchor": "乾隆朝漕运与官仓积弊，灾民涌入杭州",
     "core_tension": "刘统勋等人追查亏空，地方官却急于遮掩粮荒",
     "poster_url": "/posters/medium/tianxialiangcang.webp",
@@ -2786,8 +2889,7 @@
     "story_period": "清·乾隆朝",
     "rating_source": "https://movie.douban.com/subject/2148681/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://m.media-amazon.com/images/M/MV5BY2ViNDQyYWItNzBjZS00NTUxLTk5ZTAtMjY2YTMyZTdhMDRmXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
-    "period_end_year": 1795
+    "poster_source": "https://m.media-amazon.com/images/M/MV5BY2ViNDQyYWItNzBjZS00NTUxLTk5ZTAtMjY2YTMyZTdhMDRmXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
   },
   {
     "id": "jinfenshijia",
@@ -2800,6 +2902,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "republicOfChina",
+    "display_order": 30,
     "historical_anchor": "北洋政府总理家庭的兴衰",
     "core_tension": "金燕西和冷清秋跨过门第结婚，却在婚后渐行渐远",
     "poster_url": "/posters/medium/jinfenshijia.webp",
@@ -2818,8 +2921,7 @@
     "story_period": "民国·北洋时期",
     "rating_source": "https://movie.douban.com/subject/2157130/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/83xeFuMDmtksLYiFBJdacASaZlm.jpg",
-    "period_end_year": 1928
+    "poster_source": "https://image.tmdb.org/t/p/original/83xeFuMDmtksLYiFBJdacASaZlm.jpg"
   },
   {
     "id": "jinzhiyunie",
@@ -2832,6 +2934,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 180,
     "historical_anchor": "嘉庆十五年，一批秀女入宫",
     "core_tension": "妃嫔争宠自保，旧日盟友也成了对手",
     "poster_url": "/posters/medium/jinzhiyunie.webp",
@@ -2850,8 +2953,7 @@
     "story_period": "清·嘉庆年间",
     "rating_source": "https://movie.douban.com/subject/1878360/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/w500/9zzD8jGmi9dXI4Y3GAGG1BkpPq7.jpg",
-    "period_end_year": 1820
+    "poster_source": "https://image.tmdb.org/t/p/w500/9zzD8jGmi9dXI4Y3GAGG1BkpPq7.jpg"
   },
   {
     "id": "qiaojiadayuan",
@@ -2864,6 +2966,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 190,
+    "main_period": "咸丰年间以来的晋商经营",
     "historical_anchor": "咸丰初年乔家商号陷入危机，乔致庸弃文从商",
     "core_tension": "救家业的责任与打通商路、汇路的志向",
     "poster_url": "/posters/medium/qiaojiadayuan.webp",
@@ -2896,6 +3000,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "republicOfChina",
+    "display_order": 150,
     "historical_anchor": "中国远征军滇缅作战，溃兵在禅达聚集",
     "core_tension": "龙文章要让只想活下去的散兵重新并肩作战",
     "poster_url": "/posters/medium/wodetuanzhangwodetuan.webp",
@@ -2915,8 +3020,7 @@
     "story_period": "抗日战争时期",
     "rating_source": "https://movie.douban.com/subject/2997325/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/F0ul1CM77L6NurBl9oDZxc93OY.jpg",
-    "period_end_year": 1945
+    "poster_source": "https://image.tmdb.org/t/p/original/F0ul1CM77L6NurBl9oDZxc93OY.jpg"
   },
   {
     "id": "luzhenchuanqi",
@@ -2929,6 +3033,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernAndSouthern",
+    "display_order": 30,
     "historical_anchor": "以北齐皇室争位为背景，虚构陆贞的女官生涯",
     "core_tension": "陆贞凭才干晋身，却卷入高湛的皇位之争",
     "poster_url": "/posters/medium/luzhenchuanqi.webp",
@@ -2947,8 +3052,7 @@
     "story_period": "南北朝·北齐",
     "rating_source": "https://movie.douban.com/subject/10484007/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/8E4s9Zog4OV2aPXYmAd7KLgGX9B.jpg",
-    "period_end_year": 577
+    "poster_source": "https://image.tmdb.org/t/p/original/8E4s9Zog4OV2aPXYmAd7KLgGX9B.jpg"
   },
   {
     "id": "nyuyimingfeizhuan",
@@ -2961,6 +3065,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "ming",
+    "display_order": 40,
+    "main_period": "土木堡之变与景泰年间",
     "historical_anchor": "以土木堡之变前后的明廷为背景，剧中英宗传位朱见深后出宫寻找谭允贤",
     "core_tension": "家族禁令和宫廷斗争阻碍允贤学医救人",
     "poster_url": "/posters/medium/nyuyimingfeizhuan.webp",
@@ -2980,8 +3086,7 @@
     "story_period": "明·英宗、代宗至宪宗即位前后",
     "rating_source": "https://movie.douban.com/subject/25817053/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/f7BB4bHpJWlLVOWlCuK9dOiMmLY.jpg",
-    "period_end_year": 1487
+    "poster_source": "https://image.tmdb.org/t/p/original/f7BB4bHpJWlLVOWlCuK9dOiMmLY.jpg"
   },
   {
     "id": "jinyizhixia",
@@ -2994,6 +3099,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "ming",
+    "display_order": 50,
     "historical_anchor": "嘉靖朝严氏父子当权，锦衣卫与六扇门追查官银案",
     "core_tension": "袁今夏与陆绎联手破案，旧案却牵出两家恩怨",
     "poster_url": "/posters/medium/jinyizhixia.webp",
@@ -3013,8 +3119,7 @@
     "story_period": "明·嘉靖年间",
     "rating_source": "https://movie.douban.com/subject/27107123/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://pimg.1px.tw/dalkichigo/1691699945-1209647611-g.jpg",
-    "period_end_year": 1566
+    "poster_source": "https://pimg.1px.tw/dalkichigo/1691699945-1209647611-g.jpg"
   },
   {
     "id": "qingpingle",
@@ -3027,6 +3132,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
+    "display_order": 40,
+    "main_period": "仁宗朝",
     "historical_anchor": "仁宗朝的朝政、礼法与宫廷生活",
     "core_tension": "赵祯身为天子，能否为女儿的婚事违背礼法",
     "poster_url": "/posters/medium/qingpingle.webp",
@@ -3046,8 +3153,7 @@
     "story_period": "北宋·仁宗时期及其去世之际",
     "rating_source": "https://movie.douban.com/subject/26759908/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/w500/uhBL1TgEXNJsfLHiFYiKLpzChIn.jpg",
-    "period_end_year": 1063
+    "poster_source": "https://image.tmdb.org/t/p/w500/uhBL1TgEXNJsfLHiFYiKLpzChIn.jpg"
   },
   {
     "id": "fengqiluoyang",
@@ -3060,6 +3166,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "tang",
+    "display_order": 80,
     "historical_anchor": "以武周神都洛阳为背景，告密者遇害引出连环悬案",
     "core_tension": "高秉烛追索旧案，百里弘毅查父死因，两条线索交汇",
     "poster_url": "/posters/medium/fengqiluoyang.webp",
@@ -3079,8 +3186,7 @@
     "story_period": "武周时期",
     "rating_source": "https://movie.douban.com/subject/33442334/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://wenhui.whb.cn/u/cms/www/202112/20200124wfo5.jpg",
-    "period_end_year": 705
+    "poster_source": "https://wenhui.whb.cn/u/cms/www/202112/20200124wfo5.jpg"
   },
   {
     "id": "tangchaoguishiluzhixixing",
@@ -3093,6 +3199,8 @@
     "story_start_year": 712,
     "story_end_year": 712,
     "dynasty_id": "tang",
+    "display_order": 100,
+    "main_period": "延和年间",
     "historical_anchor": "唐睿宗改元延和，苏无名与卢凌风踏上西行之路",
     "core_tension": "两人在贬谪途中追查怪案，屡次触及地方势力的利益",
     "poster_url": "/posters/medium/tangchaoguishiluzhixixing.webp",
@@ -3123,6 +3231,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
+    "display_order": 80,
     "historical_anchor": "借《清明上河图》重现汴京市井与虹桥舟运",
     "core_tension": "赵不尤一家被卷入奇案，各自隐瞒的往事逐渐浮现",
     "poster_url": "/posters/medium/qingmingshanghetumima.webp",
@@ -3154,6 +3263,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "tang",
+    "display_order": 160,
     "historical_anchor": "唐代长安的牡丹培育与花市交易",
     "core_tension": "何惟芳要摆脱包办婚姻，靠种花卖花自立",
     "poster_url": "/posters/medium/guosefanghua.webp",
@@ -3185,6 +3295,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "tang",
+    "display_order": 140,
     "historical_anchor": "杨贵妃生辰将至，李善德奉命从岭南运送鲜荔枝，事后带女儿回到岭南",
     "core_tension": "保鲜期限只有几天，沿途官府又层层加码",
     "poster_url": "/posters/medium/changandelizhi.webp",
@@ -3204,8 +3315,7 @@
     "story_period": "唐·天宝年间",
     "rating_source": "https://movie.douban.com/subject/35651341/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://imgpai.thepaper.cn/pph/newpai/image/20250612/0f7c616f-86c6-4967-8b51-932b3751e9b7.jpg",
-    "period_end_year": 756
+    "poster_source": "https://imgpai.thepaper.cn/pph/newpai/image/20250612/0f7c616f-86c6-4967-8b51-932b3751e9b7.jpg"
   },
   {
     "id": "tangchaoguishiluzhichangan",
@@ -3218,6 +3328,8 @@
     "story_start_year": 713,
     "story_end_year": 713,
     "dynasty_id": "tang",
+    "display_order": 110,
+    "main_period": "先天二年",
     "historical_anchor": "先天二年夏秋之交，天子与大长公主相争",
     "core_tension": "卢凌风和苏无名重回长安，查案时要避开朝中各方的拉拢",
     "poster_url": "/posters/medium/tangchaoguishiluzhichangan.webp",
@@ -3248,6 +3360,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 200,
     "historical_anchor": "清末票号、茶业与盐业相互牵连",
     "core_tension": "被流放的古平原如何重获立足之地，又在危局中保住粮路",
     "poster_url": "/posters/medium/dashengyiren.webp",
@@ -3279,6 +3392,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "tang",
+    "display_order": 120,
     "historical_anchor": "大唐内廷接连发生奇案，牵出李家旧案",
     "core_tension": "李佩仪与萧怀瑾查办宫案，逐渐逼近李家灭门真相",
     "poster_url": "/posters/medium/tanggongqianzhiqingwufengming.webp",
@@ -3311,6 +3425,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 20,
     "historical_anchor": "韦小宝入宫结识少年康熙，又拜天地会总舵主陈近南为师",
     "core_tension": "康熙要他剿灭天地会，韦小宝如何保全朋友与师门",
     "poster_url": "/posters/medium/ludingji1998.webp",
@@ -3331,8 +3446,7 @@
     "story_period": "清·康熙年间",
     "rating_source": "https://movie.douban.com/subject/1863923/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://images.justwatch.com/poster/321318901/s718/the-duke-of-mount-deer.jpg",
-    "period_end_year": 1722
+    "poster_source": "https://images.justwatch.com/poster/321318901/s718/the-duke-of-mount-deer.jpg"
   },
   {
     "id": "zhenguanchangge",
@@ -3345,6 +3459,8 @@
     "story_start_year": 626,
     "story_end_year": 649,
     "dynasty_id": "tang",
+    "display_order": 30,
+    "main_period": "贞观年间",
     "historical_anchor": "玄武门之变后李世民即位，晚年重定储君",
     "core_tension": "李世民如何防止儿子们重演自己夺位时的骨肉相争",
     "poster_url": "/posters/medium/zhenguanchangge.webp",
@@ -3378,6 +3494,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "republicOfChina",
+    "display_order": 80,
     "historical_anchor": "许文强初到上海，结识丁力和商会大亨之女冯程程",
     "core_tension": "许文强追查冯敬尧与日方的交易，如何面对爱人和结义兄弟",
     "poster_url": "/posters/medium/xinshanghaitan.webp",
@@ -3396,8 +3513,7 @@
     "story_period": "民国·1930年代",
     "rating_source": "https://movie.douban.com/subject/2210238/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://images.plex.tv/photo?scale=1&size=large-1920&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F5prbSx5KOpB2r7CJ3B01MhPNN9d.jpg",
-    "period_end_year": 1939
+    "poster_source": "https://images.plex.tv/photo?scale=1&size=large-1920&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F5prbSx5KOpB2r7CJ3B01MhPNN9d.jpg"
   },
   {
     "id": "gongsuoxinyu",
@@ -3410,6 +3526,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
+    "display_order": 80,
+    "main_period": "康熙末年九子夺嫡",
     "historical_anchor": "晴川在康熙末年卷入夺嫡，雍正即位后，她为八阿哥向雍正求情",
     "core_tension": "晴川知道夺嫡的结局，却无法置身四阿哥与八阿哥的争斗之外",
     "poster_url": "/posters/medium/gongsuoxinyu.webp",
@@ -3429,8 +3547,7 @@
     "story_period": "清·康熙末年至雍正年间",
     "rating_source": "https://movie.douban.com/subject/4917905/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://img-tv.chinesemov.com/tv/images/2011/palace-2011-2.jpg",
-    "period_end_year": 1735
+    "poster_source": "https://img-tv.chinesemov.com/tv/images/2011/palace-2011-2.jpg"
   },
   {
     "id": "jinxiuweiyang",
@@ -3443,6 +3560,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernAndSouthern",
+    "display_order": 10,
     "historical_anchor": "北凉公主逃入北魏，以李未央的身份在尚书府求生",
     "core_tension": "李未央要查清家族遭难的真相，又与北魏皇孙拓跋浚相爱",
     "poster_url": "/posters/medium/jinxiuweiyang.webp",
@@ -3462,8 +3580,7 @@
     "story_period": "南北朝·北魏",
     "rating_source": "https://movie.douban.com/subject/26344999/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/6RgmEz2SshYu35jGrw73eRd3WSu.jpg",
-    "period_end_year": 534
+    "poster_source": "https://image.tmdb.org/t/p/original/6RgmEz2SshYu35jGrw73eRd3WSu.jpg"
   },
   {
     "id": "chuqiaozhuan",
@@ -3476,6 +3593,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernAndSouthern",
+    "display_order": 20,
     "historical_anchor": "剧版以西魏乱世为背景，剧中称大魏，楚乔从贵族猎场死里逃生",
     "core_tension": "楚乔追随燕洵谋求自由，却越来越难接受他复仇的代价",
     "poster_url": "/posters/medium/chuqiaozhuan.webp",
@@ -3495,8 +3613,7 @@
     "story_period": "南北朝·西魏背景",
     "rating_source": "https://movie.douban.com/subject/26363186/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/oiqZqahkzk7a12MRilk59htcLBt.jpg",
-    "period_end_year": 557
+    "poster_source": "https://image.tmdb.org/t/p/original/oiqZqahkzk7a12MRilk59htcLBt.jpg"
   },
   {
     "id": "changgexing",
@@ -3509,6 +3626,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "tang",
+    "display_order": 10,
+    "main_period": "武德末年至贞观初年",
     "historical_anchor": "玄武门之变后，原太子之女李长歌出逃，在边地结识阿诗勒隼",
     "core_tension": "李长歌一心为父报仇，却发现边境安危也取决于自己的选择",
     "poster_url": "/posters/medium/changgexing.webp",
@@ -3530,7 +3649,6 @@
     "story_period": "唐·武德末年至贞观年间",
     "rating_source": "https://movie.douban.com/subject/26926445/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://hips.hearstapps.com/hmg-prod/images/7-1626340157.png",
-    "period_end_year": 649
+    "poster_source": "https://hips.hearstapps.com/hmg-prod/images/7-1626340157.png"
   }
 ]
