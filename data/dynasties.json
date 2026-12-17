@@ -252,6 +252,15 @@
     "color": "var(--dyn-republicOfChina)"
   },
   {
+    "id": "prc",
+    "name": "中华人民共和国",
+    "start_year": 1949,
+    "end_year": null,
+    "display_order": 100,
+    "parent_id": null,
+    "color": "var(--dyn-prc)"
+  },
+  {
     "id": "unassigned",
     "name": "朝代待考",
     "start_year": null,

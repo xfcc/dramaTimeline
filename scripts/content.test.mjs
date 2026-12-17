@@ -18,7 +18,7 @@ test("reports malformed records and broken dynasty references", () => {
   assert.match(validateContent([{ ...dynasties[0], parent_id: dynasties[0].id }], dramas), /循环/);
 });
 
-import { buildIndex, warnings, years } from "../shared/timeline.mjs";
+import { buildIndex, years } from "../shared/timeline.mjs";
 
 test("catalog catches empty inputs, invalid links, unknown fields and invented dates", () => {
   assert.ok(validateContent([], []));
@@ -30,7 +30,7 @@ test("catalog catches empty inputs, invalid links, unknown fields and invented d
   assert.ok(validateContent(dynasties, [{ ...dramas[0], time_basis: "fictional" }]));
 });
 
-test("each assigned drama stays in its root theme once, with undated works last", () => {
+test("each published drama appears once in its closing era, ordered by ending", () => {
   const rows = buildIndex(dynasties, dramas);
   assert.deepEqual(rows.flatMap(r => r.dramas.map(d => d.id)).sort(), dramas.filter(d => d.dynasty_id !== "unassigned").map(d => d.id).sort());
   for (const row of rows) {
@@ -39,14 +39,44 @@ test("each assigned drama stays in its root theme once, with undated works last"
       while (node.parent_id) node = dynasties.find(n => n.id === node.parent_id);
       assert.equal(row.dynasty.id, node.id);
     }
-    for (const category of ["serious", "romance"]) {
-      const starts = row.dramas.filter(d => d.category === category).map(d => d.story_start_year ?? Infinity);
-      assert.deepEqual(starts, [...starts].sort((a,b) => a-b));
-    }
+    const ends = row.dramas.map(d => d.story_end_year ?? d.period_end_year ??
+      dynasties.find(n => n.id === d.dynasty_id).end_year ?? Infinity);
+    assert.deepEqual(ends, [...ends].sort((a,b) => a-b));
   }
   assert.equal(years(744,744), "744年");
   assert.equal(years(-361,-338,"approximate"), "约 前361 – 前338年");
-  assert.ok(warnings(dynasties, [{...dramas[0],story_start_year:-9999}]).some(w => w.includes("超出")));
+});
+
+test("validate the ending, allowing earlier starts and overlapping eras", () => {
+  const drama = dramas.find(d => d.title === "大宅门");
+  assert.equal(validateContent(dynasties, [drama]), null);
+  assert.match(validateContent(dynasties, [{ ...drama, dynasty_id: "qing" }]), /结局超出/);
+  assert.match(validateContent(dynasties, [{ ...dramas[0], period_end_year: 2026 }]), /结局超出/);
+  assert.ok(validateContent(dynasties, [{ ...drama, period_end_year: 1945 }]));
+  const earlier = { ...drama, id: "earlier", story_start_year: 1912, story_end_year: 1917 };
+  const period = { ...drama, id: "period", time_basis: "unknown", story_start_year: null,
+    story_end_year: null, story_period: "北洋时期", period_end_year: 1928 };
+  const entries = buildIndex(dynasties, [drama, period, earlier]).flatMap(r => r.dramas);
+  assert.deepEqual(entries.map(d => d.id), ["earlier", "period", drama.id]);
+  assert.equal(entries[1].story_end_year, null);
+  assert.deepEqual(entries[2].periods, ["清", "民国"]);
+});
+
+test("historical finales take precedence over opening, narration and modern framing", () => {
+  const entries = buildIndex(dynasties, dramas).flatMap(row => row.dramas);
+  for (const [title, era, end] of [
+    ["大秦赋", "秦", -221], ["楚汉传奇", "西汉", null],
+    ["三国演义", "两晋", 280], ["新三国", "曹魏", 251],
+    ["隋唐英雄传", "唐", null], ["隋唐演义", "唐", null],
+    ["太平年", "北宋", 978], ["步步惊心", "清", null],
+    ["延禧攻略", "清", null], ["走向共和", "民国", 1917],
+    ["闯关东", "民国", 1932], ["大宅门", "民国", 1937],
+    ["亮剑", "中华人民共和国", 1955],
+  ]) {
+    const drama = entries.find(d => d.title === title);
+    assert.equal(drama.endingEra, era, title);
+    assert.equal(drama.story_end_year, end, title);
+  }
 });
 
 test("sourced catalog separates known periods from dates", () => {
@@ -100,7 +130,7 @@ test("only historical eras are published, even when an unassigned drama has date
   assert.ok(rows.every(row => row.dynasty.start_year !== null && row.dramas.length === 0));
   const [entry] = buildIndex(dynasties, [{ ...dramas[0], time_basis: "unknown",
     story_start_year: null, story_end_year: null, story_period: undefined }]).flatMap(row => row.dramas);
-  assert.equal(entry.story_period, entry.theme);
+  assert.equal(entry.story_period, entry.endingEra);
 });
 
 test("rejects values that cannot be indexed and misleading dates or sources", () => {

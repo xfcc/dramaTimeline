@@ -42,7 +42,7 @@ for (const d of entries) {
   }
 }
 if (base === "public") {
-  const notes = warnings(dynasties, dramas);
+  const notes = warnings(dramas);
   if (notes.length) console.warn("内容待核对：", notes.join("；"));
 }
 console.log(base, entries.length, "部剧校验通过");

@@ -5,7 +5,7 @@ export function years(start, end, basis, period = "") {
     (start === end ? "" : " – " + format(end)) + "年";
 }
 
-// Input is validated first. Group by theme, order by story time, keep undated works last.
+// Input is validated first. The final historical scene determines the era, including at disputed boundaries.
 export function buildIndex(dynasties, dramas) {
   const nodes = new Map(dynasties.map(d => [d.id, d]));
   const groups = new Map(dynasties.filter(d => !d.parent_id && d.start_year !== null)
@@ -18,39 +18,37 @@ export function buildIndex(dynasties, dramas) {
   }
   const periods = [...groups.values()].map(row => row.dynasty).filter(d => d.start_year != null);
   for (const drama of dramas) {
-    const theme = nodes.get(drama.dynasty_id);
-    const group = groups.get(root(theme));
-    if (!group || theme.start_year === null) continue;
+    const endingEra = nodes.get(drama.dynasty_id);
+    const group = groups.get(root(endingEra));
+    if (!group || endingEra.start_year === null) continue;
     const entry = { ...drama };
     delete entry.poster_source; // The browser only needs the local poster paths.
     group.dramas.push({
-      ...entry, theme: theme.name,
-      story_period: drama.story_period ?? theme.name,
+      ...entry, endingEra: endingEra.name,
+      story_period: drama.story_period ?? endingEra.name,
       periods: drama.story_start_year == null ? [] : periods
-        .filter(p => p.start_year <= drama.story_end_year && p.end_year >= drama.story_start_year)
+        .filter(p => (p.id === group.dynasty.id ||
+          (p.start_year < drama.story_end_year && (p.end_year ?? Infinity) > drama.story_start_year)))
         .map(p => p.name),
       thumbnail_url: drama.poster_url?.replace("/medium/", "/thumb/") ?? null,
     });
   }
+  // A period's upper bound is a sorting aid only, never a claimed date.
+  const endOf = d => d.story_end_year ?? d.period_end_year ?? nodes.get(d.dynasty_id).end_year ?? Infinity;
   for (const row of groups.values()) {
-    row.dramas.sort((a,b) => (a.story_start_year ?? Infinity) - (b.story_start_year ?? Infinity)
-      || (a.story_end_year ?? Infinity) - (b.story_end_year ?? Infinity)
+    row.dramas.sort((a,b) => endOf(a) - endOf(b)
+      || (a.story_start_year ?? Infinity) - (b.story_start_year ?? Infinity)
       || a.release_year - b.release_year);
   }
   return [...groups.values()];
 }
 
-export function warnings(dynasties, dramas) {
-  const nodes = new Map(dynasties.map(d => [d.id, d]));
+export function warnings(dramas) {
   const seen = new Set(), messages = [];
   for (const d of dramas) {
     const key = d.title + "/" + d.release_year;
     if (seen.has(key)) messages.push("同名同年：" + key);
     seen.add(key);
-    const theme = nodes.get(d.dynasty_id);
-    if (theme.start_year != null && d.story_start_year != null &&
-       (d.story_start_year < theme.start_year || d.story_end_year > theme.end_year))
-      messages.push(d.title + "：剧情超出主题时段（" + theme.name + "）");
   }
   return messages;
 }

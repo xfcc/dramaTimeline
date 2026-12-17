@@ -23,7 +23,7 @@ export const dynastySchema = z
   .refine(d => d.id !== "fictional", "不收录完全架空的作品")
   .refine((d) => d.id === "unassigned"
     ? d.start_year === null && d.end_year === null
-    : d.start_year !== null && d.end_year !== null && d.start_year < d.end_year, {
+    : d.start_year !== null && (d.end_year === null ? d.id === "prc" : d.start_year < d.end_year), {
     message: "起始年份必须小于结束年份",
     path: ["end_year"],
   });
@@ -71,6 +71,7 @@ export const dramaSchema = z
     release_year: z.number().int().positive(),
     time_basis: z.enum(["recorded", "approximate", "unknown"]),
     story_period: text.optional(),
+    period_end_year: year.optional(),
     sources: z.array(link).min(1, "至少提供一条剧情来源"),
     rating_source: z.string().regex(/^https:\/\/movie\.douban\.com\/subject\/[1-9]\d*\/$/, "请填写豆瓣剧集条目链接").optional(),
     rating_date: checkedDate.optional(),
@@ -85,7 +86,7 @@ export const dramaSchema = z
       list => new Set(list.map(p => p.url)).size === list.length, "播放链接重复"
     ),
   })
-  .refine(d => !d.story_period || d.time_basis === "unknown", "仅在起止年份待考时填写时期")
+  .refine(d => (!d.story_period && d.period_end_year == null) || d.time_basis === "unknown", "仅在起止年份待考时填写时期")
   .refine(d => d.douban_rating === null
     ? d.douban_rating_count === null && !d.rating_source && !d.rating_date
     : Boolean(d.rating_source && d.rating_date), {
@@ -149,6 +150,12 @@ export function validateContent(dynasties, dramas) {
     }
     if (!byId.has(drama.dynasty_id)) {
       return `dramas.json：剧集「${drama.title}」的 dynasty_id「${drama.dynasty_id}」不存在`;
+    }
+    const era = byId.get(drama.dynasty_id);
+    const end = drama.story_end_year ?? drama.period_end_year;
+    if (end != null && era.start_year != null &&
+        (end < era.start_year || (era.end_year != null && end > era.end_year))) {
+      return `dramas.json：剧集「${drama.title}」结局超出所属时段「${era.name}」`;
     }
   }
   return null;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Drama, DramaCategory, Dynasty } from "@/types";
 import { DetailDrawer } from "@/components/DetailDrawer/DetailDrawer";
 import { DramaCard } from "@/components/DramaNode/DramaCard";
@@ -47,17 +47,22 @@ export function Timeline({ rows }: { rows: Row[] }) {
     return () => window.removeEventListener("hashchange", restore);
   }, [dramasInOrder]);
 
+  const pendingEra = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    pendingEra.current?.scrollIntoView();
+    pendingEra.current = null;
+  }, [category]);
+
   function switchCategory(next: Filter) {
     if (next === category) return;
     const bar = toolbar.current;
     // Preserve the current era when the preceding sections change height.
-    const era = bar && bar.getBoundingClientRect().top <= 0
+    pendingEra.current = bar && bar.getBoundingClientRect().top <= 0
       ? Array.from(document.querySelectorAll<HTMLElement>("[data-era]"))
-        .find(el => el.getBoundingClientRect().bottom > Math.max(bar.offsetHeight, 80) + 1)
+        .find(el => el.getBoundingClientRect().bottom > Math.max(bar.offsetHeight, 80) + 1) ?? null
       : null;
     setCategory(next);
     setAddress(next);
-    if (era) requestAnimationFrame(() => era.scrollIntoView());
   }
 
   function closeDrama() {
@@ -73,7 +78,7 @@ export function Timeline({ rows }: { rows: Row[] }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 md:px-10 md:py-12">
       <h1 className="font-serif text-3xl tracking-wide">华夏剧典</h1>
-      <p className="mt-3 mb-2 text-sm text-[var(--fg-muted)]">从春秋到民国，按故事发生的朝代看剧。</p>
+      <p className="mt-3 mb-2 text-sm text-[var(--fg-muted)]">按历史主线结束的年代排列，卡片标出故事跨度。</p>
       <div role="group" aria-label="剧集类型" ref={toolbar}
         className="sticky top-0 z-20 mb-6 flex gap-1 border-b border-white/10 bg-[var(--bg-primary)] py-3">
         {(Object.keys(labels) as Filter[]).map(key => (
@@ -90,7 +95,7 @@ export function Timeline({ rows }: { rows: Row[] }) {
             <span className="absolute top-2 -left-2 size-4 rounded-full border border-[#c9a96e]" style={{backgroundColor: d.color}} />
             <div className="sticky top-20 self-start max-md:static">
               <h2 className="font-serif text-xl tracking-wide">{d.name}</h2>
-              <p className="mt-1 text-xs text-[var(--fg-muted)]">{d.start_year !== null && years(d.start_year, d.end_year, "recorded")}</p>
+              <p className="mt-1 text-xs text-[var(--fg-muted)]">{d.end_year === null ? `${d.start_year}年至今` : years(d.start_year, d.end_year, "recorded")}</p>
             </div>
             <div className="flex min-w-0 flex-wrap gap-4">
               {dramas.filter(drama => category === "all" || drama.category === category).map(drama => <DramaCard key={drama.id} drama={drama}
