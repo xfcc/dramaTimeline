@@ -14,12 +14,25 @@ async (page) => {
     const cards = page.locator("[data-drama-id]");
     const count = await cards.count();
     assert(count > 0 && await page.locator("[data-drama-id]:visible").count() === count, "full timeline");
-    assert(!await page.locator("input, select, [aria-pressed], #unassigned").count(), "timeline controls");
+    assert(!await page.locator("input, select, #unassigned").count(), "timeline controls");
     assert(!/待考|笑傲江湖/.test(await page.locator("main").innerText()), "unassigned entry");
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth), "overflow");
+    const button = label => page.getByRole("button", { name: new RegExp("^" + label + " ") });
+    const serious = Number((await button("正剧").innerText()).split(" ").at(-1));
+    const romance = Number((await button("演义").innerText()).split(" ").at(-1));
+    assert(serious + romance === count, "category totals");
     await page.goto(home + "#q=missing&type=serious&drama=xiaoaojianghu");
-    await page.waitForFunction(() => !location.hash);
-    assert(!await page.getByRole("dialog").count() && await cards.count() === count, "old link");
+    await page.waitForFunction(() => location.hash === "#type=serious");
+    assert(!await page.getByRole("dialog").count() && await cards.count() === serious, "old link");
+    await button("全部").click();
+    assert(await cards.count() === count, "all");
+    await page.locator("#tang").evaluate(el => el.scrollIntoView());
+    for (const [label, size] of [["正剧", serious], ["演义", romance]]) {
+      await button(label).click();
+      await page.waitForFunction(() => Math.abs(document.getElementById("tang").getBoundingClientRect().top - 80) < 2,
+        undefined, { timeout: 3000 });
+      assert(await cards.count() === size && await button(label).getAttribute("aria-pressed") === "true", label);
+    }
     const card = page.locator('[data-drama-id="tangchaoguishilu"]');
     await card.click();
     const dialog = page.getByRole("dialog");
@@ -30,6 +43,7 @@ async (page) => {
     await page.reload();
     await dialog.waitFor({timeout:2500});
     await page.keyboard.press("Escape");
+    assert(await cards.count() === romance && page.url().endsWith("#type=romance"), "restore category");
     results.push(width);
   }
   assert(!errors.length, errors.join(", "));
