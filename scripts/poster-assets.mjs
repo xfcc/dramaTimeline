@@ -1,9 +1,8 @@
 export const TMDB_IMAGE_ORIGINAL_BASE = "https://image.tmdb.org/t/p/original";
 
 export const POSTER_SIZES = [
-  { name: "thumb", width: 240, height: 360, quality: 82 },
-  { name: "medium", width: 480, height: 720, quality: 88 },
-  { name: "large", width: 960, height: 1440, quality: 92 },
+  { name: "thumb", width: 240, height: 360, quality: 72 },
+  { name: "medium", width: 480, height: 720, quality: 78 },
 ];
 
 export function isUsablePosterUrl(posterPathOrUrl) {

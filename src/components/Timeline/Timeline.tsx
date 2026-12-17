@@ -1,268 +1,117 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-
-import type { Drama, DramaCategory, Dynasty } from "@/types";
-import { CategoryFilter } from "@/components/Filter/CategoryFilter";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Drama, Dynasty } from "@/types";
+import { CategoryFilter, type Filter } from "@/components/Filter/CategoryFilter";
 import { DetailDrawer } from "@/components/DetailDrawer/DetailDrawer";
-import { DramaCard } from "@/components/DramaNode/DramaRow";
+import { DramaCard } from "@/components/DramaNode/DramaCard";
+import { buildSearchIndex, filterRows, years } from "../../../shared/timeline.mjs";
 
-/* ─── Layout: left = timeline axis, right = drama area ─── */
+type Row = { dynasty: Dynasty; dramas: Drama[] };
+type Selection = { drama: Drama; trigger: HTMLButtonElement | null };
 
-/* ─── Dynasty tree ─── */
-
-type DynastyNode = {
-  dynasty: Dynasty;
-  children: DynastyNode[];
-};
-
-function buildTree(dynasties: Dynasty[]): DynastyNode[] {
-  const childrenMap = new Map<string, Dynasty[]>();
-  const roots: Dynasty[] = [];
-
-  for (const d of dynasties) {
-    if (d.parent_id == null) {
-      roots.push(d);
-    } else {
-      const list = childrenMap.get(d.parent_id) ?? [];
-      list.push(d);
-      childrenMap.set(d.parent_id, list);
-    }
-  }
-
-  function build(dynasty: Dynasty): DynastyNode {
-    const children = (childrenMap.get(dynasty.id) ?? [])
-      .sort((a, b) => a.display_order - b.display_order)
-      .map((c) => build(c));
-    return { dynasty, children };
-  }
-
-  return roots.sort((a, b) => a.display_order - b.display_order).map(build);
-}
-
-function collectDescendantIds(node: DynastyNode): string[] {
-  return [node.dynasty.id, ...node.children.flatMap(collectDescendantIds)];
-}
-
-function formatYear(year: number) {
-  if (year < 0) return `前${Math.abs(year)}`;
-  return String(year);
-}
-
-/* ─── Row type for two-column layout ─── */
-
-type TimelineRow = {
-  key: string;
-  left: React.ReactNode;
-  right: React.ReactNode;
-};
-
-/* ─── Root ─── */
-
-export function Timeline({
-  dynasties,
-  dramas,
-}: {
-  dynasties: Dynasty[];
-  dramas: Drama[];
-}) {
-  const tree = useMemo(() => buildTree(dynasties), [dynasties]);
-  const [category, setCategory] = useState<DramaCategory>("serious");
-  const [selectedDrama, setSelectedDrama] = useState<{
-    drama: Drama;
-    trigger: HTMLButtonElement;
-  } | null>(null);
-
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [lineHeight, setLineHeight] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 10%", "end 50%"],
-  });
-  const beamHeight = useTransform(scrollYProgress, [0, 1], [0, lineHeight]);
-  const beamOpacity = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
+export function Timeline({ rows }: { rows: Row[] }) {
+  const [category, setCategory] = useState<Filter>("all");
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Selection | null>(null);
+  const toolbar = useRef<HTMLDivElement>(null);
+  const dramasInOrder = useMemo(() => rows.flatMap(row => row.dramas), [rows]);
+  const counts = useMemo(() => {
+    const serious = dramasInOrder.filter(d => d.category === "serious").length;
+    return { all: dramasInOrder.length, serious, romance: dramasInOrder.length - serious };
+  }, [dramasInOrder]);
 
   useEffect(() => {
-    if (!containerRef.current) return;
-    const ro = new ResizeObserver(() => {
-      if (containerRef.current)
-        setLineHeight(containerRef.current.clientHeight);
-    });
-    ro.observe(containerRef.current);
-    return () => ro.disconnect();
-  }, []);
+    function restore() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const filter = params.get("type");
+      setCategory(filter === "serious" || filter === "romance" ? filter : "all");
+      setQuery(params.get("q") ?? "");
+      const drama = dramasInOrder.find(d => d.id === params.get("drama"));
+      setSelected(drama ? { drama, trigger: null } : null);
+    }
+    restore();
+    window.addEventListener("hashchange", restore);
+    return () => window.removeEventListener("hashchange", restore);
+  }, [dramasInOrder]);
 
-  const rows = useMemo(
-    () => buildTimelineRows(tree, dramas, category, (drama, trigger) => {
-      setSelectedDrama({ drama, trigger });
-    }),
-    [tree, dramas, category],
-  );
-
-  return (
-    <section className="min-h-screen">
-      <div className="px-4 py-8 md:py-12 md:pr-10 md:pl-[clamp(80px,10vw,200px)]">
-        <header className="mb-10 max-w-4xl md:mb-16">
-          <div className="flex flex-col items-start gap-4 md:flex-row md:justify-between md:gap-6">
-            <div>
-              <h1 className="font-[family-name:var(--font-noto-serif)] text-3xl tracking-wide text-[color:var(--fg-primary)]">
-                华夏剧典
-              </h1>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[color:var(--fg-muted)]">
-                以朝代为锚点，纵览从战国到民国的历史剧图谱。
-              </p>
-            </div>
-            <div className="pt-1">
-              <CategoryFilter value={category} onChange={setCategory} />
-            </div>
-          </div>
-        </header>
-
-        {selectedDrama && (
-          <DetailDrawer
-            drama={selectedDrama.drama}
-            trigger={selectedDrama.trigger}
-            dynasties={dynasties}
-            onClose={() => setSelectedDrama(null)}
-          />
-        )}
-
-        <div ref={containerRef} className="relative pb-6">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10">
-            <div
-              className="absolute top-0 left-[7px] w-px md:left-8"
-              style={{
-                height: "100%",
-                background:
-                  "color-mix(in oklab, var(--timeline-gold) 45%, transparent)",
-              }}
-            />
-            <motion.div
-              className="absolute top-0 left-[7px] w-px origin-top md:left-8"
-              style={{
-                height: beamHeight,
-                opacity: beamOpacity,
-                background:
-                  "linear-gradient(to bottom, transparent, var(--timeline-gold) 10%, var(--timeline-gold) 90%, transparent)",
-              }}
-            />
-          </div>
-
-          <div
-            className="grid grid-cols-[minmax(0,1fr)] md:auto-rows-[minmax(60px,auto)] md:grid-cols-[280px_minmax(0,1fr)]"
-          >
-            {/* Row pairs: left cell (col 1) + right cell (col 2); content z-20 so above axis */}
-            {rows.map((r, i) => [
-              <div
-                key={`${r.key}-left`}
-                className="relative z-20 pb-3 md:col-start-1 md:row-start-[var(--timeline-row)] md:pb-0"
-                style={{ "--timeline-row": i + 1 } as React.CSSProperties}
-              >
-                {r.left}
-              </div>,
-              <div
-                key={`${r.key}-right`}
-                className="min-w-0 pl-7 md:col-start-2 md:row-start-[var(--timeline-row)] md:pl-6"
-                style={{ "--timeline-row": i + 1 } as React.CSSProperties}
-              >
-                <div className={i === rows.length - 1 ? "" : "pb-6"}>{r.right}</div>
-              </div>,
-            ])}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Build flat rows for two-column grid ─── */
-
-function buildTimelineRows(
-  tree: DynastyNode[],
-  dramas: Drama[],
-  category: DramaCategory,
-  onDramaClick: (drama: Drama, trigger: HTMLButtonElement) => void,
-): TimelineRow[] {
-  const out: TimelineRow[] = [];
-
-  for (const node of tree) {
-    const allIds = new Set(collectDescendantIds(node));
-    const dynastyDramas = dramas
-      .filter((d) => allIds.has(d.dynasty_id))
-      .filter((d) => d.category === category);
-    out.push({
-      key: `simple-${node.dynasty.id}`,
-      left: (
-        <LeftCellMain dynasty={node.dynasty} />
-      ),
-      right: (
-        <RightCellDramas
-          dramas={dynastyDramas}
-          onDramaClick={onDramaClick}
-        />
-      ),
-    });
+  function update(filter: Filter, search: string) {
+    const params = new URLSearchParams();
+    if (filter !== "all") params.set("type", filter);
+    if (search) params.set("q", search);
+    history.replaceState(history.state, "", location.pathname + location.search + (params.size ? "#" + params : ""));
+    setCategory(filter);
+    setQuery(search);
+    setSelected(null);
   }
 
-  return out;
-}
+  function switchCategory(next: Filter) {
+    const bottom = Math.max(128, toolbar.current?.getBoundingClientRect().bottom ?? 0);
+    const current = Array.from(document.querySelectorAll<HTMLElement>("[data-era]"))
+      .find(el => el.getBoundingClientRect().bottom > bottom + 1);
+    const scrolled = current && window.scrollY > 0 && current.getBoundingClientRect().top <= bottom + 1;
+    update(next, query);
+    if (scrolled) requestAnimationFrame(() => current.scrollIntoView());
+  }
 
-/* ─── Left cell: main axis dot + label ─── */
+  const openDrama = useCallback((drama: Drama, trigger: HTMLButtonElement) => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    params.set("drama", drama.id);
+    history.replaceState(history.state, "", "#" + params);
+    setSelected({ drama, trigger });
+  }, []);
 
-function LeftCellMain({ dynasty }: { dynasty: Dynasty }) {
+  const term = query.trim().toLowerCase();
+  const index = useMemo(() => buildSearchIndex(rows), [rows]);
+  const visible: Row[] = useMemo(() => filterRows(rows, index, category, term), [rows, index, category, term]);
+
+  // Hide an unmatched era as a unit. Only expose per-card matches inside remaining eras.
+  const matches = useMemo(() => new Map(visible.map(row =>
+    [row.dynasty.id, new Set(row.dramas)]
+  )), [visible]);
+
   return (
-    <div className="relative z-20 pt-1 pl-7 md:h-full md:pl-20">
-      <div
-        className="absolute top-2.5 left-0 h-3.5 w-3.5 rounded-full border-2 md:left-[25px]"
-        style={{
-          backgroundColor: dynasty.color,
-          borderColor:
-            "color-mix(in oklab, var(--timeline-gold) 60%, transparent)",
-        }}
-      />
-      <div className="md:sticky md:top-20">
-        <h3
-          className="font-[family-name:var(--font-noto-serif)] text-lg tracking-wide md:text-xl"
-          style={{ color: dynasty.color }}
-        >
-          {dynasty.name}
-        </h3>
-        <p className="mt-1 text-xs text-[color:var(--fg-muted)]">
-          {formatYear(dynasty.start_year)} – {formatYear(dynasty.end_year)}
-        </p>
+    <section className="mx-auto max-w-6xl px-4 py-8 md:px-10 md:py-12">
+      <h1 className="font-serif text-3xl tracking-wide">华夏剧典</h1>
+      <p className="mt-3 text-sm text-[var(--fg-muted)]">从春秋到民国，按主题朝代找剧。卡片标注剧情年代，已知起点的作品按年代排列，其余附后。</p>
+      <p className="mt-1 text-xs text-[var(--fg-muted)]">严肃正剧侧重历史叙事，史事演义允许在历史背景下虚构人物和情节。分类不代表史实准确度。</p>
+      <div ref={toolbar} className="sticky top-0 z-30 mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[var(--bg-primary)] py-3">
+        <CategoryFilter value={category} counts={counts} onChange={switchCategory} />
+        <div className="flex w-full gap-2 md:w-auto">
+          <input type="search" aria-label="查找剧集" placeholder="剧名、朝代或历史背景"
+            value={query} onChange={event => {
+              update(category, event.target.value);
+              window.scrollTo(0, 0);
+            }} className="min-w-0 flex-1 rounded-lg bg-white/5 px-3 py-2 md:w-60" />
+          <select aria-label="跳转朝代" value="" className="rounded-lg bg-[#303036] px-2" onChange={event =>
+            document.getElementById(event.target.value)?.scrollIntoView()}>
+            <option value="" disabled>跳转朝代</option>
+            {visible.map(({dynasty: d, dramas}) => <option key={d.id} value={d.id}>{d.name} · {dramas.length}</option>)}
+          </select>
+        </div>
       </div>
-    </div>
-  );
-}
-
-/* ─── Right cell: drama list (aligned column) ─── */
-
-function RightCellDramas({
-  dramas,
-  onDramaClick,
-}: {
-  dramas: Drama[];
-  onDramaClick: (drama: Drama, trigger: HTMLButtonElement) => void;
-}) {
-  return (
-    <div className="min-w-0 max-w-2xl pt-0.5">
-      {dramas.length > 0 ? (
-        <div className="flex flex-wrap gap-4">
-          {dramas.map((drama) => (
-            <DramaCard
-              key={drama.id}
-              drama={drama}
-              onClick={onDramaClick}
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="max-w-[280px] rounded-lg border border-dashed border-white/10 py-4 text-center text-xs text-[color:var(--fg-muted)]/60">
-          暂无收录剧集
-        </div>
-      )}
-    </div>
+      {selected && <DetailDrawer {...selected} onClose={() => update(category, query)} />}
+      {!visible.length && <p role="status">当前分类没有匹配的剧集。<button className="underline" onClick={() => update("all", "")}>查看全部</button></p>}
+      <div data-filter={category} className="relative ml-2 border-l border-[#c9a96e]/40">
+        {rows.map(({dynasty: d, dramas}) => (
+          <section hidden={!matches.has(d.id)} key={d.id} id={d.id} data-era className="relative grid scroll-mt-32 gap-4 pb-10 pl-5 md:grid-cols-[12rem_1fr] md:pl-10">
+            <span className="absolute top-2 -left-2 size-4 rounded-full border border-[#c9a96e]" style={{backgroundColor: d.color}} />
+            <div className="sticky top-32 self-start max-md:static">
+              <h2 className="font-serif text-xl tracking-wide">{d.name}</h2>
+              <p className="mt-1 text-xs text-[var(--fg-muted)]">{d.start_year !== null && years(d.start_year, d.end_year, "recorded")}</p>
+            </div>
+            <div className="flex min-w-0 flex-wrap gap-4">
+              {dramas.map(drama => <DramaCard key={drama.id} drama={drama}
+                hidden={!!term && matches.get(d.id)?.has(drama) === false}
+                priority={drama === dramasInOrder[0] || drama === dramasInOrder[1]} onClick={openDrama} />)}
+              {!matches.get(d.id)?.size && <p className="text-sm text-[var(--fg-muted)]">
+                {category === "all" ? "暂无收录剧集" : "当前分类暂无剧集"}
+                {category !== "all" && <button className="ml-3 underline" onClick={() => switchCategory("all")}>查看全部分类</button>}
+              </p>}
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
   );
 }

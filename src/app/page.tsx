@@ -2,11 +2,11 @@ import { Timeline } from "@/components/Timeline/Timeline";
 import { getContent } from "@/lib/data";
 
 export default async function Home() {
-  const { dynasties, dramas } = await getContent();
+  const rows = await getContent();
 
   return (
     <main className="min-h-screen w-full">
-      <Timeline dynasties={dynasties} dramas={dramas} />
+      <Timeline rows={rows} />
     </main>
   );
 }

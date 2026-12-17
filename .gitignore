@@ -55,3 +55,6 @@ yarn-error.log*
 # docs (internal only)
 /PRODUCT_SPEC.md
 /docs/knowledge/PRODUCT_SPEC.md
+
+.poster-stage-*/
+/data/.poster-lock/

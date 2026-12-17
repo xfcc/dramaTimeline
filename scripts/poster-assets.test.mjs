@@ -35,7 +35,6 @@ test("exports retina-friendly poster variant sizes", () => {
     [
       { name: "thumb", width: 240, height: 360 },
       { name: "medium", width: 480, height: 720 },
-      { name: "large", width: 960, height: 1440 },
     ],
   );
 });

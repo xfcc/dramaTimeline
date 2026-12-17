@@ -4,15 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack && node scripts/prune-export-posters.mjs",
+    "build": "node scripts/check-content.mjs && next build --webpack && node scripts/prune-export-posters.mjs && node scripts/check-content.mjs --export",
     "lint": "eslint",
     "test": "node --test scripts/*.test.mjs",
     "fetch-posters": "node scripts/fetch-posters.mjs",
-    "publish-posters": "node scripts/publish-posters.mjs",
-    "publish-posters:push": "node scripts/publish-posters.mjs --push"
+    "check:content": "node scripts/check-content.mjs",
+    "repair:posters": "node scripts/fetch-posters.mjs --repair",
+    "pack:content": "bash scripts/pack-content-bundle.sh",
+    "verify": "npm test && npm run lint && npm run build"
   },
   "dependencies": {
-    "framer-motion": "^12.38.0",
     "next": "16.4.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",

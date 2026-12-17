@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../components";
+@source "./";
 
 :root {
   /* Core theme (fixed dark, museum-like) */
@@ -12,11 +14,6 @@
 
   /* Signature accents */
   --timeline-gold: #c9a96e;
-
-  /* Rating tiers */
-  --rating-gold: #c9a96e;
-  --rating-silver: #a0a0a0;
-  --rating-gray: #555555;
 
   /* Dynasty palette (MVP set, can expand) */
   --dyn-warringStates: #7a4e2d;
@@ -58,4 +55,29 @@ body {
 
 body:has(.detail-drawer:modal) {
   overflow: hidden;
+}
+
+.drama-card {
+  @apply flex w-[120px] flex-col text-left motion-safe:transition-transform motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02];
+}
+.card-poster {
+  @apply relative h-[180px] w-full overflow-hidden rounded-lg bg-white/8 shadow-[0_4px_16px_rgba(0,0,0,0.3)] transition-shadow;
+}
+.drama-card:hover .card-poster {
+  @apply shadow-[0_8px_24px_rgba(0,0,0,0.45)];
+}
+.card-rating {
+  @apply absolute right-1.5 top-1.5 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium text-[color:var(--timeline-gold)] backdrop-blur-sm;
+}
+.card-title {
+  @apply mt-2 line-clamp-2 text-sm font-medium leading-snug;
+}
+.drama-card:hover .card-title { color: var(--timeline-gold); }
+.card-period {
+  @apply mt-0.5 text-xs text-[color:var(--fg-muted)];
+}
+
+[data-filter="serious"] .romance,
+[data-filter="romance"] .serious {
+  display: none;
 }

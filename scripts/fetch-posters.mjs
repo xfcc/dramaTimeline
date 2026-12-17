@@ -3,6 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { replaceBatch, snapshot as readSnapshot, withPosterLock } from "../shared/atomic.mjs";
+import { validateContent } from "../shared/content.mjs";
 
 import {
   POSTER_SIZES,
@@ -19,8 +21,8 @@ const USER_AGENT =
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DRAMAS_PATH = path.join(ROOT_DIR, "data", "dramas.json");
 const POSTERS_DIR = path.join(ROOT_DIR, "public", "posters");
-const SIZES = POSTER_SIZES;
-const MIN_MATCH_SCORE = 35;
+const CACHE = path.join(ROOT_DIR, ".cache", "poster-candidates");
+const MIN_MATCH_SCORE = 100;
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -41,6 +43,10 @@ function parseArgs() {
       }
       options.limit = val;
       i += 1;
+    } else if (arg === "--repair") {
+      options.repair = true;
+    } else if (arg === "--reviewed") {
+      options.reviewed = true;
     } else if (arg === "--force") {
       options.force = true;
     } else if (arg === "--dry-run") {
@@ -64,6 +70,9 @@ function parseArgs() {
     }
   }
 
+  if (options.repair && (options.force || options.reviewed)) {
+    throw new Error("离线修复不能与 --force 或 --reviewed 一起使用");
+  }
   return options;
 }
 
@@ -106,30 +115,11 @@ function absoluteUrl(urlPath) {
 }
 
 function scoreCandidate(drama, candidate) {
-  const title = drama.title ?? "";
-  const altTitle = candidate.original_name ?? "";
-  const n1 = normalize(title);
-  const n2 = normalize(candidate.name ?? "");
-  const n3 = normalize(altTitle);
-  if (!n1) return 0;
-  let score = 0;
-
-  if (n1 === n2 || n1 === n3) score += 100;
-  if (n2 && (n2.includes(n1) || n1.includes(n2))) score += 30;
-  if (n3 && (n3.includes(n1) || n1.includes(n3))) score += 20;
-  if (!score) return 0;
-
-  const year = Number(drama.release_year);
-  const firstAir = candidate.first_air_date?.slice(0, 4);
-  if (Number.isFinite(year) && firstAir) {
-    const diff = Math.abs(Number(firstAir) - year);
-    if (diff === 0) score += 25;
-    else if (diff <= 1) score += 18;
-    else if (diff <= 3) score += 8;
-  }
-
-  if (candidate.posterPath) score += 10;
-  return score;
+  const title = normalize(drama.title);
+  if (!title || title !== normalize(candidate.name)) return 0;
+  const year = Number(candidate.first_air_date?.slice(0, 4));
+  if (year && Math.abs(year - drama.release_year) > 1) return 0;
+  return 100 + (year === drama.release_year ? 25 : year ? 10 : 0) + (candidate.posterPath ? 5 : 0);
 }
 
 function decodeHtmlEntities(text) {
@@ -173,7 +163,6 @@ function parseSearchCandidates(html) {
 
     candidates.push({
       name: title,
-      original_name: title,
       first_air_date: firstAirYear
         ? `${firstAirYear}-01-01`
         : null,
@@ -219,7 +208,6 @@ function parseDoubanSearchCandidates(html) {
 
     candidates.push({
       name: title,
-      original_name: title,
       first_air_date: year ? `${year}-01-01` : null,
       posterPath:
         rawPosterUrl && isUsablePosterUrl(rawPosterUrl)
@@ -235,6 +223,7 @@ function parseDoubanSearchCandidates(html) {
 
 async function extractPosterFromDetail(detailUrl) {
   const res = await fetch(detailUrl, {
+    signal: AbortSignal.timeout(20000),
     headers: {
       "accept-language": "zh-CN,zh;q=0.9,en;q=0.8",
       "user-agent": USER_AGENT,
@@ -259,6 +248,7 @@ async function searchTmdbTv(drama) {
   const query = new URLSearchParams({ query: drama.title });
   const url = `${TMDB_BASE}/search/tv?${query.toString()}`;
   const res = await fetch(url, {
+    signal: AbortSignal.timeout(20000),
     headers: {
       "accept-language": "zh-CN,zh;q=0.9,en;q=0.8",
       "user-agent": USER_AGENT,
@@ -279,17 +269,19 @@ async function searchTmdbTv(drama) {
 
   const best = sorted[0]?.item ?? null;
   if (!best) return null;
+  if (sorted.length > 1) best.ambiguous = true;
   if (best.posterPath) return best;
   const posterPath = await extractPosterFromDetail(best.detailUrl);
   return posterPath
     ? { ...best, posterPath }
-    : sorted.find(({ item }) => item.posterPath)?.item ?? null;
+    : null;
 }
 
 async function searchDoubanMovie(drama) {
   const query = new URLSearchParams({ cat: "1002", q: drama.title });
   const url = `${DOUBAN_BASE}/search?${query.toString()}`;
   const res = await fetch(url, {
+    signal: AbortSignal.timeout(20000),
     headers: {
       "accept-language": "zh-CN,zh;q=0.9,en;q=0.8",
       "user-agent": USER_AGENT,
@@ -308,7 +300,9 @@ async function searchDoubanMovie(drama) {
     .map((item) => ({ item, score: scoreCandidate(drama, item) }))
     .sort((a, b) => b.score - a.score);
 
-  return sorted[0]?.item ?? null;
+  const best = sorted[0]?.item;
+  if (sorted[1]?.score >= MIN_MATCH_SCORE) best.ambiguous = true;
+  return best ?? null;
 }
 
 export async function searchPosterCandidate(drama) {
@@ -358,29 +352,36 @@ function centerCropToPoster(imageMeta) {
 
 async function ensurePosterDirs() {
   await fs.mkdir(path.join(POSTERS_DIR, "original"), { recursive: true });
-  for (const size of SIZES) {
+  for (const size of POSTER_SIZES) {
     await fs.mkdir(path.join(POSTERS_DIR, size.name), { recursive: true });
   }
 }
 
-async function savePosterVariants(dramaId, imageBuffer) {
+async function renderVariants(dramaId, imageBuffer, sizes) {
   const image = sharp(imageBuffer);
   const meta = await image.metadata();
   const crop = centerCropToPoster(meta);
   const cropped = image.extract(crop);
 
-  await cropped
-    .clone()
-    .webp({ quality: 95 })
-    .toFile(path.join(POSTERS_DIR, "original", `${dramaId}.webp`));
-
-  for (const size of SIZES) {
-    await cropped
-      .clone()
-      .resize(size.width, size.height, { fit: "cover" })
-      .webp({ quality: size.quality })
-      .toFile(path.join(POSTERS_DIR, size.name, `${dramaId}.webp`));
+  const files = [];
+  for (const size of sizes) {
+    const content = await cropped.clone().resize(size.width, size.height, { fit: "cover" })
+      .webp({ quality: size.quality, effort: 5 }).toBuffer();
+    files.push({ target: path.join(POSTERS_DIR, size.name, dramaId + ".webp"), content });
   }
+  return files;
+}
+
+export async function savePosterVariants(dramaId, imageBuffer) {
+  const files = await renderVariants(dramaId, imageBuffer, POSTER_SIZES);
+  // Preserve the untrimmed composition for future crops.
+  files.push({ target: path.join(POSTERS_DIR, "original", dramaId + ".webp"),
+    content: await imageBufferToWebp(imageBuffer) });
+  return files;
+}
+
+function imageBufferToWebp(buffer) {
+  return sharp(buffer).webp({ quality: 95 }).toBuffer();
 }
 
 async function fetchPosterBuffer(posterPathOrUrl) {
@@ -392,7 +393,7 @@ async function fetchPosterBuffer(posterPathOrUrl) {
     headers.referer = DOUBAN_IMAGE_REFERER;
   }
 
-  const res = await fetch(imageUrl, { headers });
+  const res = await fetch(imageUrl, { headers, signal: AbortSignal.timeout(20000) });
   if (!res.ok) {
     throw new Error(`Failed to download poster (${res.status})`);
   }
@@ -416,11 +417,26 @@ async function pauseBetweenRequests(options) {
 
 async function main() {
   const options = parseArgs();
-  const dramas = await readJson(DRAMAS_PATH);
+  let snapshot = await fs.readFile(DRAMAS_PATH, "utf8");
+  const dramas = JSON.parse(snapshot);
+  const error = validateContent(await readJson(path.join(ROOT_DIR, "data/dynasties.json")), dramas);
+  if (error) throw new Error(error);
+  const available = await Promise.all(POSTER_SIZES.map(async size =>
+    new Set(await fs.readdir(path.join(POSTERS_DIR, size.name)).catch(err => {
+      if (err.code !== "ENOENT") throw err;
+      return [];
+    }))));
 
-  const targets = dramas.filter((d) => options.force || !d.poster_url);
+
+  const missing = d => POSTER_SIZES.filter((_, i) => !available[i].has(d.id + ".webp"));
+  const targets = dramas.filter(d => options.repair
+    ? d.poster_url && missing(d).length
+    : options.force || !d.poster_url || missing(d).length);
   const picked = targets.slice(0, options.limit);
   if (picked.length && !options.dryRun) await ensurePosterDirs();
+  if (picked.length && options.dryRun && !options.reviewed && !options.repair) {
+    await Promise.all(picked.map(d => fs.rm(path.join(CACHE, d.id + ".json"), { force: true })));
+  }
 
   let updated = 0;
   let skipped = 0;
@@ -428,13 +444,42 @@ async function main() {
 
   for (const [index, drama] of picked.entries()) {
     try {
-      const match = await searchPosterCandidate(drama);
+      if (options.repair) {
+        const sizes = missing(drama);
+        const original = await fs.readFile(path.join(POSTERS_DIR, "original", drama.id + ".webp"));
+        const files = await renderVariants(drama.id, original, sizes);
+        if (!options.dryRun) {
+          await replaceBatch(files.map(file => ({ ...file, expected: null })));
+          updated++;
+        }
+        console.log(options.dryRun ? "待修复" : "已修复", drama.title, sizes.map(s => s.name).join(", "));
+        continue;
+      }
+      const file = path.join(CACHE, drama.id + ".json");
+      const images = new Map();
+      if (!options.dryRun) {
+        for (const size of [...POSTER_SIZES.map(size => size.name), "original"]) {
+          const target = path.join(POSTERS_DIR, size, drama.id + ".webp");
+          images.set(target, await readSnapshot(target));
+        }
+      }
+      let match;
+      if (options.reviewed) {
+        const plan = await readJson(file);
+        if (plan.title !== drama.title || plan.year !== drama.release_year) throw new Error("候选已过期");
+        match = plan.match;
+      } else {
+        match = await searchPosterCandidate(drama);
+      }
       if (!match?.posterPath) {
         skipped += 1;
         console.log(`skip(no poster): ${drama.title}`);
         continue;
       }
 
+      const url = new URL(match.posterPath);
+      if (url.protocol !== "https:" || !/(^|\.)(doubanio\.com|tmdb\.org|themoviedb\.org)$/.test(url.hostname))
+        throw new Error("图片来源不受支持");
       const score = scoreCandidate(drama, match);
       if (score < MIN_MATCH_SCORE) {
         skipped += 1;
@@ -442,7 +487,16 @@ async function main() {
         continue;
       }
 
+      const exactYear = Number(match.first_air_date?.slice(0, 4)) === drama.release_year;
+      if (!options.reviewed && !options.dryRun && (!exactYear || match.ambiguous)) {
+        skipped++;
+        console.warn("版本待确认，请先 --dry-run 核对后用 --reviewed：" + drama.title);
+        continue;
+      }
       if (options.dryRun) {
+        await fs.mkdir(CACHE, { recursive: true });
+        await writeJson(file, { title: drama.title, year: drama.release_year, match });
+        console.log(match.posterPath);
         console.log(
           `dry-run: ${drama.title} <- ${match.name} (${match.first_air_date ?? "n/a"})`,
         );
@@ -450,8 +504,16 @@ async function main() {
       }
 
       const buffer = await fetchPosterBuffer(match.posterPath);
-      await savePosterVariants(drama.id, buffer);
-      drama.poster_url = `/posters/medium/${drama.id}.webp`;
+      const files = await savePosterVariants(drama.id, buffer);
+      const next = dramas.map(d => d === drama ? { ...d, poster_url: "/posters/medium/" + d.id + ".webp", poster_source: match.posterPath } : d);
+      const content = JSON.stringify(next, null, 2) + "\n";
+      await replaceBatch([
+        ...files.map(file => ({ ...file, expected: images.get(file.target) })),
+        { target: DRAMAS_PATH, expected: snapshot, content },
+      ]);
+      snapshot = content;
+      Object.assign(drama, next[dramas.indexOf(drama)]);
+      if (options.reviewed) await fs.rm(file, { force: true });
       updated += 1;
       console.log(
         `updated: ${drama.title} <- ${match.name} (${match.source ?? "unknown"})`,
@@ -460,13 +522,10 @@ async function main() {
       failed += 1;
       console.error(`failed: ${drama.title} (${err.message})`);
     } finally {
-      if (index < picked.length - 1) await pauseBetweenRequests(options);
+      if (!options.repair && index < picked.length - 1) await pauseBetweenRequests(options);
     }
   }
 
-  if (!options.dryRun && updated > 0) {
-    await writeJson(DRAMAS_PATH, dramas);
-  }
 
   console.log(
     `done. selected=${picked.length}, updated=${updated}, skipped=${skipped}, failed=${failed}, dryRun=${options.dryRun}`,
@@ -475,7 +534,7 @@ async function main() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((err) => {
+  withPosterLock(path.dirname(DRAMAS_PATH), main).catch((err) => {
     console.error(err.message);
     process.exitCode = 1;
   });

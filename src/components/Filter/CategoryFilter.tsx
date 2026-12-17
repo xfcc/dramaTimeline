@@ -1,53 +1,22 @@
-"use client";
-
 import type { DramaCategory } from "@/types";
 
-function OptionButton({
-  label,
-  active,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={[
-        "relative px-3 py-1 text-sm transition-colors",
-        active ? "text-[color:var(--fg-primary)]" : "text-[color:var(--fg-muted)] hover:text-[color:var(--fg-primary)]",
-      ].join(" ")}
-    >
-      {label}
-      {active ? (
-        <span className="absolute -bottom-1 left-2 right-2 h-px bg-[color:var(--timeline-gold)]" />
-      ) : null}
-    </button>
-  );
-}
+export type Filter = DramaCategory | "all";
+const labels = { all: "全部", serious: "严肃正剧", romance: "史事演义" };
 
-export function CategoryFilter({
-  value,
-  onChange,
-}: {
-  value: DramaCategory;
-  onChange: (v: DramaCategory) => void;
+export function CategoryFilter({ value, counts, onChange }: {
+  value: Filter;
+  counts: Record<Filter, number>;
+  onChange: (value: Filter) => void;
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-2 py-1 backdrop-blur-md">
-      <OptionButton
-        label="严肃正剧"
-        active={value === "serious"}
-        onClick={() => onChange("serious")}
-      />
-      <div className="h-4 w-px bg-white/10" />
-      <OptionButton
-        label="史事演义"
-        active={value === "romance"}
-        onClick={() => onChange("romance")}
-      />
+    <div className="flex gap-1" role="group" aria-label="创作类型">
+      {(Object.keys(labels) as Filter[]).map(key => (
+        <button key={key} type="button" aria-pressed={value === key}
+          className="rounded-full px-2 py-2 text-sm text-[var(--fg-muted)] aria-pressed:bg-white/10 aria-pressed:text-[var(--timeline-gold)]"
+          onClick={() => onChange(key)}>
+          {labels[key]} {counts[key]}
+        </button>
+      ))}
     </div>
   );
 }

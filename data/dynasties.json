@@ -6,7 +6,6 @@
     "end_year": -221,
     "display_order": 5,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-warringStates)"
   },
   {
@@ -16,7 +15,6 @@
     "end_year": -206,
     "display_order": 10,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-qin)"
   },
   {
@@ -26,7 +24,6 @@
     "end_year": -202,
     "display_order": 15,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-chuHan)"
   },
   {
@@ -36,7 +33,6 @@
     "end_year": 220,
     "display_order": 20,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-han)"
   },
   {
@@ -46,7 +42,6 @@
     "end_year": 8,
     "display_order": 21,
     "parent_id": "han",
-    "track": "main",
     "color": "var(--dyn-han)"
   },
   {
@@ -56,7 +51,6 @@
     "end_year": 23,
     "display_order": 22,
     "parent_id": "han",
-    "track": "main",
     "color": "var(--dyn-xin)"
   },
   {
@@ -66,7 +60,6 @@
     "end_year": 220,
     "display_order": 23,
     "parent_id": "han",
-    "track": "main",
     "color": "var(--dyn-han)"
   },
   {
@@ -76,7 +69,6 @@
     "end_year": 280,
     "display_order": 30,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-threeKingdoms)"
   },
   {
@@ -86,7 +78,6 @@
     "end_year": 266,
     "display_order": 31,
     "parent_id": "threeKingdoms",
-    "track": "main",
     "color": "var(--dyn-wei)"
   },
   {
@@ -96,7 +87,6 @@
     "end_year": 263,
     "display_order": 32,
     "parent_id": "threeKingdoms",
-    "track": "main",
     "color": "var(--dyn-shu)"
   },
   {
@@ -106,7 +96,6 @@
     "end_year": 280,
     "display_order": 33,
     "parent_id": "threeKingdoms",
-    "track": "main",
     "color": "var(--dyn-wu)"
   },
   {
@@ -116,7 +105,6 @@
     "end_year": 420,
     "display_order": 35,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-jin)"
   },
   {
@@ -126,7 +114,6 @@
     "end_year": 589,
     "display_order": 37,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-northernAndSouthern)"
   },
   {
@@ -136,7 +123,6 @@
     "end_year": 618,
     "display_order": 38,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-sui)"
   },
   {
@@ -146,7 +132,6 @@
     "end_year": 907,
     "display_order": 40,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-tang)"
   },
   {
@@ -156,7 +141,6 @@
     "end_year": 979,
     "display_order": 45,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-fiveDynastiesTenKingdoms)"
   },
   {
@@ -166,7 +150,6 @@
     "end_year": 1279,
     "display_order": 47,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-song)"
   },
   {
@@ -176,7 +159,6 @@
     "end_year": 1279,
     "display_order": 50,
     "parent_id": "songLiaoXiaJin",
-    "track": "main",
     "color": "var(--dyn-song)"
   },
   {
@@ -186,7 +168,6 @@
     "end_year": 1127,
     "display_order": 51,
     "parent_id": "song",
-    "track": "main",
     "color": "var(--dyn-song)"
   },
   {
@@ -196,7 +177,6 @@
     "end_year": 1279,
     "display_order": 52,
     "parent_id": "song",
-    "track": "main",
     "color": "var(--dyn-song)"
   },
   {
@@ -206,7 +186,6 @@
     "end_year": 1125,
     "display_order": 48,
     "parent_id": "songLiaoXiaJin",
-    "track": "main",
     "color": "var(--dyn-liao)"
   },
   {
@@ -216,7 +195,6 @@
     "end_year": 1227,
     "display_order": 49,
     "parent_id": "songLiaoXiaJin",
-    "track": "main",
     "color": "var(--dyn-westernXia)"
   },
   {
@@ -226,8 +204,16 @@
     "end_year": 1234,
     "display_order": 53,
     "parent_id": "songLiaoXiaJin",
-    "track": "main",
     "color": "var(--dyn-jinDynasty)"
+  },
+  {
+    "id": "mongol",
+    "name": "大蒙古国",
+    "start_year": 1206,
+    "end_year": 1271,
+    "display_order": 55,
+    "parent_id": null,
+    "color": "var(--dyn-yuan)"
   },
   {
     "id": "yuan",
@@ -236,7 +222,6 @@
     "end_year": 1368,
     "display_order": 60,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-yuan)"
   },
   {
@@ -246,7 +231,6 @@
     "end_year": 1644,
     "display_order": 70,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-ming)"
   },
   {
@@ -256,7 +240,6 @@
     "end_year": 1912,
     "display_order": 80,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-qing)"
   },
   {
@@ -266,7 +249,15 @@
     "end_year": 1949,
     "display_order": 90,
     "parent_id": null,
-    "track": "main",
     "color": "var(--dyn-republicOfChina)"
+  },
+  {
+    "id": "unassigned",
+    "name": "朝代待考",
+    "start_year": null,
+    "end_year": null,
+    "display_order": 101,
+    "parent_id": null,
+    "color": "var(--dyn-jin)"
   }
 ]

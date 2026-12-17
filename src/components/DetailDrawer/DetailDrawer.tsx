@@ -1,19 +1,16 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { years } from "../../../shared/timeline.mjs";
 import Image from "next/image";
+import { TextPoster } from "@/components/TextPoster";
 
-import type { Drama, Dynasty } from "@/types";
+import type { Drama } from "@/types";
 
 function formatRatingCount(count: number | null) {
   if (count == null) return null;
   if (count >= 10000) return `${(count / 10000).toFixed(1)}万人`;
   return `${count}人`;
-}
-
-function formatYear(year: number) {
-  if (year < 0) return `前${Math.abs(year)}年`;
-  return `${year}年`;
 }
 
 function categoryLabel(category: Drama["category"]) {
@@ -22,20 +19,13 @@ function categoryLabel(category: Drama["category"]) {
 
 export function DetailDrawer({
   drama,
-  dynasties,
   trigger,
   onClose,
 }: {
   drama: Drama;
-  dynasties: Dynasty[];
-  trigger: HTMLButtonElement;
+  trigger: HTMLButtonElement | null;
   onClose: () => void;
 }) {
-  const dynastyMap = new Map<string, string>(
-    dynasties.map((d) => [d.id, d.name]),
-  );
-  const dynastyName = dynastyMap.get(drama.dynasty_id) ?? "";
-
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const platforms = drama.platforms.filter((platform) => platform.url.trim());
@@ -47,14 +37,15 @@ export function DetailDrawer({
     closeRef.current?.focus();
     return () => {
       dialog.close();
-      trigger.focus({ preventScroll: true });
+      trigger?.focus({ preventScroll: true });
     };
   }, [trigger]);
 
   const ratingText =
     drama.douban_rating == null
       ? "暂无评分"
-      : `${drama.douban_rating.toFixed(1)}（${formatRatingCount(drama.douban_rating_count) ?? "—"}）`;
+      : drama.douban_rating.toFixed(1);
+  const count = drama.rating_date && drama.rating_source && formatRatingCount(drama.douban_rating_count);
 
   return (
       <dialog
@@ -106,44 +97,6 @@ export function DetailDrawer({
           </div>
 
           <div className="flex flex-col gap-6 p-6">
-            {/* Poster 2:3 */}
-            <div className="flex justify-center">
-              <div
-                className="relative max-w-full overflow-hidden rounded-lg bg-white/10"
-                style={{
-                  width: 240,
-                  aspectRatio: "2/3",
-                }}
-              >
-                {drama.poster_url ? (
-                  <Image
-                    src={drama.poster_url}
-                    alt=""
-                    width={240}
-                    height={360}
-                    unoptimized
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center text-[color:var(--fg-muted)]/40">
-                    <svg
-                      className="h-16 w-16"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={1.2}
-                        d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"
-                      />
-                    </svg>
-                  </div>
-                )}
-              </div>
-            </div>
-
             {/* Title */}
             <h2 className="font-[family-name:var(--font-noto-serif)] text-2xl font-semibold tracking-wide text-[color:var(--fg-primary)]">
               {drama.title}
@@ -162,18 +115,6 @@ export function DetailDrawer({
                 {categoryLabel(drama.category)}
               </span>
             </div>
-
-            {/* Rating block */}
-            <div className="rounded-lg border border-white/10 bg-white/5 px-4 py-3">
-              <div className="text-[11px] uppercase tracking-wider text-[color:var(--fg-muted)]">
-                豆瓣
-              </div>
-              <div className="mt-1 text-lg font-medium text-[color:var(--fg-primary)]">
-                {ratingText}
-              </div>
-            </div>
-
-            <div className="h-px bg-white/10" />
 
             {/* Historical anchor */}
             <div>
@@ -201,7 +142,7 @@ export function DetailDrawer({
                 主题朝代
               </div>
               <p className="mt-1.5 text-sm text-[color:var(--fg-primary)]">
-                {dynastyName || "—"}
+                {drama.theme}
               </p>
             </div>
 
@@ -211,16 +152,59 @@ export function DetailDrawer({
                 剧情年代
               </div>
               <p className="mt-1.5 text-sm text-[color:var(--fg-primary)]">
-                {formatYear(drama.story_start_year)} –{" "}
-                {formatYear(drama.story_end_year)}
+                {years(drama.story_start_year, drama.story_end_year, drama.time_basis, drama.story_period)}
               </p>
             </div>
 
+            {drama.periods.length > 0 && drama.periods.join() !== drama.theme && (
+              <p className="text-sm text-[var(--fg-muted)]">与剧情年代重叠的时段 · {drama.periods.join("、")}</p>
+            )}
+            {drama.sources && <div className="flex flex-wrap gap-3 text-sm">{drama.sources.map((url,i) =>
+              <a key={url} href={url} target="_blank" rel="noreferrer" className="underline">{i + 1}. {new URL(url).hostname.replace(/^www\./, "")}</a>)}</div>}
+            {/* Rating block */}
+            <div className="rounded-lg border border-white/10 bg-white/5 px-4 py-3">
+              <div className="text-[11px] uppercase tracking-wider text-[color:var(--fg-muted)]">
+                豆瓣 · 评分快照
+              </div>
+              <div className="mt-1 text-lg font-medium text-[color:var(--fg-primary)]">
+                {ratingText}{count && "（" + count + "）"}
+                {drama.rating_source && drama.rating_date && <a className="ml-2 text-xs underline" href={drama.rating_source} target="_blank" rel="noreferrer">豆瓣条目 · {drama.rating_date}</a>}
+              </div>
+            </div>
+
+            <div className="h-px bg-white/10" />
+
+            {/* Poster 2:3 */}
+            <div className="flex justify-center">
+              <div
+                className="relative max-w-full overflow-hidden rounded-lg bg-white/10"
+                style={{
+                  width: 240,
+                  aspectRatio: "2/3",
+                }}
+              >
+                {drama.poster_url ? (
+                  <Image
+                    src={drama.poster_url}
+                    alt=""
+                    width={240}
+                    height={360}
+                    unoptimized
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <TextPoster drama={drama} />
+                )}
+              </div>
+            </div>
+
             {/* Platforms */}
-            {platforms.length > 0 && (
+            {platforms.length === 0 ? (
+              <p className="text-sm text-[color:var(--fg-muted)]">在哪看 · 暂无已核实入口</p>
+            ) : (
               <div>
                 <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
-                  在哪看
+                  在哪看 · 播放受地区、会员和版权限制
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {platforms.map((p) => (
@@ -231,7 +215,9 @@ export function DetailDrawer({
                       rel="noreferrer"
                       className="max-w-full rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-sm break-words text-[color:var(--fg-primary)] hover:bg-white/10"
                     >
-                      {p.name}
+                      {p.name} ↗
+                      <span className="ml-2 text-xs text-[color:var(--fg-muted)]">{p.checked_at} 核对</span>
+                      {p.note && <span className="block text-xs leading-5">{p.note}</span>}
                     </a>
                   ))}
                 </div>

@@ -1,9 +1,22 @@
-import { rm } from "node:fs/promises";
+import { readFile, readdir, rm } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { POSTER_SIZES } from "./poster-assets.mjs";
 
-// Next copies public/ into out/. Keep archival sizes in public/ for content bundles.
-for (const size of ["large", "original"]) {
-  await rm(new URL(`../out/posters/${size}/`, import.meta.url), {
-    recursive: true,
-    force: true,
-  });
+// Next copies all of public/. Only publish live variants referenced by this catalog.
+const root = fileURLToPath(new URL("../out/posters/", import.meta.url));
+const dramas = JSON.parse(await readFile(new URL("../data/dramas.json", import.meta.url), "utf8"));
+const names = new Set(dramas.filter(d => d.poster_url).map(d => d.id + ".webp"));
+const sizes = new Set(POSTER_SIZES.map(s => s.name));
+for (const entry of await readdir(root, { withFileTypes: true })) {
+  const dir = join(root, entry.name);
+  if (!entry.isDirectory() || !sizes.has(entry.name)) {
+    await rm(dir, { recursive: true, force: true });
+    continue;
+  }
+  for (const file of await readdir(dir, { withFileTypes: true })) {
+    if (!file.isFile() || !names.has(file.name)) {
+      await rm(join(dir, file.name), { recursive: true, force: true });
+    }
+  }
 }

@@ -3,1424 +3,3414 @@
     "id": "dongzhoulieguochunqiu",
     "title": "东周列国·春秋篇",
     "category": "serious",
-    "douban_rating": 9,
-    "douban_rating_count": 18000,
+    "douban_rating": 9.4,
+    "douban_rating_count": 20654,
     "episode_count": 30,
     "release_year": 1996,
-    "story_start_year": -770,
-    "story_end_year": -476,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
-    "historical_anchor": "春秋列国纷争（-770 至 -476）",
+    "historical_anchor": "从周幽王烽火戏诸侯到春秋列国争霸、吴越交锋",
     "core_tension": "礼崩乐坏中的王道与霸道之争",
     "poster_url": "/posters/medium/dongzhoulieguochunqiu.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "哔哩哔哩",
+        "url": "https://www.bilibili.com/bangumi/play/ep468833/",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.cctv.com/news/special/shaseng/20090413/105604.shtml",
+      "https://news.cctv.com/2019/04/14/ARTIIzLKz2P6djDhPTyGetFu190414.shtml"
+    ],
+    "story_period": "西周末至春秋",
+    "rating_source": "https://movie.douban.com/subject/2341884/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "dongzhoulieguozhanguo",
     "title": "东周列国·战国篇",
     "category": "serious",
-    "douban_rating": 8,
-    "douban_rating_count": 12000,
+    "douban_rating": 7.8,
+    "douban_rating_count": 4674,
     "episode_count": 32,
     "release_year": 1997,
-    "story_start_year": -475,
-    "story_end_year": -221,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
-    "historical_anchor": "战国七雄争霸（-475 至 -221）",
+    "historical_anchor": "东周王室衰微，豫让刺赵襄子等故事串起列国争雄",
     "core_tension": "合纵连横间的存亡博弈",
     "poster_url": "/posters/medium/dongzhoulieguozhanguo.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视频",
+        "url": "https://w.yangshipin.cn/video?type=0&vid=o000088hia9",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/2007-02-08/ba1443390.shtml",
+      "https://ent.sina.com.cn/v/2008-01-29/19561896777.shtml"
+    ],
+    "story_period": "战国",
+    "rating_source": "https://movie.douban.com/subject/2972189/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "daqindiguozhiliebian",
     "title": "大秦帝国之裂变",
     "category": "serious",
     "douban_rating": 9.3,
-    "douban_rating_count": 95000,
+    "douban_rating_count": 91811,
     "episode_count": 51,
     "release_year": 2009,
-    "story_start_year": -361,
+    "story_start_year": -362,
     "story_end_year": -338,
-    "dynasty_id": "qin",
-    "historical_anchor": "秦孝公商鞅变法（-361 至 -338）",
+    "dynasty_id": "springAndAutumnWarringStates",
+    "historical_anchor": "秦魏少梁交战，秦孝公求贤，卫鞅在秦国推行变法",
     "core_tension": "一场以生命为赌注的制度革命",
     "poster_url": "/posters/medium/daqindiguozhiliebian.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视频",
+        "url": "https://m.yangshipin.cn/video?type=0&vid=k000060bxtc&cid=8y6rs7xmqm3udvi",
+        "checked_at": "2026-12-17"
+      },
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrhc2fe5.html",
+        "checked_at": "2026-12-17",
+        "note": "平台为 48 集版"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://yule.sohu.com/20091113/n268194217.shtml",
+      "https://ent.sina.com.cn/v/2009-12-01/23402793874.shtml",
+      "https://thetvdb.com/series/the-qin-empire/allseasons/official"
+    ],
+    "rating_source": "https://movie.douban.com/subject/3114220/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "daqindiguozhizongheng",
     "title": "大秦帝国之纵横",
     "category": "serious",
     "douban_rating": 9.3,
-    "douban_rating_count": 58000,
+    "douban_rating_count": 85546,
     "episode_count": 43,
     "release_year": 2013,
-    "story_start_year": -337,
-    "story_end_year": -311,
-    "dynasty_id": "qin",
-    "historical_anchor": "秦惠文王张仪连横（-337 至 -311）",
+    "story_start_year": -338,
+    "story_end_year": -307,
+    "dynasty_id": "springAndAutumnWarringStates",
+    "historical_anchor": "从商鞅身后秦国政局变化、六国合纵抗秦，讲到秦武王举鼎身亡",
     "core_tension": "国家博弈中的纵横捭阖",
     "poster_url": "/posters/medium/daqindiguozhizongheng.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2013/08/22/VIDA1377153921780563.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://tv.cctv.com/2013/08/22/VIDA1377153921780563.shtml",
+      "https://m.tvmao.com/mip_drama/Kh0xZCg%3D/episode/13-41",
+      "https://www.bjcc.gov.cn/article/50163165.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/4858790/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhaoshigueran",
     "title": "赵氏孤儿案",
     "category": "romance",
-    "douban_rating": 7.8,
-    "douban_rating_count": 28000,
+    "douban_rating": 8.1,
+    "douban_rating_count": 7917,
     "episode_count": 41,
     "release_year": 2013,
-    "story_start_year": -597,
-    "story_end_year": -583,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
-    "historical_anchor": "晋国赵氏灭族与复仇（约-597 至 -583）",
+    "historical_anchor": "剧中屠岸贾构陷赵氏，程婴冒死保住赵氏孤儿",
     "core_tension": "复仇与正义在权力面前的艰难抉择",
     "poster_url": "/posters/medium/zhaoshigueran.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/4h3c93w0adi9vzb/g4102f1ju9w.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tv.cctv.com/2013/03/12/VIDA1363083692730704.shtml"
+    ],
+    "story_period": "春秋·晋国",
+    "rating_source": "https://movie.douban.com/subject/10527293/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "miyuezhuan",
     "title": "芈月传",
     "category": "romance",
-    "douban_rating": 6.1,
-    "douban_rating_count": 210000,
+    "douban_rating": 6.2,
+    "douban_rating_count": 131292,
     "episode_count": 81,
     "release_year": 2015,
-    "story_start_year": -329,
-    "story_end_year": -265,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
-    "historical_anchor": "秦宣太后芈八子（约-329 至 -265）",
+    "historical_anchor": "芈月从楚国进入秦宫，成为秦宣太后",
     "core_tension": "从楚国公主到大秦太后的权谋人生",
     "poster_url": "/posters/medium/miyuezhuan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/xfxd9mej2luhfoz/s00190fcjfl.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/m/2015-01-30/doc-iawzunex9561008.shtml"
+    ],
+    "story_period": "战国·秦国",
+    "rating_source": "https://movie.douban.com/subject/21766654/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "daqindiguozhijueqi",
     "title": "大秦帝国之崛起",
     "category": "serious",
-    "douban_rating": 8.5,
-    "douban_rating_count": 42000,
+    "douban_rating": 8.4,
+    "douban_rating_count": 75319,
     "episode_count": 40,
     "release_year": 2017,
     "story_start_year": -306,
     "story_end_year": -251,
-    "dynasty_id": "qin",
-    "historical_anchor": "秦昭襄王至长平之战（-306 至 -251）",
+    "dynasty_id": "springAndAutumnWarringStates",
+    "historical_anchor": "以秦昭襄王在位时期为主轴，讲述嬴稷掌权、长平之战和秦取九鼎",
     "core_tension": "统一进程中的铁血与人性",
     "poster_url": "/posters/medium/daqindiguozhijueqi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2017/02/07/VIDAsnzp9TA5AVrfrxbsMlmR170207.shtml",
+        "checked_at": "2026-12-17",
+        "note": "平台为 34 集版"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://tv.cctv.com/2017/02/07/VIDAsnzp9TA5AVrfrxbsMlmR170207.shtml",
+      "https://1118.cctv.com/2017/02/13/ARTIvB1ALTA6LlITpj19ObeM170213.shtml",
+      "https://www.mianchi.gov.cn/136963/617099616/2014942.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/5923466/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "daqinfu",
     "title": "大秦赋",
     "category": "serious",
-    "douban_rating": 7,
-    "douban_rating_count": 76000,
+    "douban_rating": 5.4,
+    "douban_rating_count": 135905,
     "episode_count": 78,
     "release_year": 2020,
-    "story_start_year": -247,
+    "story_start_year": -259,
     "story_end_year": -221,
-    "dynasty_id": "qin",
-    "historical_anchor": "秦始皇统一六国（-247 至 -221）",
+    "dynasty_id": "springAndAutumnWarringStates",
+    "historical_anchor": "从邯郸之战与嬴政出生到秦灭六国、统一天下",
     "core_tension": "统一的代价：法与人、国与家的碰撞",
     "poster_url": "/posters/medium/daqinfu.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2020/11/30/VIDAgebq1gBc7EB3jtZwdFo7201130.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://tv.cctv.com/2020/11/30/VIDAgebq1gBc7EB3jtZwdFo7201130.shtml",
+      "https://www.thepaper.cn/newsDetail_forward_10558062"
+    ],
+    "rating_source": "https://movie.douban.com/subject/26413293/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "chuhanchuanqi",
     "title": "楚汉传奇",
     "category": "serious",
     "douban_rating": 7.6,
-    "douban_rating_count": 54000,
+    "douban_rating_count": 31075,
     "episode_count": 80,
     "release_year": 2012,
-    "story_start_year": -209,
-    "story_end_year": -202,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "chuHan",
-    "historical_anchor": "秦末楚汉相争（-209 至 -202）",
+    "historical_anchor": "秦二世继位后各地起兵，刘邦与项羽争夺天下",
     "core_tension": "英雄竞逐：项羽与刘邦的时代分野",
     "poster_url": "/posters/medium/chuhanchuanqi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/playlist?list=PLtt_YYUGi1gVHn-dt8TcFvvMSnsHznXXU",
+        "checked_at": "2026-12-17",
+        "note": "China Zone · 80 集播放列表"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/f/v/chuhcqi/",
+      "https://ent.sina.com.cn/v/m/2013-01-18/19003839399.shtml?from=wap"
+    ],
+    "story_period": "秦末至汉初",
+    "rating_source": "https://movie.douban.com/subject/6804373/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "dahantianzi",
     "title": "大汉天子",
     "category": "romance",
-    "douban_rating": 8,
-    "douban_rating_count": 65000,
+    "douban_rating": 7.8,
+    "douban_rating_count": 45462,
     "episode_count": 40,
     "release_year": 2001,
-    "story_start_year": -140,
-    "story_end_year": -87,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "westernHan",
-    "historical_anchor": "汉武帝刘彻少年登基（约-140 至 -87）",
+    "historical_anchor": "青年刘彻走上皇位，面对宫廷内外的权力争夺",
     "core_tension": "少年天子的热血与宫廷暗流",
     "poster_url": "/posters/medium/dahantianzi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrk3r02l.html",
+        "checked_at": "2026-12-17",
+        "note": "平台为 41 集版"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.cctv.com/entertainment/zongyikuaibao/sanji/1012zy03.html"
+    ],
+    "story_period": "西汉·武帝早年",
+    "rating_source": "https://movie.douban.com/subject/2343687/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "hanwudadi",
     "title": "汉武大帝",
     "category": "serious",
-    "douban_rating": 9,
-    "douban_rating_count": 82000,
+    "douban_rating": 9.3,
+    "douban_rating_count": 80527,
     "episode_count": 58,
     "release_year": 2005,
-    "story_start_year": -156,
-    "story_end_year": -87,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "westernHan",
-    "historical_anchor": "汉武帝在位（-156 至 -87）",
+    "historical_anchor": "从景帝平定七国之乱讲到刘彻执政与汉匈交锋",
     "core_tension": "文治武功背后的帝王孤独",
     "poster_url": "/posters/medium/hanwudadi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/11/27/VIDA1353995296958109.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tv.cctv.com/v/vd/VIDA1353995296958109.html"
+    ],
+    "story_period": "西汉·景帝至武帝",
+    "rating_source": "https://movie.douban.com/subject/2411184/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "meirenxinji",
     "title": "美人心计",
     "category": "romance",
-    "douban_rating": 7.5,
-    "douban_rating_count": 120000,
+    "douban_rating": 7.8,
+    "douban_rating_count": 195484,
     "episode_count": 40,
     "release_year": 2010,
-    "story_start_year": -202,
-    "story_end_year": -157,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "westernHan",
-    "historical_anchor": "西汉初年后宫（-202 至 -157）",
+    "historical_anchor": "窦漪房从宫女到皇后，卷入汉初宫廷权力更替",
     "core_tension": "乱世美人以智慧在后宫中求生",
     "poster_url": "/posters/medium/meirenxinji.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "芒果TV",
+        "url": "https://www.mgtv.com/h/296982.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/dianshiju/mrxj.html/"
+    ],
+    "story_period": "西汉初年",
+    "rating_source": "https://movie.douban.com/subject/3933008/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "sanguoyanyi",
     "title": "三国演义",
     "category": "serious",
     "douban_rating": 9.6,
-    "douban_rating_count": 220000,
+    "douban_rating_count": 195933,
     "episode_count": 84,
     "release_year": 1994,
     "story_start_year": 184,
     "story_end_year": 280,
     "dynasty_id": "threeKingdoms",
-    "historical_anchor": "东汉末至三国归晋（184-280）",
+    "historical_anchor": "黄巾起事背景下刘关张结义，魏蜀吴相争，最终三国归晋",
     "core_tension": "群雄逐鹿：权力、忠义与宿命的史诗",
     "poster_url": "/posters/medium/sanguoyanyi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/19/VIDA1355904363986430.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://ent.cctv.com/special/C18572/20070607/106277.shtml",
+      "https://m.thepaper.cn/newsDetail_forward_3206668"
+    ],
+    "rating_source": "https://movie.douban.com/subject/1830528/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "xinsanguo",
     "title": "新三国",
     "category": "serious",
-    "douban_rating": 7.9,
-    "douban_rating_count": 150000,
+    "douban_rating": 7.4,
+    "douban_rating_count": 102048,
     "episode_count": 95,
     "release_year": 2010,
-    "story_start_year": 184,
+    "story_start_year": 189,
     "story_end_year": 280,
     "dynasty_id": "threeKingdoms",
-    "historical_anchor": "东汉末至三国归晋（184-280）",
+    "historical_anchor": "董卓入京后群雄割据，经官渡、赤壁等战役走向三国鼎立，尾声交代归晋",
     "core_tension": "乱世枭雄的权谋与悲歌",
     "poster_url": "/posters/medium/xinsanguo.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/ceusrubximxm0g8.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://dianshiju.cctv.com/2010/12/30/VIDE1355930171153856.shtml",
+      "https://www.iqiyi.com/a_1urx0jxp7g1.html",
+      "https://tech.sina.com.cn/e/2010-08-22/00381467641.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/3237723/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "junshilianmeng",
     "title": "大军师司马懿之军师联盟",
     "category": "serious",
-    "douban_rating": 8.1,
-    "douban_rating_count": 180000,
+    "douban_rating": 8.2,
+    "douban_rating_count": 171205,
     "episode_count": 42,
     "release_year": 2017,
-    "story_start_year": 196,
-    "story_end_year": 226,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "wei",
-    "historical_anchor": "曹操至曹丕时期（196-226）",
+    "historical_anchor": "官渡之战前许都政争牵连司马家，司马懿后来辅佐曹丕",
     "core_tension": "乱世之中如何以隐忍换取生存空间",
     "poster_url": "/posters/medium/junshilianmeng.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XMjgzNzM0NTYxNg==.html",
+        "checked_at": "2026-12-17",
+        "note": "已核对优酷选集，直达页触发访问验证"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.cctv.com/2017/06/23/ARTIxarTTvo8V4aA3n6Yri1v170623.shtml",
+      "https://www.sohu.com/a/150071054_123753"
+    ],
+    "story_period": "东汉末至曹魏初年",
+    "rating_source": "https://movie.douban.com/subject/26605881/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "huxiaolongyin",
     "title": "大军师司马懿之虎啸龙吟",
     "category": "serious",
-    "douban_rating": 8,
-    "douban_rating_count": 140000,
+    "douban_rating": 8.4,
+    "douban_rating_count": 106102,
     "episode_count": 44,
     "release_year": 2017,
-    "story_start_year": 227,
-    "story_end_year": 265,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "wei",
-    "historical_anchor": "诸葛亮北伐至高平陵之变（227-265）",
+    "historical_anchor": "曹叡继位后，司马懿对阵诸葛亮，又与曹爽争夺朝政",
     "core_tension": "两个天才的宿命对决与权力的终极归宿",
     "poster_url": "/posters/medium/huxiaolongyin.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XMzIwMzg4NTkyOA==.html",
+        "checked_at": "2026-12-17",
+        "note": "已核对优酷选集，直达页触发访问验证"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://k.sina.com.cn/article_2810373291_a782e4ab0340097z9.html",
+      "https://www.tvmao.com/drama/YG4gW2Jf",
+      "https://www.sohu.com/a/364586926_120054912"
+    ],
+    "story_period": "三国·曹魏",
+    "rating_source": "https://movie.douban.com/subject/27087788/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "fengqilongxi",
     "title": "风起陇西",
     "category": "romance",
-    "douban_rating": 7.3,
-    "douban_rating_count": 85000,
+    "douban_rating": 8.1,
+    "douban_rating_count": 133542,
     "episode_count": 24,
     "release_year": 2022,
     "story_start_year": 228,
-    "story_end_year": 234,
+    "story_end_year": 228,
     "dynasty_id": "threeKingdoms",
-    "historical_anchor": "诸葛亮北伐期间谍战（228-234）",
+    "historical_anchor": "以诸葛亮第一次北伐失利至第二次北伐为主线，魏蜀暗战围绕泄密案展开",
     "core_tension": "谍影重重中的忠诚与背叛",
     "poster_url": "/posters/medium/fengqilongxi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/v_nwky80cww4.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://www.iq.com/wiki/zh_cn/album/1itakd3i5mp",
+      "https://wyb.chinawriter.com.cn/content/202206/08/content65109.html",
+      "https://jhj.hanzhong.gov.cn/hzjhjwz/lswh/202108/0e92e0eacfe14f77ad45f1fffe47554a.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/26766214/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "lanlingwang",
     "title": "兰陵王",
     "category": "romance",
     "douban_rating": 7.1,
-    "douban_rating_count": 75000,
+    "douban_rating_count": 50996,
     "episode_count": 46,
     "release_year": 2013,
-    "story_start_year": 541,
-    "story_end_year": 573,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "northernAndSouthern",
-    "historical_anchor": "北齐兰陵王高长恭（541-573）",
+    "historical_anchor": "北齐兰陵王高长恭在北齐与北周的纷争中与杨雪舞相恋",
     "core_tension": "战神的柔情与宿命",
     "poster_url": "/posters/medium/lanlingwang.webp",
-    "platforms": []
-  },
-  {
-    "id": "langyabang",
-    "title": "琅琊榜",
-    "category": "romance",
-    "douban_rating": 9.4,
-    "douban_rating_count": 1100000,
-    "episode_count": 54,
-    "release_year": 2015,
-    "story_start_year": 527,
-    "story_end_year": 530,
-    "dynasty_id": "northernAndSouthern",
-    "historical_anchor": "以南朝梁为意象的架空朝代（约527-530）",
-    "core_tension": "复仇与正义：一场以智谋重塑权力格局的清算",
-    "poster_url": "/posters/medium/langyabang.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/twt6ahdnsy0uqdd/s0012wq3ol1.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://dianshiju.cctv.com/2013/08/06/VIDA1375756573036139.shtml",
+      "https://ent.sina.com.cn/f/v/lanlingwang/"
+    ],
+    "story_period": "南北朝·北齐",
+    "rating_source": "https://movie.douban.com/subject/10566582/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "suitangyingxiongzhuan",
     "title": "隋唐英雄传",
     "category": "romance",
-    "douban_rating": 7.9,
-    "douban_rating_count": 45000,
+    "douban_rating": 8.1,
+    "douban_rating_count": 40380,
     "episode_count": 40,
     "release_year": 2003,
-    "story_start_year": 600,
-    "story_end_year": 628,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "sui",
-    "historical_anchor": "隋末群雄并起至唐初（600-628）",
+    "historical_anchor": "杨广夺位前后天下动荡，秦琼、程咬金等人投身瓦岗起义",
     "core_tension": "乱世英雄的义与命",
     "poster_url": "/posters/medium/suitangyingxiongzhuan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj5onv5.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrj5onv5.html"
+    ],
+    "story_period": "隋末唐初",
+    "rating_source": "https://movie.douban.com/subject/2364060/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "wuzetian",
     "title": "武则天",
     "category": "serious",
-    "douban_rating": 8.3,
-    "douban_rating_count": 32000,
+    "douban_rating": 8.4,
+    "douban_rating_count": 29431,
     "episode_count": 30,
     "release_year": 1995,
-    "story_start_year": 637,
+    "story_start_year": 641,
     "story_end_year": 705,
     "dynasty_id": "tang",
-    "historical_anchor": "武则天一生（637-705）",
+    "historical_anchor": "从贞观十五年的唐宫生活讲到武则天称帝与晚年",
     "core_tension": "一个女人如何颠覆千年帝制规则",
     "poster_url": "/posters/medium/wuzetian.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrifs6we.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrifs6we.html",
+      "https://oss.ly.gov.cn/upload-file/files/20241218/4bf4f3e74241441c9b6f9dc5f46ace8f.pdf#page=149"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2208933/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shentandirenjie",
     "title": "神探狄仁杰",
     "category": "romance",
-    "douban_rating": 8.7,
-    "douban_rating_count": 95000,
+    "douban_rating": 9.2,
+    "douban_rating_count": 112417,
     "episode_count": 30,
     "release_year": 2004,
-    "story_start_year": 690,
-    "story_end_year": 700,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "tang",
-    "historical_anchor": "武周时期狄仁杰断案（690-700）",
+    "historical_anchor": "武则天当政，狄仁杰追查突厥使团遇袭等案",
     "core_tension": "以探案守护正义与苍生",
     "poster_url": "/posters/medium/shentandirenjie.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/11/30/VIDA1354264360567309.shtml",
+        "checked_at": "2026-12-17",
+        "note": "平台为 27 集版"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://english.cctv.com/program/fyjc/20051103/101087.shtml",
+      "https://www.iqiyi.com/a_1b3bvw9jxy5.html"
+    ],
+    "story_period": "武周",
+    "rating_source": "https://movie.douban.com/subject/2995948/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhenguanzhizhi",
     "title": "贞观之治",
     "category": "serious",
-    "douban_rating": 9.1,
-    "douban_rating_count": 41000,
+    "douban_rating": 9.3,
+    "douban_rating_count": 28214,
     "episode_count": 50,
     "release_year": 2006,
-    "story_start_year": 626,
+    "story_start_year": 620,
     "story_end_year": 649,
     "dynasty_id": "tang",
-    "historical_anchor": "玄武门之变后至贞观之治（626-649）",
+    "historical_anchor": "李世民东征洛阳，经历玄武门之变、贞观施政，直至病逝",
     "core_tension": "以制度与用人塑造盛世：权力如何被驯化",
     "poster_url": "/posters/medium/zhenguanzhizhi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/page/o41002jl80a.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://tvguide.cctv.com/20061225/103603.shtml",
+      "https://ent.sina.com.cn/v/2006-11-28/ba1347311.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2155164/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "datangrongyao",
     "title": "大唐荣耀",
     "category": "romance",
-    "douban_rating": 6.7,
-    "douban_rating_count": 130000,
+    "douban_rating": 6.9,
+    "douban_rating_count": 126514,
     "episode_count": 60,
     "release_year": 2017,
-    "story_start_year": 742,
-    "story_end_year": 762,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "tang",
-    "historical_anchor": "安史之乱前后（742-762）",
+    "historical_anchor": "沈珍珠与广平王李俶因安史之乱离散",
     "core_tension": "盛世崩塌中的爱情与家国",
     "poster_url": "/posters/medium/datangrongyao.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/jwplwx9ootoigud.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/m/2017-02-09/doc-ifyameqr7352017.shtml",
+      "https://www.iqiyi.com/a_19rrh91op9.html"
+    ],
+    "story_period": "唐·安史之乱前后",
+    "rating_source": "https://movie.douban.com/subject/24827545/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "changan12shichen",
     "title": "长安十二时辰",
     "category": "romance",
-    "douban_rating": 8.3,
-    "douban_rating_count": 530000,
+    "douban_rating": 8.1,
+    "douban_rating_count": 521370,
     "episode_count": 48,
     "release_year": 2019,
     "story_start_year": 744,
     "story_end_year": 744,
     "dynasty_id": "tang",
-    "historical_anchor": "天宝三载长安上元节（744）",
+    "historical_anchor": "以天宝三载上元节为原型，张小敬在一天内追查长安危局",
     "core_tension": "一日之内的生死竞速：秩序与恐惧的对抗",
     "poster_url": "/posters/medium/changan12shichen.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XNDI0NDYyNjk1Mg==.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://news.sina.com.cn/o/2019-07-06/doc-ihytcitm0158778.shtml",
+      "https://news.cctv.com/2019/07/08/ARTIJ3zXXQsJltlBZnJfeCTZ190708.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/26849758/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "baoqingtian",
     "title": "包青天",
     "category": "romance",
-    "douban_rating": 8.8,
-    "douban_rating_count": 72000,
+    "douban_rating": 8.3,
+    "douban_rating_count": 63355,
     "episode_count": 236,
     "release_year": 1993,
-    "story_start_year": 1040,
-    "story_end_year": 1062,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "northernSong",
-    "historical_anchor": "北宋仁宗年间包拯断案（约1040-1062）",
+    "historical_anchor": "开封府包拯审理秦香莲等民间公案",
     "core_tension": "铁面无私背后的人情与法理",
     "poster_url": "/posters/medium/baoqingtian.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj5os0d.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrj5os0d.html",
+      "https://ent.sina.com.cn/v/h/2013-02-28/21173866982.shtml"
+    ],
+    "story_period": "北宋·仁宗朝",
+    "rating_source": "https://movie.douban.com/subject/2156704/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shuihuzhuan",
     "title": "水浒传",
     "category": "romance",
-    "douban_rating": 9,
-    "douban_rating_count": 160000,
+    "douban_rating": 9.1,
+    "douban_rating_count": 108489,
     "episode_count": 43,
     "release_year": 1998,
-    "story_start_year": 1100,
-    "story_end_year": 1121,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "northernSong",
-    "historical_anchor": "北宋末年（约1100-1121）",
+    "historical_anchor": "官府逼迫各路好汉聚义梁山，继而接受招安",
     "core_tension": "反抗与招安：草莽理想如何被体制吞噬",
     "poster_url": "/posters/medium/shuihuzhuan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/01/VIDA1354368133415426.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tv.cctv.com/v/vd/VIDA1354368133415426.html"
+    ],
+    "story_period": "北宋·徽宗朝",
+    "rating_source": "https://movie.douban.com/subject/3904560/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shaonianbaoqingtian",
     "title": "少年包青天",
     "category": "romance",
-    "douban_rating": 8.4,
-    "douban_rating_count": 120000,
+    "douban_rating": 8.7,
+    "douban_rating_count": 210258,
     "episode_count": 40,
     "release_year": 2000,
-    "story_start_year": 1036,
-    "story_end_year": 1040,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "northernSong",
-    "historical_anchor": "少年包拯初入仕途（约1036-1040）",
+    "historical_anchor": "青年包拯在庐州求学，卷入辽使来访引出的疑案",
     "core_tension": "探案背后的正邪较量",
     "poster_url": "/posters/medium/shaonianbaoqingtian.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj6swpd.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/dianshiju/snbqt/fjjs.html",
+      "https://ent.sina.com.cn/2000-08-10/13274.html"
+    ],
+    "story_period": "北宋·仁宗朝",
+    "rating_source": "https://movie.douban.com/subject/2157131/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "tianlongbabu",
     "title": "天龙八部",
     "category": "romance",
-    "douban_rating": 8.3,
-    "douban_rating_count": 145000,
+    "douban_rating": 8.6,
+    "douban_rating_count": 143537,
     "episode_count": 40,
     "release_year": 2003,
-    "story_start_year": 1094,
-    "story_end_year": 1094,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "northernSong",
-    "historical_anchor": "北宋哲宗年间（约1094）",
+    "historical_anchor": "宋、辽、西夏并立，乔峰的契丹身世使他陷入两难",
     "core_tension": "武侠世界中的身世之谜与家国大义",
     "poster_url": "/posters/medium/tianlongbabu.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj6uf19.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.cctv.com/special/C18796/20070702/102234.shtml"
+    ],
+    "story_period": "北宋",
+    "rating_source": "https://movie.douban.com/subject/1718150/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shediaoyingxiongzhuan",
     "title": "射雕英雄传",
     "category": "romance",
-    "douban_rating": 8.3,
-    "douban_rating_count": 110000,
+    "douban_rating": 7.3,
+    "douban_rating_count": 33816,
     "episode_count": 42,
     "release_year": 2003,
-    "story_start_year": 1199,
-    "story_end_year": 1227,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "southernSong",
-    "historical_anchor": "南宋至蒙古崛起（1199-1227）",
+    "historical_anchor": "从牛家村郭杨两家的变故讲起，郭靖在蒙古与南宋之间作出选择",
     "core_tension": "侠之大者为国为民",
     "poster_url": "/posters/medium/shediaoyingxiongzhuan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/v_19rrn0y8ps.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/2003-02-20/1751133289.html"
+    ],
+    "story_period": "南宋",
+    "rating_source": "https://movie.douban.com/subject/2245704/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "dasongtixingguan",
     "title": "大宋提刑官",
     "category": "romance",
     "douban_rating": 9.3,
-    "douban_rating_count": 200000,
+    "douban_rating_count": 139253,
     "episode_count": 52,
     "release_year": 2005,
-    "story_start_year": 1200,
-    "story_end_year": 1210,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "southernSong",
-    "historical_anchor": "南宋宋慈断案（约1200-1210）",
+    "historical_anchor": "以宋慈和《洗冤集录》为创作依据，讲述他检验尸伤、查办疑案的故事",
     "core_tension": "以法对抗权：真相如何穿透人情网",
     "poster_url": "/posters/medium/dasongtixingguan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/17/VIDA1355685464131796.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://english.cctv.com/program/tdjc/20051123/101998.shtml"
+    ],
+    "story_period": "南宋",
+    "rating_source": "https://movie.douban.com/subject/2239292/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "jingzhongyuefei",
     "title": "精忠岳飞",
     "category": "serious",
-    "douban_rating": 7.3,
-    "douban_rating_count": 38000,
+    "douban_rating": 6.9,
+    "douban_rating_count": 10714,
     "episode_count": 69,
     "release_year": 2013,
-    "story_start_year": 1103,
-    "story_end_year": 1142,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "southernSong",
-    "historical_anchor": "岳飞抗金（1103-1142）",
+    "historical_anchor": "金兵南下、徽宗禅位，岳飞从军抗金",
     "core_tension": "忠义与冤屈：一代名将的悲壮命运",
     "poster_url": "/posters/medium/jingzhongyuefei.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrg4psih.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/2012-06-08/08383652193.shtml",
+      "https://www.iqiyi.com/a_19rrg4psih.html"
+    ],
+    "story_period": "两宋之交",
+    "rating_source": "https://movie.douban.com/subject/6539421/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhifouzhifou",
     "title": "知否知否应是绿肥红瘦",
     "category": "romance",
-    "douban_rating": 7.7,
-    "douban_rating_count": 480000,
+    "douban_rating": 8,
+    "douban_rating_count": 732118,
     "episode_count": 73,
     "release_year": 2018,
-    "story_start_year": 1060,
-    "story_end_year": 1085,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "northernSong",
-    "historical_anchor": "北宋仁宗至神宗年间（约1060-1085）",
+    "historical_anchor": "以北宋士大夫家庭为原型，借盛明兰的婚姻和家事描写当时的社会生活",
     "core_tension": "宅门闺秀的成长与命运抗争",
     "poster_url": "/posters/medium/zhifouzhifou.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XMzk4MDUzNTA1Mg==.html",
+        "checked_at": "2026-12-17",
+        "note": "平台为 78 集版。已核对优酷选集，直达页触发访问验证"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.thepaper.cn/newsDetail_forward_2888488",
+      "https://news.cctv.com/2025/01/16/ARTI184B7RpRE6jE8JmOCaF1250116.shtml"
+    ],
+    "story_period": "北宋背景·半架空",
+    "rating_source": "https://movie.douban.com/subject/26928226/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "menghualu",
     "title": "梦华录",
     "category": "romance",
-    "douban_rating": 7.6,
-    "douban_rating_count": 420000,
+    "douban_rating": 7.9,
+    "douban_rating_count": 929334,
     "episode_count": 40,
     "release_year": 2022,
-    "story_start_year": 1004,
-    "story_end_year": 1004,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "northernSong",
-    "historical_anchor": "北宋咸平年间（约1004）",
+    "historical_anchor": "赵盼儿、孙三娘、宋引章在东京开封合伙谋生",
     "core_tension": "底层女性的自我救赎与反击",
     "poster_url": "/posters/medium/menghualu.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/mzc00200p51jpn7.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://finance.sina.com.cn/jjxw/2022-06-28/doc-imizmscu9195109.shtml"
+    ],
+    "story_period": "北宋",
+    "rating_source": "https://movie.douban.com/subject/35231822/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "yitiantulongji",
     "title": "倚天屠龙记",
     "category": "romance",
-    "douban_rating": 8,
-    "douban_rating_count": 96000,
+    "douban_rating": 8.6,
+    "douban_rating_count": 206903,
     "episode_count": 40,
     "release_year": 2003,
-    "story_start_year": 1337,
-    "story_end_year": 1368,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "yuan",
-    "historical_anchor": "元末明初（1337-1368）",
+    "historical_anchor": "张无忌卷入倚天剑、屠龙刀之争，江湖纷争与反元起事交织",
     "core_tension": "江湖恩怨与反元复国的交织",
     "poster_url": "/posters/medium/yitiantulongji.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj6swnt.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrj6swnt.html",
+      "https://ent.sina.com.cn/v/2003-02-18/1235132697.html"
+    ],
+    "story_period": "元末",
+    "rating_source": "https://movie.douban.com/subject/3901418/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "chengjisihan",
     "title": "成吉思汗",
     "category": "serious",
-    "douban_rating": 8.2,
-    "douban_rating_count": 22000,
+    "douban_rating": 8.8,
+    "douban_rating_count": 9714,
     "episode_count": 30,
     "release_year": 2004,
     "story_start_year": 1162,
     "story_end_year": 1227,
-    "dynasty_id": "yuan",
-    "historical_anchor": "成吉思汗统一蒙古诸部（1162-1227）",
+    "dynasty_id": "mongol",
+    "historical_anchor": "铁木真统一蒙古诸部、建立大蒙古国，随后西征并在征战中去世",
     "core_tension": "草原霸主的崛起与征服的代价",
     "poster_url": "/posters/medium/chengjisihan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/03/VIDA1354526098268190.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://big5.cctv.com/gate/big5/tv.cctv.com/2012/12/03/VIDA1354526098268190.shtml",
+      "https://news.sina.com.cn/o/2004-08-24/02293473873s.shtml",
+      "https://www.jxdy.gov.cn/dyxzf/gfysy/202410/b6131370b30047219111136b6cdcdcbf.shtml",
+      "https://bnuhh.bnu.edu.cn/lsyj/38432.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2993072/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "xiaoaojianghu",
     "title": "笑傲江湖",
     "category": "romance",
-    "douban_rating": 8.2,
-    "douban_rating_count": 88000,
+    "douban_rating": 8.5,
+    "douban_rating_count": 95422,
     "episode_count": 40,
     "release_year": 2001,
-    "story_start_year": 1500,
-    "story_end_year": 1500,
-    "dynasty_id": "ming",
-    "historical_anchor": "明朝中期江湖（约1500）",
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "unassigned",
+    "historical_anchor": "五岳剑派争夺盟主之位，令狐冲卷入正邪之争。具体朝代待考",
     "core_tension": "自由与权力的永恒对抗",
     "poster_url": "/posters/medium/xiaoaojianghu.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "哔哩哔哩",
+        "url": "https://www.bilibili.com/bangumi/play/ep665133",
+        "checked_at": "2026-12-17"
+      },
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2024/12/18/VIDAiXSk0Bak47bN3LEYPQaC241218.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tv.cctv.com/2024/12/18/VIDAiXSk0Bak47bN3LEYPQaC241218.shtml",
+      "https://www.jclshk.org/LLM/LLM42/P65-84.pdf#page=1"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2155290/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhuyuanzhang",
     "title": "朱元璋",
     "category": "serious",
-    "douban_rating": 7.1,
-    "douban_rating_count": 35000,
+    "douban_rating": 8.8,
+    "douban_rating_count": 30108,
     "episode_count": 46,
     "release_year": 2006,
-    "story_start_year": 1344,
-    "story_end_year": 1398,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "ming",
-    "historical_anchor": "从乞丐到帝王（1344-1398）",
+    "historical_anchor": "朱元璋从乱世贫民投身反元起义，建立明朝",
     "core_tension": "底层逆袭者如何缔造与摧毁理想秩序",
     "poster_url": "/posters/medium/zhuyuanzhang.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrk57bhl.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrk57bhl.html"
+    ],
+    "story_period": "元末明初",
+    "rating_source": "https://movie.douban.com/subject/3055467/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "damingwangchao1566",
     "title": "大明王朝1566",
     "category": "serious",
-    "douban_rating": 9.7,
-    "douban_rating_count": 128000,
+    "douban_rating": 9.8,
+    "douban_rating_count": 387166,
     "episode_count": 46,
     "release_year": 2007,
     "story_start_year": 1560,
     "story_end_year": 1566,
     "dynasty_id": "ming",
-    "historical_anchor": "明嘉靖三十九年至四十五年（1560-1566）",
+    "historical_anchor": "嘉靖末年朝廷财政吃紧，浙江改稻为桑，海瑞上疏",
     "core_tension": "嘉靖、严嵩、海瑞的三角权力绞杀",
     "poster_url": "/posters/medium/damingwangchao1566.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XMjQ4NDcxODQwOA%3D%3D",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://discovery.cctv.com/20070117/103750.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2210001/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "damingfenghua",
     "title": "大明风华",
     "category": "romance",
-    "douban_rating": 7.9,
-    "douban_rating_count": 246000,
+    "douban_rating": 6,
+    "douban_rating_count": 88379,
     "episode_count": 64,
     "release_year": 2019,
-    "story_start_year": 1402,
-    "story_end_year": 1449,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "ming",
-    "historical_anchor": "靖难之役后至土木之变前后（1402-1449）",
+    "historical_anchor": "孙若微从靖难遗孤成为皇太后，经历土木之变与英宗复辟",
     "core_tension": "权力更迭下的宫廷生存与家国抉择",
     "poster_url": "/posters/medium/damingfenghua.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XNDQ1Nzg0ODUyNA==.html",
+        "checked_at": "2026-12-17",
+        "note": "已核对优酷选集，直达页触发访问验证"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://news.cctv.com/2019/12/19/ARTIxzGVfpv584gHl2VrQl6G191219.shtml",
+      "https://news.cctv.com/2019/12/20/ARTIFrpNkccZbgL1CpqSUkj6191220.shtml",
+      "https://k.sina.com.cn/article_2492039777_9489826100100leo7.html"
+    ],
+    "story_period": "明·靖难之役至夺门之变",
+    "rating_source": "https://movie.douban.com/subject/27094895/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shanheyueming",
     "title": "山河月明",
     "category": "serious",
-    "douban_rating": 5.9,
-    "douban_rating_count": 65000,
+    "douban_rating": 5.6,
+    "douban_rating_count": 37317,
     "episode_count": 45,
     "release_year": 2022,
-    "story_start_year": 1368,
-    "story_end_year": 1424,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "ming",
-    "historical_anchor": "洪武至永乐（1368-1424）",
+    "historical_anchor": "朱棣从少年随军征战到登基，开创永乐局面",
     "core_tension": "从开国到靖难：皇权与亲情的撕裂",
     "poster_url": "/posters/medium/shanheyueming.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XNTg1NzQyNjMxMg==.html",
+        "checked_at": "2026-12-17",
+        "note": "已核对优酷选集，直达页触发访问验证"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://k.sina.com.cn/article_1726918143_66eeadff02001cuv0.html?cre=tianyi&loc=4&mod=pcpager_fintoutiao&r=0&rfunc=22&tj=cxvertical_pc_pager_spt&tr=174"
+    ],
+    "story_period": "明·洪武至永乐",
+    "rating_source": "https://movie.douban.com/subject/30122636/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "xishuoqianlong",
     "title": "戏说乾隆",
     "category": "romance",
-    "douban_rating": 7.6,
-    "douban_rating_count": 62000,
+    "douban_rating": 8.3,
+    "douban_rating_count": 43074,
     "episode_count": 40,
     "release_year": 1991,
-    "story_start_year": 1735,
-    "story_end_year": 1796,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "乾隆盛世（1735-1796）",
+    "historical_anchor": "乾隆三次微服出巡，查办贪腐并卷入民间情事",
     "core_tension": "帝王微服下的江湖传奇与情感纠葛",
     "poster_url": "/posters/medium/xishuoqianlong.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrhgssud.html",
+        "checked_at": "2026-12-17",
+        "note": "平台为 42 集版"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrhgssud.html"
+    ],
+    "story_period": "清·乾隆朝",
+    "rating_source": "https://movie.douban.com/subject/2154868/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zaixiangliuluoguo",
     "title": "宰相刘罗锅",
     "category": "romance",
-    "douban_rating": 8.5,
-    "douban_rating_count": 50000,
+    "douban_rating": 8.4,
+    "douban_rating_count": 71138,
     "episode_count": 40,
     "release_year": 1996,
-    "story_start_year": 1750,
-    "story_end_year": 1796,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "乾隆朝刘墉与和珅（约1750-1796）",
+    "historical_anchor": "刘墉入朝为官，与和珅斗智",
     "core_tension": "智慧与权谋的喜剧对决",
     "poster_url": "/posters/medium/zaixiangliuluoguo.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj5yac9.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tvguide.cctv.com/20070725/101247.shtml"
+    ],
+    "story_period": "清·乾隆朝",
+    "rating_source": "https://movie.douban.com/subject/2239286/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "huanzhugegeI",
     "title": "还珠格格",
     "category": "romance",
-    "douban_rating": 8.4,
-    "douban_rating_count": 320000,
+    "douban_rating": 8.6,
+    "douban_rating_count": 315178,
     "episode_count": 48,
     "release_year": 1998,
-    "story_start_year": 1779,
-    "story_end_year": 1780,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "乾隆年间（约1779-1780）",
+    "historical_anchor": "紫薇托小燕子向乾隆传信，围场认亲错位引出宫廷风波",
     "core_tension": "皇家认亲闹剧中的真情与荒诞",
     "poster_url": "/posters/medium/huanzhugegeI.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=hGyQPJ1E3Tg",
+        "checked_at": "2026-12-17",
+        "note": "熱點劇場 Hotspot! · 第一部第 1 集"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/dianshiju/hzgg1.html/j"
+    ],
+    "story_period": "清·乾隆朝",
+    "rating_source": "https://movie.douban.com/subject/1786739/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "yongzhengwangchao",
     "title": "雍正王朝",
     "category": "serious",
     "douban_rating": 9.4,
-    "douban_rating_count": 175000,
+    "douban_rating_count": 163365,
     "episode_count": 44,
     "release_year": 1999,
-    "story_start_year": 1722,
+    "story_start_year": 1707,
     "story_end_year": 1735,
     "dynasty_id": "qing",
-    "historical_anchor": "雍正在位（1722-1735）",
+    "historical_anchor": "从康熙四十六年黄河决口讲到胤禛夺嫡、推行新政与病逝",
     "core_tension": "改革者的铁腕与孤绝",
     "poster_url": "/posters/medium/yongzhengwangchao.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/03/VIDA1354525702789788.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://tv.cctv.com/v/vs4/VIDA1354525702789788.html",
+      "https://www.iqiyi.com/a_27fqmu32kp9.html",
+      "https://www.tvmao.com/drama/UyxqWg%3D%3D/episode/14-44"
+    ],
+    "rating_source": "https://movie.douban.com/subject/1830575/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "kangxiweifusifangji",
-    "title": "康熙微服私访记",
+    "title": "康熙微服私访记3",
     "category": "romance",
-    "douban_rating": 7.5,
-    "douban_rating_count": 55000,
-    "episode_count": 30,
+    "douban_rating": 7.1,
+    "douban_rating_count": 22873,
+    "episode_count": 26,
     "release_year": 2000,
-    "story_start_year": 1670,
-    "story_end_year": 1710,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "康熙私访民间（约1670-1710）",
+    "historical_anchor": "康熙隐去身份查访民间冤案，惩办贪官",
     "core_tension": "帝王走入市井的传奇与荒诞",
     "poster_url": "/posters/medium/kangxiweifusifangji.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrjae2e9.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrjae2e9.html",
+      "https://www.cctv.com/service/agent/drama/kangxi.html"
+    ],
+    "story_period": "清·康熙朝",
+    "rating_source": "https://movie.douban.com/subject/2252736/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "kangxiwangchao",
     "title": "康熙王朝",
     "category": "serious",
-    "douban_rating": 9.2,
-    "douban_rating_count": 310000,
+    "douban_rating": 9.1,
+    "douban_rating_count": 206786,
     "episode_count": 50,
     "release_year": 2001,
     "story_start_year": 1661,
     "story_end_year": 1722,
     "dynasty_id": "qing",
-    "historical_anchor": "康熙在位（1661-1722）",
+    "historical_anchor": "从顺治末年玄烨登基讲起，历经擒鳌拜、平三藩等大事",
     "core_tension": "少年天子在内忧外患中完成帝国整合",
     "poster_url": "/posters/medium/kangxiwangchao.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/19/VIDA1355917806059103.shtml",
+        "checked_at": "2026-12-17",
+        "note": "平台为 46 集版"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://tv.cctv.com/2012/12/19/VIDA1355917806059103.shtml",
+      "https://www.iq.com/short/%E5%BA%B7%E7%86%99%E7%8E%8B%E6%9C%9D-19rrk47mwk?lang=zh_cn",
+      "https://www.dpm.org.cn/court/lineage/226256.html?pid=15359&url=http%3A%2F%2Fwww.dpm.org.cn%2Fcourt%2Flineage%2F226256.html",
+      "https://tv.cctv.com/2014/09/01/VIDE1409583605097601.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/1830590/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "dazhaimeng",
     "title": "大宅门",
     "category": "romance",
-    "douban_rating": 9.4,
-    "douban_rating_count": 165000,
+    "douban_rating": 9.3,
+    "douban_rating_count": 220395,
     "episode_count": 40,
     "release_year": 2001,
     "story_start_year": 1880,
     "story_end_year": 1937,
     "dynasty_id": "qing",
-    "historical_anchor": "清末民初百草厅白家兴衰（1880-1937）",
+    "historical_anchor": "从光绪六年白詹两家结怨，讲到全面抗战爆发时白家与百草厅的处境",
     "core_tension": "家族命运与时代洪流的碰撞",
     "poster_url": "/posters/medium/dazhaimeng.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/17/VIDA1355678956822101.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://tvguide.cctv.com/tvguide/drama/dazhaimen/index.html",
+      "https://tvguide.cctv.com/tvguide/drama/dazhaimen/more/dths_0417a.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2181930/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "tiechitongyajixiaolan",
     "title": "铁齿铜牙纪晓岚",
     "category": "romance",
-    "douban_rating": 8.6,
-    "douban_rating_count": 115000,
+    "douban_rating": 8.4,
+    "douban_rating_count": 125515,
     "episode_count": 40,
     "release_year": 2001,
-    "story_start_year": 1750,
-    "story_end_year": 1796,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "乾隆朝纪晓岚与和珅（约1750-1796）",
+    "historical_anchor": "纪晓岚与和珅围绕朝政和民间案件交锋",
     "core_tension": "亦庄亦谐的忠奸博弈",
     "poster_url": "/posters/medium/tiechitongyajixiaolan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj6uujp.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/29713.html"
+    ],
+    "story_period": "清·乾隆朝",
+    "rating_source": "https://movie.douban.com/subject/2248757/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zouxianggonghe",
     "title": "走向共和",
     "category": "serious",
-    "douban_rating": 9.7,
-    "douban_rating_count": 105000,
+    "douban_rating": 9.6,
+    "douban_rating_count": 118417,
     "episode_count": 68,
     "release_year": 2003,
     "story_start_year": 1890,
     "story_end_year": 1917,
     "dynasty_id": "qing",
-    "historical_anchor": "晚清至民初（1890-1917）",
+    "historical_anchor": "从晚清变局到民初政争，立宪与革命两种道路交锋",
     "core_tension": "旧制度的挣扎与新秩序的阵痛",
     "poster_url": "/posters/medium/zouxianggonghe.webp",
-    "platforms": []
+    "platforms": [],
+    "time_basis": "approximate",
+    "sources": [
+      "https://www.cctv.com/advertisement/content/20030306/44/index.html",
+      "https://ent.sina.com.cn/v/2003-05-14/1410149542.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/1441794/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "cangqiongzhimao",
     "title": "苍穹之昴",
     "category": "romance",
-    "douban_rating": 7.5,
-    "douban_rating_count": 18000,
+    "douban_rating": 8.8,
+    "douban_rating_count": 31460,
     "episode_count": 28,
     "release_year": 2010,
-    "story_start_year": 1898,
-    "story_end_year": 1903,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "清末戊戌变法前后（1898-1903）",
+    "historical_anchor": "透过春儿和梁文秀的不同际遇看清廷维新与守旧之争",
     "core_tension": "末世帝国最后的挣扎与幻灭",
     "poster_url": "/posters/medium/cangqiongzhimao.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/kt0k357j6k2iu3d/o0040l30eja.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://news.sina.com.cn/s/2010-03-22/112519915049.shtml"
+    ],
+    "story_period": "清末·戊戌变法前后",
+    "rating_source": "https://movie.douban.com/subject/4226460/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhenhuanzhuan",
     "title": "甄嬛传",
     "category": "romance",
     "douban_rating": 9.4,
-    "douban_rating_count": 970000,
+    "douban_rating_count": 949201,
     "episode_count": 76,
     "release_year": 2011,
     "story_start_year": 1722,
     "story_end_year": 1735,
     "dynasty_id": "qing",
-    "historical_anchor": "雍正年间（1722-1735）",
+    "historical_anchor": "雍正登基后甄嬛入宫，至弘历继位、甄嬛成为太后",
     "core_tension": "后宫权力游戏：情感与生存的零和博弈",
     "poster_url": "/posters/medium/zhenhuanzhuan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XMzcxNDY5ODQ4.html",
+        "checked_at": "2026-12-17",
+        "note": "已核对优酷选集，直达页触发访问验证"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://ent.sina.com.cn/v/2011-11-08/17343476116.shtml",
+      "https://ent.sina.com.cn/v/m/2012-02-15/04353554996.shtml?from=wap",
+      "https://www.dpm.org.cn/court/lineage/226263.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/4922787/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "bubujingxin",
     "title": "步步惊心",
     "category": "romance",
     "douban_rating": 8.4,
-    "douban_rating_count": 380000,
+    "douban_rating_count": 375505,
     "episode_count": 35,
     "release_year": 2011,
-    "story_start_year": 1708,
-    "story_end_year": 1735,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "康熙末年九子夺嫡（1708-1735）",
+    "historical_anchor": "张晓意外穿越成为若曦，卷入康熙诸子的储位之争",
     "core_tension": "穿越者在历史漩涡中的无力与抉择",
     "poster_url": "/posters/medium/bubujingxin.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XMzAyNDYzNjUy.html",
+        "checked_at": "2026-12-17",
+        "note": "已核对优酷选集，直达页触发访问验证"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://yule.sohu.com/20110308/n279716870.shtml",
+      "https://wetv.vip/zh-cn/play/ci7t9rv3dmverz6/o0034m18kli"
+    ],
+    "story_period": "康熙四十三年起",
+    "rating_source": "https://movie.douban.com/subject/5384548/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "yuchenglong",
     "title": "于成龙",
     "category": "serious",
-    "douban_rating": 7.4,
-    "douban_rating_count": 15000,
+    "douban_rating": 7,
+    "douban_rating_count": 5881,
     "episode_count": 40,
     "release_year": 2017,
-    "story_start_year": 1661,
-    "story_end_year": 1700,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "清初廉吏于成龙（约1661-1700）",
+    "historical_anchor": "清初圈地风波牵动于家，于成龙步入仕途后整饬吏治",
     "core_tension": "一代廉吏在浊世中的坚守",
     "poster_url": "/posters/medium/yuchenglong.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2016/12/28/VIDA4vXUMQy2vgSzT6oqN5Yk161228.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tv.cctv.com/2016/12/28/VIDA4vXUMQy2vgSzT6oqN5Yk161228.shtml",
+      "https://tv.cctv.com/2017/01/03/VIDEcIbyYKFVf3PQjWTNPm2v170103.shtml"
+    ],
+    "story_period": "清·顺治至康熙",
+    "rating_source": "https://movie.douban.com/subject/26745143/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "nanianhuakaiyuezhenguan",
     "title": "那年花开月正圆",
     "category": "romance",
     "douban_rating": 7.2,
-    "douban_rating_count": 280000,
+    "douban_rating_count": 145799,
     "episode_count": 74,
     "release_year": 2017,
-    "story_start_year": 1869,
-    "story_end_year": 1908,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "清末陕西女商人周莹（1869-1908）",
+    "historical_anchor": "周莹辗转进入泾阳商户，后来承担起吴家东院的生意",
     "core_tension": "女性在商场与家族中的突围",
     "poster_url": "/posters/medium/nanianhuakaiyuezhenguan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/jzhtr2cgy35ejz0/b00249eiunm.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://news.sina.com.cn/o/2017-08-31/doc-ifykpzey3301014.shtml"
+    ],
+    "story_period": "清末·19世纪80年代起",
+    "rating_source": "https://movie.douban.com/subject/26801052/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "ruyizhuan",
     "title": "如懿传",
     "category": "romance",
     "douban_rating": 7.5,
-    "douban_rating_count": 450000,
+    "douban_rating_count": 375230,
     "episode_count": 87,
     "release_year": 2018,
-    "story_start_year": 1735,
-    "story_end_year": 1765,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "乾隆与如懿（1735-1765）",
+    "historical_anchor": "青樱与弘历少年相知，弘历即位后两人逐渐疏离",
     "core_tension": "帝后之间从深情到决裂的悲剧",
     "poster_url": "/posters/medium/ruyizhuan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=PD-xpO3uBA8",
+        "checked_at": "2026-12-17",
+        "note": "大劇獨播 MZTV。核对时所在地区不可播放"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/2016-08-23/doc-ifxvcsrn9047992.shtml?cre=entpagepc&doct=0&loc=2&mod=f&r=9&rfunc=100",
+      "https://tv.apple.com/sg/show/%E5%A6%82%E6%87%BF%E4%BC%A0/umc.cmc.34hwql27c1jva9u13f01i54ty?l=zh"
+    ],
+    "story_period": "清·雍正至乾隆",
+    "rating_source": "https://movie.douban.com/subject/25812730/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "yanxigonglue",
     "title": "延禧攻略",
     "category": "romance",
-    "douban_rating": 7.2,
-    "douban_rating_count": 560000,
+    "douban_rating": 7.1,
+    "douban_rating_count": 477183,
     "episode_count": 70,
     "release_year": 2018,
-    "story_start_year": 1743,
-    "story_end_year": 1765,
+    "story_start_year": 1741,
+    "story_end_year": 1795,
     "dynasty_id": "qing",
-    "historical_anchor": "乾隆年间后宫（1743-1765）",
+    "historical_anchor": "乾隆六年魏璎珞入宫查明姐姐死因，平台梗概将后事交代至乾隆六十年",
     "core_tension": "宫女逆袭复仇的爽感叙事",
     "poster_url": "/posters/medium/yanxigonglue.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺国际版",
+        "url": "https://www.iq.com/album/%E5%BB%B6%E7%A6%A7%E6%94%BB%E7%95%A5-2018-15yrzo9s2o9",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrh7u4fx.html",
+      "https://www.gtv.com.tw/Program/P2018110501/index.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/26999852/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "tianxiachanghe",
     "title": "天下长河",
     "category": "serious",
-    "douban_rating": 7.6,
-    "douban_rating_count": 68000,
+    "douban_rating": 8.4,
+    "douban_rating_count": 51482,
     "episode_count": 40,
     "release_year": 2022,
-    "story_start_year": 1677,
-    "story_end_year": 1688,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "qing",
-    "historical_anchor": "康熙朝靳辅治河（1677-1688）",
+    "historical_anchor": "黄河大水后，靳辅与陈潢合力治理河患",
     "core_tension": "治水理想与官场现实的博弈",
     "poster_url": "/posters/medium/tianxiachanghe.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "芒果TV",
+        "url": "https://www.mgtv.com/h/420625/17784347.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.mgtv.com/h/420625/17784347.html",
+      "https://tv.sohu.com/item/MTI4MTQzOA%3D%3D.html"
+    ],
+    "story_period": "康熙十五年起",
+    "rating_source": "https://movie.douban.com/subject/35517425/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "changzheng",
     "title": "长征",
     "category": "serious",
-    "douban_rating": 8.5,
-    "douban_rating_count": 12000,
+    "douban_rating": 9,
+    "douban_rating_count": 17115,
     "episode_count": 24,
     "release_year": 2001,
     "story_start_year": 1934,
-    "story_end_year": 1936,
+    "story_end_year": 1935,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "红军两万五千里长征（1934-1936）",
+    "historical_anchor": "中央红军从瑞金出发，经湘江、遵义和赤水，最终抵达陕北",
     "core_tension": "绝境中的信念与生死抉择",
     "poster_url": "/posters/medium/changzheng.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/17/VIDA1355692553012310.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://tvguide.cctv.com/tvguide/drama/changzheng/erji/huaxu10.html",
+      "https://tv.cctv.com/2013/06/23/VIDEGbHumGKBdmgVDGclR00X130623.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2156727/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "daranfang",
     "title": "大染坊",
     "category": "romance",
-    "douban_rating": 9,
-    "douban_rating_count": 42000,
+    "douban_rating": 9.2,
+    "douban_rating_count": 44808,
     "episode_count": 24,
     "release_year": 2003,
-    "story_start_year": 1900,
-    "story_end_year": 1937,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "民国染织业风云（约1900-1937）",
+    "historical_anchor": "陈寿亭从周村染坊学徒成长为山东印染业经营者",
     "core_tension": "实业救国理想在乱世中的起落",
     "poster_url": "/posters/medium/daranfang.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrgjd4h9.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.cctv.com/teleplay/special/C19734/20071117/101959.shtml",
+      "https://www.thepaper.cn/newsDetail_forward_30651624"
+    ],
+    "story_period": "清末至民国",
+    "rating_source": "https://movie.douban.com/subject/2248529/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "liangjian",
     "title": "亮剑",
     "category": "romance",
     "douban_rating": 9.5,
-    "douban_rating_count": 520000,
+    "douban_rating_count": 302740,
     "episode_count": 30,
     "release_year": 2005,
     "story_start_year": 1937,
     "story_end_year": 1955,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "抗日战争至建国初期（1937-1955）",
+    "historical_anchor": "从抗战爆发的时代背景讲到李云龙在晋西北作战、参加解放战争与授衔",
     "core_tension": "军人的血性与时代的变迁",
     "poster_url": "/posters/medium/liangjian.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/03/VIDA1354512311612143.shtml",
+        "checked_at": "2026-12-17",
+        "note": "平台为 26 集版"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://tv.cctv.com/2012/12/03/VIDA1354512311612143.shtml",
+      "https://www.iqiyi.com/dianshiju/lj/fjjs.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2254648/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "qiatongxueshaonian",
     "title": "恰同学少年",
     "category": "serious",
-    "douban_rating": 8.9,
-    "douban_rating_count": 58000,
+    "douban_rating": 9.1,
+    "douban_rating_count": 57336,
     "episode_count": 23,
     "release_year": 2007,
     "story_start_year": 1913,
     "story_end_year": 1918,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "青年毛泽东在湖南第一师范（1913-1918）",
+    "historical_anchor": "毛泽东、蔡和森等人在湖南第一师范求学，探索救国道路",
     "core_tension": "少年意气与时代使命的碰撞",
     "poster_url": "/posters/medium/qiatongxueshaonian.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "芒果TV",
+        "url": "https://www.mgtv.com/h/6528.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://www.cctv.com/teleplay/special/hjjc/20070225/104058.shtml",
+      "https://cctvenchiridion.cctv.com/special/C19140/20070811/101425.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2148367/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "chuangguandong",
     "title": "闯关东",
     "category": "romance",
-    "douban_rating": 9.1,
-    "douban_rating_count": 95000,
+    "douban_rating": 9.3,
+    "douban_rating_count": 130645,
     "episode_count": 52,
     "release_year": 2008,
     "story_start_year": 1904,
     "story_end_year": 1931,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "山东百姓闯关东（1904-1931）",
+    "historical_anchor": "朱开山一家从山东闯荡东北，直至九一八事变",
     "core_tension": "流离中的生存意志与家国情怀",
     "poster_url": "/posters/medium/chuangguandong.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj6ueml.html",
+        "checked_at": "2026-12-17"
+      },
+      {
+        "name": "央视频",
+        "url": "https://m.yangshipin.cn/video?type=0&vid=x0000067p7x&cid=7vfverm7uuafwlj",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://news.cctv.com/xwlb/20080102/105961.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2373267/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "renjianzhdaoshicangshang",
     "title": "人间正道是沧桑",
     "category": "romance",
     "douban_rating": 9.1,
-    "douban_rating_count": 88000,
+    "douban_rating_count": 66718,
     "episode_count": 50,
     "release_year": 2009,
     "story_start_year": 1925,
     "story_end_year": 1949,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "国共分合的大时代（1925-1949）",
+    "historical_anchor": "杨家兄妹在黄埔时期国共合作及此后分裂、内战中走上不同道路",
     "core_tension": "兄弟分属两党的信仰抉择",
     "poster_url": "/posters/medium/renjianzhdaoshicangshang.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/17/VIDA1355682173395770.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://tv.cctv.com/2012/12/17/VIDA1355682173395770.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/3153641/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "qianfu",
     "title": "潜伏",
     "category": "romance",
-    "douban_rating": 9.4,
-    "douban_rating_count": 400000,
+    "douban_rating": 9.5,
+    "douban_rating_count": 426610,
     "episode_count": 30,
-    "release_year": 2009,
+    "release_year": 2008,
     "story_start_year": 1945,
     "story_end_year": 1949,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "国共内战时期地下工作（1945-1949）",
+    "historical_anchor": "抗战末期余则成转入地下工作，天津解放前夕被带往台湾，尾声交代继续潜伏",
     "core_tension": "潜伏者在信仰与生存间的极限博弈",
     "poster_url": "/posters/medium/qianfu.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2011/06/10/VIDEmjKAFbBhmFRLuhUOFpUf110610.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://ent.sina.com.cn/v/2008-09-26/00342183819.shtml",
+      "https://www.iqiyi.com/dianshiju/qf/fjjs.html",
+      "https://ent.sina.com.cn/v/m/2009-04-17/10222477342.shtml",
+      "https://ent.sina.com.cn/v/2009-04-14/11242470994.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/3314870/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "hongse",
     "title": "红色",
     "category": "romance",
-    "douban_rating": 8.8,
-    "douban_rating_count": 78000,
+    "douban_rating": 9.1,
+    "douban_rating_count": 144415,
     "episode_count": 48,
     "release_year": 2014,
-    "story_start_year": 1937,
-    "story_end_year": 1945,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "上海沦陷时期（1937-1945）",
+    "historical_anchor": "淞沪会战后上海进入孤岛时期，徐天因运送物资卷入地下斗争",
     "core_tension": "乱世平民被卷入历史洪流的宿命",
     "poster_url": "/posters/medium/hongse.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrhc0mxh.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrhc0mxh.html"
+    ],
+    "story_period": "1937年冬起",
+    "rating_source": "https://movie.douban.com/subject/25966028/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "beipingwuzhanshi",
     "title": "北平无战事",
     "category": "romance",
-    "douban_rating": 8.8,
-    "douban_rating_count": 130000,
+    "douban_rating": 8.9,
+    "douban_rating_count": 120002,
     "episode_count": 53,
     "release_year": 2014,
     "story_start_year": 1948,
     "story_end_year": 1949,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "北平围城前夕（1948-1949）",
+    "historical_anchor": "北平经济危机中方孟敖执行秘密任务，故事止于北平和平解放",
     "core_tension": "大厦将倾时每个人的选择",
     "poster_url": "/posters/medium/beipingwuzhanshi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/pd51cjco90d1rc1/l00338sz9eh.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://www.thepaper.cn/newsDetail_forward_30190398",
+      "https://ent.sina.com.cn/v/m/2014-10-23/17014229231.shtml?from=wap"
+    ],
+    "rating_source": "https://movie.douban.com/subject/24695611/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "weizhuangzhe",
     "title": "伪装者",
     "category": "romance",
     "douban_rating": 8.6,
-    "douban_rating_count": 480000,
+    "douban_rating_count": 396334,
     "episode_count": 48,
     "release_year": 2015,
-    "story_start_year": 1937,
-    "story_end_year": 1945,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "抗战时期上海谍战（1937-1945）",
+    "historical_anchor": "上海明家兄弟在汪伪、军统与地下组织之间执行秘密任务",
     "core_tension": "乱世中的信仰抉择与兄弟情义",
     "poster_url": "/posters/medium/weizhuangzhe.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrhb96l5.html",
+        "checked_at": "2026-12-17",
+        "note": "平台为 41 集版"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrhb96l5.html"
+    ],
+    "story_period": "抗战时期",
+    "rating_source": "https://movie.douban.com/subject/25994712/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "shaoshuai",
     "title": "少帅",
     "category": "serious",
-    "douban_rating": 7.6,
-    "douban_rating_count": 42000,
+    "douban_rating": 7.9,
+    "douban_rating_count": 44808,
     "episode_count": 48,
     "release_year": 2016,
-    "story_start_year": 1901,
-    "story_end_year": 1936,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "张学良从少年到西安事变（1901-1936）",
+    "historical_anchor": "从张学良少年经历讲到西安事变，穿插晚年回忆",
     "core_tension": "少帅在历史漩涡中的抉择与遗憾",
     "poster_url": "/posters/medium/shaoshuai.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XMTQ0MDIwMDEwNA==.html",
+        "checked_at": "2026-12-17",
+        "note": "已核对优酷选集，直达页触发访问验证"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://dianshiju.cctv.com/2016/01/05/VIDA1451958861125436.shtml",
+      "https://ent.sina.com.cn/zz/2016-02-02/doc-ifxnzanm3967161.shtml"
+    ],
+    "story_period": "民国·张学良早年",
+    "rating_source": "https://movie.douban.com/subject/25986654/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "juexingniandai",
     "title": "觉醒年代",
     "category": "serious",
     "douban_rating": 9.3,
-    "douban_rating_count": 560000,
+    "douban_rating_count": 571291,
     "episode_count": 43,
     "release_year": 2021,
     "story_start_year": 1915,
     "story_end_year": 1921,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "新文化运动至中共建党（1915-1921）",
+    "historical_anchor": "从《青年杂志》创刊，经新文化运动和五四运动到中国共产党成立",
     "core_tension": "思想革命如何点燃一个时代",
     "poster_url": "/posters/medium/juexingniandai.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2021/02/02/VIDAJNNHiuXByYkLTOs0zo2k210202.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://tv.cctv.com/2021/02/02/VIDAJNNHiuXByYkLTOs0zo2k210202.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/30228394/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhanchangsha",
     "title": "战长沙",
     "category": "romance",
     "douban_rating": 9.1,
-    "douban_rating_count": 240000,
+    "douban_rating_count": 319133,
     "episode_count": 32,
     "release_year": 2014,
-    "story_start_year": 1938,
-    "story_end_year": 1945,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "republicOfChina",
-    "historical_anchor": "抗战时期长沙会战前后（1938-1945）",
+    "historical_anchor": "文夕大火与长沙会战改变了胡家人的命运",
     "core_tension": "战火下普通家庭在生存与家国之间的撕扯",
     "poster_url": "/posters/medium/zhanchangsha.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2014/07/01/VIDA1404199273487869.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.chinanews.com/cul/2014/07-08/6364200.shtml",
+      "https://www.chinawriter.com.cn/2014/2014-07-14/211058.html"
+    ],
+    "story_period": "1938年起",
+    "rating_source": "https://movie.douban.com/subject/20258941/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "xunqinji",
     "title": "寻秦记",
     "category": "romance",
-    "douban_rating": 8.5,
-    "douban_rating_count": 180000,
+    "douban_rating": 8.6,
+    "douban_rating_count": 160198,
     "episode_count": 40,
     "release_year": 2001,
-    "story_start_year": -259,
-    "story_end_year": -251,
-    "dynasty_id": "qin",
-    "historical_anchor": "秦王政亲政前后（-259 至 -251）",
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "springAndAutumnWarringStates",
+    "historical_anchor": "项少龙从现代回到战国，卷入赵国与秦国的王位风波",
     "core_tension": "现代人闯入战国末局并试图改写宿命",
     "poster_url": "/posters/medium/xunqinji.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XMjI2NTg3ODM2.html",
+        "checked_at": "2026-12-17",
+        "note": "已核对优酷选集，直达页触发访问验证"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/2002-01-31/71661.html"
+    ],
+    "story_period": "战国末年",
+    "rating_source": "https://movie.douban.com/subject/2983389/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "taipingnian",
     "title": "太平年",
     "category": "serious",
-    "douban_rating": null,
-    "douban_rating_count": null,
-    "episode_count": 36,
+    "douban_rating": 8.8,
+    "douban_rating_count": 182918,
+    "episode_count": 48,
     "release_year": 2026,
-    "story_start_year": 1021,
-    "story_end_year": 1063,
+    "story_start_year": 941,
+    "story_end_year": 978,
     "dynasty_id": "fiveDynastiesTenKingdoms",
-    "historical_anchor": "北宋仁宗朝政局演进（1021-1063）",
-    "core_tension": "太平盛世表象下的制度博弈与人事沉浮",
+    "historical_anchor": "从吴越王钱元瓘去世、王室继位风波到钱弘俶纳土归宋",
+    "core_tension": "面对北宋统一的局势，钱弘俶要在守住吴越王位和让百姓免于战火之间作出选择。",
     "poster_url": "/posters/medium/taipingnian.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_2e1fjn0tp2h.html",
+        "checked_at": "2026-12-17"
+      },
+      {
+        "name": "芒果TV",
+        "url": "https://www.mgtv.com/h/701156.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://www.iqiyi.com/a_2e1fjn0tp2h.html",
+      "https://hznews.hangzhou.com.cn/wenti/content/2026-02/01/content_9171698.htm",
+      "https://tv.cctv.com/2026/02/02/VIDEXlZtL2Ss4jUKz8ZhWVUx260202.shtml",
+      "https://www.mgtv.com/h/701156.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/36317421/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "lvbuweichuanqi",
     "title": "吕不韦传奇",
     "category": "romance",
-    "douban_rating": 7.6,
-    "douban_rating_count": 12000,
+    "douban_rating": 6.7,
+    "douban_rating_count": 11316,
     "episode_count": 29,
     "release_year": 2001,
-    "story_start_year": -265,
-    "story_end_year": -235,
-    "dynasty_id": "qin",
-    "historical_anchor": "战国末年秦赵角力与相邦权谋（-265 至 -235）",
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "springAndAutumnWarringStates",
+    "historical_anchor": "吕不韦在邯郸结识秦国质子异人，参与秦国王位之争",
     "core_tension": "商贾入局后在权力与血脉间的豪赌",
     "poster_url": "/posters/medium/lvbuweichuanqi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj6rnox.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrj6rnox.html"
+    ],
+    "story_period": "战国末年",
+    "rating_source": "https://movie.douban.com/subject/3018524/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "wulinwaizhuan",
     "title": "武林外传",
     "category": "romance",
     "douban_rating": 9.6,
-    "douban_rating_count": 620000,
+    "douban_rating_count": 681496,
     "episode_count": 80,
     "release_year": 2006,
-    "story_start_year": 1580,
-    "story_end_year": 1620,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "ming",
-    "historical_anchor": "明代市井江湖的同福客栈日常（约1580-1620）",
+    "historical_anchor": "以虚构的七侠镇为舞台，讲述同福客栈众人的市井生活",
     "core_tension": "江湖理想与现实烟火在嬉笑中反复碰撞",
     "poster_url": "/posters/medium/wulinwaizhuan.webp",
-    "platforms": []
-  },
-  {
-    "id": "qingyunian",
-    "title": "庆余年",
-    "category": "romance",
-    "douban_rating": 7.9,
-    "douban_rating_count": 790000,
-    "episode_count": 46,
-    "release_year": 2019,
-    "story_start_year": 1100,
-    "story_end_year": 1170,
-    "dynasty_id": "song",
-    "historical_anchor": "架空王朝权力更替（时间锚定为宋代区间 1100-1170）",
-    "core_tension": "身世谜团引发的朝堂权谋与个人自由之争",
-    "poster_url": "/posters/medium/qingyunian.webp",
-    "platforms": []
-  },
-  {
-    "id": "chenqingling",
-    "title": "陈情令",
-    "category": "romance",
-    "douban_rating": 7.7,
-    "douban_rating_count": 980000,
-    "episode_count": 50,
-    "release_year": 2019,
-    "story_start_year": 1110,
-    "story_end_year": 1140,
-    "dynasty_id": "song",
-    "historical_anchor": "架空仙门纷争（时间锚定为宋代区间 1110-1140）",
-    "core_tension": "旧案与偏见之下的守正与自证",
-    "poster_url": "/posters/medium/chenqingling.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/03/VIDA1354531513618469.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tv.cctv.com/v/vs4/VIDA1354531513618469.html"
+    ],
+    "story_period": "明·约万历年间",
+    "rating_source": "https://movie.douban.com/subject/3882715/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "tangchaoguishilu",
     "title": "唐朝诡事录",
     "category": "romance",
-    "douban_rating": 8,
-    "douban_rating_count": 210000,
+    "douban_rating": 8.1,
+    "douban_rating_count": 442966,
     "episode_count": 36,
     "release_year": 2022,
-    "story_start_year": 712,
-    "story_end_year": 744,
+    "story_start_year": 711,
+    "story_end_year": 711,
     "dynasty_id": "tang",
-    "historical_anchor": "开元年间州县诡案与边地异闻（712-744）",
+    "historical_anchor": "第一季以唐睿宗景云二年为背景，苏无名与卢凌风联手查案",
     "core_tension": "盛唐秩序下的暗流如何吞噬地方人心",
     "poster_url": "/posters/medium/tangchaoguishilu.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_bqy7raz0ap.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://www.iqiyi.com/a_bqy7raz0ap.html",
+      "https://fun.youth.cn/gnzx/202512/t20251229_16435649.htm"
+    ],
+    "rating_source": "https://movie.douban.com/subject/35235151/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "fanchengzhixia",
     "title": "繁城之下",
     "category": "romance",
     "douban_rating": 8.5,
-    "douban_rating_count": 150000,
+    "douban_rating_count": 247533,
     "episode_count": 12,
     "release_year": 2023,
-    "story_start_year": 1578,
-    "story_end_year": 1588,
+    "story_start_year": 1589,
+    "story_end_year": 1609,
     "dynasty_id": "ming",
-    "historical_anchor": "明代万历年间江南命案迷局（1578-1588）",
+    "historical_anchor": "万历三十七年蠹县连环命案牵出二十年前陆宅大火，两条时间线交错",
     "core_tension": "旧案重启后，地方权力网络层层反噬真相",
     "poster_url": "/posters/medium/fanchengzhixia.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/mzc00200rslo568.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://finance.sina.com.cn/jjxw/2023-10-20/doc-imzrsywv7592405.shtml",
+      "https://www.xinhuanet.com/ent/20231020/ee997862de6f4979bf002a4592863456/c.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/35725842/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "woxinchangdan",
     "title": "卧薪尝胆",
     "category": "serious",
-    "douban_rating": 8.1,
-    "douban_rating_count": 19000,
+    "douban_rating": 7.9,
+    "douban_rating_count": 6545,
     "episode_count": 41,
     "release_year": 2007,
     "story_start_year": -496,
     "story_end_year": -473,
     "dynasty_id": "springAndAutumnWarringStates",
-    "historical_anchor": "吴越争霸与勾践复国（-496 至 -473）",
+    "historical_anchor": "从越王勾践即位、吴越交战到越军攻入吴都",
     "core_tension": "亡国之辱与复仇大业之间的人性消磨",
     "poster_url": "/posters/medium/woxinchangdan.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/17/VIDA1355685960235426.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://tv.cctv.com/v/vs4/VIDA1355685960235426.html",
+      "https://tvguide.cctv.com/20070419/101760_8.shtml",
+      "https://www.nopss.gov.cn/n1/2022/0214/c219544-32351521.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2252766/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "yuewanggoujian",
     "title": "越王勾践",
     "category": "serious",
-    "douban_rating": 7.8,
-    "douban_rating_count": 9000,
+    "douban_rating": 7.4,
+    "douban_rating_count": 1393,
     "episode_count": 41,
     "release_year": 2006,
-    "story_start_year": -496,
-    "story_end_year": -465,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
-    "historical_anchor": "春秋晚期越国崛起（-496 至 -465）",
+    "historical_anchor": "吴越交战，勾践败后忍辱谋求复国",
     "core_tension": "君王意志与国运重建在漫长忍辱中较量",
     "poster_url": "/posters/medium/yuewanggoujian.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrj6sp71.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.cctv.com/teleplay/20050906/101790.shtml",
+      "https://www.cctv.com/performance/20060829/101440.shtml"
+    ],
+    "story_period": "春秋末年",
+    "rating_source": "https://movie.douban.com/subject/3012780/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "zhengbachuanqi",
     "title": "争霸传奇",
     "category": "romance",
-    "douban_rating": 7.1,
-    "douban_rating_count": 7000,
+    "douban_rating": 8,
+    "douban_rating_count": 2101,
     "episode_count": 42,
     "release_year": 2006,
-    "story_start_year": -506,
-    "story_end_year": -473,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
-    "historical_anchor": "吴越争霸关键阶段（-506 至 -473）",
+    "historical_anchor": "越国战败后范蠡随勾践入吴，谋划复国",
     "core_tension": "霸业野心与家国责任在乱世里反复撕裂",
     "poster_url": "/posters/medium/zhengbachuanqi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=EDLNnkGi12k",
+        "checked_at": "2026-12-17",
+        "note": "TVB 古代豪杰传奇。核对时所在地区不可播放"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/m/f/zbcq/"
+    ],
+    "story_period": "春秋末年",
+    "rating_source": "https://movie.douban.com/subject/3113473/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "sunzibingfayusanshiliuji",
     "title": "孙子兵法与三十六计",
     "category": "serious",
-    "douban_rating": 8.3,
-    "douban_rating_count": 6000,
+    "douban_rating": 8.9,
+    "douban_rating_count": 7005,
     "episode_count": 36,
     "release_year": 2000,
-    "story_start_year": -530,
-    "story_end_year": -470,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
-    "historical_anchor": "春秋末至战国初兵家思想成形（-530 至 -470）",
+    "historical_anchor": "以孙膑和庞涓的较量串联兵法故事",
     "core_tension": "战争谋略与政治伦理在实战中的冲突",
     "poster_url": "/posters/medium/sunzibingfayusanshiliuji.webp",
-    "platforms": []
+    "platforms": [],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrhavuad.html",
+      "https://sports.cctv.com/program/fyjc/20051227/102063.shtml"
+    ],
+    "story_period": "战国",
+    "rating_source": "https://movie.douban.com/subject/3145159/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "hufuchuanqi",
     "title": "虎符传奇",
     "category": "romance",
-    "douban_rating": 7.3,
-    "douban_rating_count": 14000,
+    "douban_rating": 8,
+    "douban_rating_count": 4723,
     "episode_count": 30,
     "release_year": 2012,
-    "story_start_year": -300,
-    "story_end_year": -247,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "springAndAutumnWarringStates",
-    "historical_anchor": "战国后期魏赵秦角逐与信陵君故事（-300 至 -247）",
+    "historical_anchor": "以战国四公子为背景，讲述信陵君与如姬窃符救赵的故事",
     "core_tension": "家国大义与儿女情长在虎符之争中并行",
     "poster_url": "/posters/medium/hufuchuanqi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/tya8hcxcvg2re3x/l00266des7t.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/2012-12-14/10393811600.shtml"
+    ],
+    "story_period": "战国",
+    "rating_source": "https://movie.douban.com/subject/5948592/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "hanliubang",
     "title": "汉刘邦",
     "category": "serious",
-    "douban_rating": 7.5,
-    "douban_rating_count": 5000,
+    "douban_rating": 9.1,
+    "douban_rating_count": 3676,
     "episode_count": 35,
     "release_year": 1998,
-    "story_start_year": -202,
-    "story_end_year": -195,
-    "dynasty_id": "han",
-    "historical_anchor": "汉初政权奠基与秩序重建（-202 至 -195）",
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "westernHan",
+    "historical_anchor": "刘邦起兵反秦，与项羽争夺天下，建立西汉",
     "core_tension": "草根领袖如何在群雄并起中夺得天下",
     "poster_url": "/posters/medium/hanliubang.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视频",
+        "url": "https://m.yangshipin.cn/video?type=0&vid=k000066yv9r&cid=901m03snhv9pnsj",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.rmrb.zhouenlai.info/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%881946-2003%EF%BC%89/1999/05/1999-05-28.htm"
+    ],
+    "story_period": "秦末至西汉初",
+    "rating_source": "https://movie.douban.com/subject/3757267/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "dafengge",
     "title": "大风歌",
     "category": "serious",
-    "douban_rating": 7.4,
-    "douban_rating_count": 11000,
+    "douban_rating": 8,
+    "douban_rating_count": 2654,
     "episode_count": 44,
     "release_year": 2011,
-    "story_start_year": -202,
-    "story_end_year": -188,
-    "dynasty_id": "han",
-    "historical_anchor": "西汉初年吕后与诸王权力再平衡（-202 至 -188）",
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "westernHan",
+    "historical_anchor": "汉文帝刘恒即位后，推行节俭、休养生息的治国方略",
     "core_tension": "开国秩序初定后的皇权与功臣博弈",
     "poster_url": "/posters/medium/dafengge.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/17/VIDA1355684000350520.shtml",
+        "checked_at": "2026-12-17",
+        "note": "平台为 42 集版"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://big5.cctv.com/gate/big5/tv.cctv.com/2012/12/17/VIDA1355684000350520.shtml"
+    ],
+    "story_period": "西汉初年",
+    "rating_source": "https://movie.douban.com/subject/7058611/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "suitangyanyi",
     "title": "隋唐演义",
     "category": "romance",
     "douban_rating": 7.5,
-    "douban_rating_count": 38000,
+    "douban_rating_count": 15538,
     "episode_count": 62,
     "release_year": 2013,
-    "story_start_year": 604,
-    "story_end_year": 618,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "sui",
-    "historical_anchor": "隋末群雄并起至唐初奠基（604-618）",
+    "historical_anchor": "杨广夺位，瓦岗众将分流，秦琼、程咬金等归唐助李世民征战",
     "core_tension": "王朝崩解时个人义气与天下归属的抉择",
     "poster_url": "/posters/medium/suitangyanyi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrh7frc5.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/2012-06-08/15523652807.shtml"
+    ],
+    "story_period": "隋末唐初",
+    "rating_source": "https://movie.douban.com/subject/7062604/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "daminggongci",
     "title": "大明宫词",
     "category": "romance",
     "douban_rating": 9.1,
-    "douban_rating_count": 200000,
+    "douban_rating_count": 133217,
     "episode_count": 40,
     "release_year": 2000,
-    "story_start_year": 690,
-    "story_end_year": 705,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "tang",
-    "historical_anchor": "武周与唐室权力更替（690-705）",
+    "historical_anchor": "从太平公主降生到她与李隆基的权力之争，贯穿唐与武周的皇位更替",
     "core_tension": "皇权深宫里的亲情、欲望与政治困局",
     "poster_url": "/posters/medium/daminggongci.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/03/VIDA1354526150863742.shtml",
+        "checked_at": "2026-12-17",
+        "note": "平台为 37 集版"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tv.cctv.com/2012/12/03/VIDA1354526150863742.shtml",
+      "https://ent.cctv.com/news/special/shaseng/20090413/106557.shtml",
+      "https://tv.cctv.com/2012/05/23/VIDE1355154974292303.shtml"
+    ],
+    "story_period": "唐高宗至唐玄宗初年",
+    "rating_source": "https://movie.douban.com/subject/2154859/",
+    "rating_date": "2026-12-17"
   },
   {
     "id": "wumeiniangchuanqi",
     "title": "武媚娘传奇",
     "category": "romance",
-    "douban_rating": 5.7,
-    "douban_rating_count": 140000,
+    "douban_rating": 5.5,
+    "douban_rating_count": 54472,
     "episode_count": 96,
     "release_year": 2014,
-    "story_start_year": 637,
-    "story_end_year": 705,
+    "story_start_year": null,
+    "story_end_year": null,
     "dynasty_id": "tang",
-    "historical_anchor": "唐高宗至武周时期宫廷权力演化（637-705）",
+    "historical_anchor": "武如意入唐宫，历经太宗、高宗两朝，最终建立武周",
     "core_tension": "女性在帝国权力中心的自我塑造与代价",
     "poster_url": "/posters/medium/wumeiniangchuanqi.webp",
-    "platforms": []
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrhc1qup.html",
+        "checked_at": "2026-12-17",
+        "note": "平台为 DVD 82 集版"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://dianshiju.cctv.com/2014/12/16/VIDA1418711985662921.shtml",
+      "https://www.iq.com/wiki/zh_cn/album/%E6%AD%A6%E5%AA%9A%E5%A8%98%E4%BC%A0%E5%A5%87-2014-19rrhc1zad",
+      "https://www.iqiyi.com/a_19rrhc1qup.html"
+    ],
+    "story_period": "贞观十一年起",
+    "rating_source": "https://movie.douban.com/subject/6984046/",
+    "rating_date": "2026-12-17"
+  },
+  {
+    "id": "shendiaoxialv1995",
+    "title": "神雕侠侣",
+    "category": "romance",
+    "douban_rating": 9.2,
+    "douban_rating_count": 248421,
+    "episode_count": 32,
+    "release_year": 1995,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "southernSong",
+    "historical_anchor": "蒙古攻宋，郭靖与黄蓉镇守襄阳",
+    "core_tension": "杨过与小龙女的师徒之恋遭遇礼教阻力，襄阳又面临战事",
+    "poster_url": "/posters/medium/shendiaoxialv1995.webp",
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XMjI3MDI1NjM2.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.youtube.com/watch?v=FcOgU3hRS5o",
+      "https://www.iqiyi.com/a_19rrhc3795.html",
+      "https://www.sohu.com/a/796389512_351788"
+    ],
+    "story_period": "南宋末年",
+    "rating_source": "https://movie.douban.com/subject/1863947/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://img.tvb.com/mytvs/poster/1133/113258_v1_o.jpg"
+  },
+  {
+    "id": "qingshenshenyumengmeng",
+    "title": "情深深雨濛濛",
+    "category": "romance",
+    "douban_rating": 7.5,
+    "douban_rating_count": 198435,
+    "episode_count": 46,
+    "release_year": 2001,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "republicOfChina",
+    "historical_anchor": "陆家姐妹的生活因全面抗战爆发而改变",
+    "core_tension": "依萍想报复父亲一家，却在与书桓的交往中动了真情",
+    "poster_url": "/posters/medium/qingshenshenyumengmeng.webp",
+    "platforms": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=_hU4Gp_VUFk",
+        "checked_at": "2026-12-17",
+        "note": "熱點劇場 Hotspot! · 第 1 集"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/tv/tv/2000-10-25/20511.html",
+      "https://ent.cctv.com/20070611/104179_1.shtml"
+    ],
+    "story_period": "民国·七七事变前后",
+    "rating_source": "https://movie.douban.com/subject/1786742/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/vM52TSVNV3GV7Z6iKp8j97ILuPA.jpg"
+  },
+  {
+    "id": "xiaozhuangmishi",
+    "title": "孝庄秘史",
+    "category": "romance",
+    "douban_rating": 8.6,
+    "douban_rating_count": 80649,
+    "episode_count": 38,
+    "release_year": 2002,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "qing",
+    "historical_anchor": "大玉儿嫁给皇太极，后来辅佐幼子福临",
+    "core_tension": "大玉儿与多尔衮的感情如何经受皇位之争",
+    "poster_url": "/posters/medium/xiaozhuangmishi.webp",
+    "platforms": [
+      {
+        "name": "芒果TV",
+        "url": "https://www.mgtv.com/h/318017.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/dianshiju/xzms/fjjs.html"
+    ],
+    "story_period": "明末清初",
+    "rating_source": "https://movie.douban.com/subject/2157146/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://bkimg.cdn.bcebos.com/pic/4610b912c8fcc3cec3fdfde52212c188d43f86948a94"
+  },
+  {
+    "id": "tianxialiangcang",
+    "title": "天下粮仓",
+    "category": "serious",
+    "douban_rating": 8.1,
+    "douban_rating_count": 18240,
+    "episode_count": 31,
+    "release_year": 2002,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "qing",
+    "historical_anchor": "乾隆朝漕运与官仓积弊，灾民涌入杭州",
+    "core_tension": "刘统勋等人追查亏空，地方官却急于遮掩粮荒",
+    "poster_url": "/posters/medium/tianxialiangcang.webp",
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2013/02/01/VIDE1359659287489691.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/2002-01-11/69531.html",
+      "https://ent.sina.com.cn/v/2002-01-15/69935.html"
+    ],
+    "story_period": "清·乾隆朝",
+    "rating_source": "https://movie.douban.com/subject/2148681/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://m.media-amazon.com/images/M/MV5BY2ViNDQyYWItNzBjZS00NTUxLTk5ZTAtMjY2YTMyZTdhMDRmXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+  },
+  {
+    "id": "jinfenshijia",
+    "title": "金粉世家",
+    "category": "romance",
+    "douban_rating": 8.5,
+    "douban_rating_count": 172666,
+    "episode_count": 40,
+    "release_year": 2003,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "republicOfChina",
+    "historical_anchor": "北洋政府总理家庭的兴衰",
+    "core_tension": "金燕西和冷清秋跨过门第结婚，却在婚后渐行渐远",
+    "poster_url": "/posters/medium/jinfenshijia.webp",
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/03/VIDA1354505666507643.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tv.cctv.com/2012/12/03/VIDA1354505666507643.shtml",
+      "https://ent.sina.com.cn/v/2003-03-10/1106136677.html"
+    ],
+    "story_period": "民国·北洋时期",
+    "rating_source": "https://movie.douban.com/subject/2157130/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/83xeFuMDmtksLYiFBJdacASaZlm.jpg"
+  },
+  {
+    "id": "jinzhiyunie",
+    "title": "金枝欲孽",
+    "category": "romance",
+    "douban_rating": 9,
+    "douban_rating_count": 195642,
+    "episode_count": 30,
+    "release_year": 2004,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "qing",
+    "historical_anchor": "嘉庆十五年，一批秀女入宫",
+    "core_tension": "妃嫔争宠自保，旧日盟友也成了对手",
+    "poster_url": "/posters/medium/jinzhiyunie.webp",
+    "platforms": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=rGtuQspipQk",
+        "checked_at": "2026-12-17",
+        "note": "TVB Anywhere (SG MY) · 粤语。核对时所在地区不可播放"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/h/2006-05-16/11061083170.html"
+    ],
+    "story_period": "清·嘉庆年间",
+    "rating_source": "https://movie.douban.com/subject/1878360/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/w500/9zzD8jGmi9dXI4Y3GAGG1BkpPq7.jpg"
+  },
+  {
+    "id": "qiaojiadayuan",
+    "title": "乔家大院",
+    "category": "serious",
+    "douban_rating": 8.4,
+    "douban_rating_count": 37953,
+    "episode_count": 45,
+    "release_year": 2006,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "qing",
+    "historical_anchor": "咸丰初年乔家商号陷入危机，乔致庸弃文从商",
+    "core_tension": "救家业的责任与打通商路、汇路的志向",
+    "poster_url": "/posters/medium/qiaojiadayuan.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_garhvurn0d.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tvguide.cctv.com/20070404/101286.shtml",
+      "https://www.iqiyi.com/a_garhvurn0d.html"
+    ],
+    "story_period": "清·咸丰初年起",
+    "rating_source": "https://movie.douban.com/subject/2382364/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://m.media-amazon.com/images/M/MV5BYWVmN2MzNDktNWM0Ny00ODIzLWIzZGMtNDVkZDA3NzY2OGE2XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+  },
+  {
+    "id": "wodetuanzhangwodetuan",
+    "title": "我的团长我的团",
+    "category": "serious",
+    "douban_rating": 9.6,
+    "douban_rating_count": 196820,
+    "episode_count": 43,
+    "release_year": 2009,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "republicOfChina",
+    "historical_anchor": "中国远征军滇缅作战，溃兵在禅达聚集",
+    "core_tension": "龙文章要让只想活下去的散兵重新并肩作战",
+    "poster_url": "/posters/medium/wodetuanzhangwodetuan.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrk2uopt.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/m/2009-03-06/10192404661.shtml",
+      "https://tv.sohu.com/s2009/tuanzhang/"
+    ],
+    "story_period": "抗日战争时期",
+    "rating_source": "https://movie.douban.com/subject/2997325/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/F0ul1CM77L6NurBl9oDZxc93OY.jpg"
+  },
+  {
+    "id": "luzhenchuanqi",
+    "title": "陆贞传奇",
+    "category": "romance",
+    "douban_rating": 7.9,
+    "douban_rating_count": 150549,
+    "episode_count": 45,
+    "release_year": 2013,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "northernAndSouthern",
+    "historical_anchor": "以北齐皇室争位为背景，虚构陆贞的女官生涯",
+    "core_tension": "陆贞凭才干晋身，却卷入高湛的皇位之争",
+    "poster_url": "/posters/medium/luzhenchuanqi.webp",
+    "platforms": [
+      {
+        "name": "芒果TV",
+        "url": "https://www.mgtv.com/h/323720.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.mgtv.com/h/323720.html",
+      "https://www.iqiyi.com/dianshiju/lzcq/fjjs.html"
+    ],
+    "story_period": "南北朝·北齐",
+    "rating_source": "https://movie.douban.com/subject/10484007/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/8E4s9Zog4OV2aPXYmAd7KLgGX9B.jpg"
+  },
+  {
+    "id": "nyuyimingfeizhuan",
+    "title": "女医明妃传",
+    "category": "romance",
+    "douban_rating": 6.4,
+    "douban_rating_count": 60461,
+    "episode_count": 50,
+    "release_year": 2016,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "ming",
+    "historical_anchor": "以土木堡之变前后的明廷为背景，演绎谭允贤行医经历",
+    "core_tension": "家族禁令和宫廷斗争阻碍允贤学医救人",
+    "poster_url": "/posters/medium/nyuyimingfeizhuan.webp",
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2015/12/21/VIDA1450686454714500.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://tv.cctv.com/2015/12/21/VIDA1450686454714500.shtml",
+      "https://health.people.com.cn/n1/2016/0302/c21471-28164656.html"
+    ],
+    "story_period": "明·英宗、代宗时期",
+    "rating_source": "https://movie.douban.com/subject/25817053/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/f7BB4bHpJWlLVOWlCuK9dOiMmLY.jpg"
+  },
+  {
+    "id": "jinyizhixia",
+    "title": "锦衣之下",
+    "category": "romance",
+    "douban_rating": 7.5,
+    "douban_rating_count": 403237,
+    "episode_count": 55,
+    "release_year": 2019,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "ming",
+    "historical_anchor": "嘉靖朝严氏父子当权，锦衣卫与六扇门追查官银案",
+    "core_tension": "袁今夏与陆绎联手破案，旧案却牵出两家恩怨",
+    "poster_url": "/posters/medium/jinyizhixia.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrhcir71.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_19rrhcir71.html",
+      "https://www.mgtv.com/b/321474/7330195.html"
+    ],
+    "story_period": "明·嘉靖年间",
+    "rating_source": "https://movie.douban.com/subject/27107123/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://pimg.1px.tw/dalkichigo/1691699945-1209647611-g.jpg"
+  },
+  {
+    "id": "qingpingle",
+    "title": "清平乐",
+    "category": "serious",
+    "douban_rating": 6.4,
+    "douban_rating_count": 176445,
+    "episode_count": 69,
+    "release_year": 2020,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "northernSong",
+    "historical_anchor": "仁宗朝的朝政、礼法与宫廷生活",
+    "core_tension": "赵祯身为天子，能否为女儿的婚事违背礼法",
+    "poster_url": "/posters/medium/qingpingle.webp",
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/dxd1v76tmu0wjuj/s0033s6x9tw.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ah.people.com.cn/n2/2020/0509/c358445-34003871.html",
+      "https://www.mgtv.com/h/337546.html"
+    ],
+    "story_period": "北宋·仁宗时期",
+    "rating_source": "https://movie.douban.com/subject/26759908/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/w500/uhBL1TgEXNJsfLHiFYiKLpzChIn.jpg"
+  },
+  {
+    "id": "fengqiluoyang",
+    "title": "风起洛阳",
+    "category": "romance",
+    "douban_rating": 6.4,
+    "douban_rating_count": 270838,
+    "episode_count": 39,
+    "release_year": 2021,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "tang",
+    "historical_anchor": "以武周神都洛阳为背景，告密者遇害引出连环悬案",
+    "core_tension": "高秉烛追索旧案，百里弘毅查父死因，两条线索交汇",
+    "poster_url": "/posters/medium/fengqiluoyang.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_pf3z06yui1.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.shipic.org/h-nd-679.html",
+      "https://www.iqiyi.com/a_pf3z06yui1.html",
+      "https://tv.sohu.com/item/MTI0MzM2Mg%3D%3D.html"
+    ],
+    "story_period": "武周时期",
+    "rating_source": "https://movie.douban.com/subject/33442334/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://wenhui.whb.cn/u/cms/www/202112/20200124wfo5.jpg"
+  },
+  {
+    "id": "tangchaoguishiluzhixixing",
+    "title": "唐朝诡事录之西行",
+    "category": "romance",
+    "douban_rating": 8.6,
+    "douban_rating_count": 348402,
+    "episode_count": 40,
+    "release_year": 2024,
+    "story_start_year": 712,
+    "story_end_year": 712,
+    "dynasty_id": "tang",
+    "historical_anchor": "唐睿宗改元延和，苏无名与卢凌风踏上西行之路",
+    "core_tension": "两人在贬谪途中追查怪案，屡次触及地方势力的利益",
+    "poster_url": "/posters/medium/tangchaoguishiluzhixixing.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_209ze3nm7dp.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://www.iqiyi.com/a_209ze3nm7dp.html",
+      "https://www.iq.com/album/%E5%94%90%E6%9C%9D%E8%AF%A1%E4%BA%8B%E5%BD%95%E4%B9%8B%E8%A5%BF%E8%A1%8C-2024-veanvdbpch?lang=zh_cn"
+    ],
+    "rating_source": "https://movie.douban.com/subject/36188849/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://artworks.thetvdb.com/banners/v4/series/425367/posters/66ff004ac6a87.jpg"
+  },
+  {
+    "id": "qingmingshanghetumima",
+    "title": "清明上河图密码",
+    "category": "romance",
+    "douban_rating": 6.4,
+    "douban_rating_count": 78739,
+    "episode_count": 26,
+    "release_year": 2024,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "northernSong",
+    "historical_anchor": "借《清明上河图》重现汴京市井与虹桥舟运",
+    "core_tension": "赵不尤一家被卷入奇案，各自隐瞒的往事逐渐浮现",
+    "poster_url": "/posters/medium/qingmingshanghetumima.webp",
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XNjQ0NzkxMDAxNg==.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.news.cn/ent/20250116/2e76939d5a1844ecbb26c45218baaa45/c.html",
+      "https://tv.sohu.com/item/MTM0NTcwMw%3D%3D.html"
+    ],
+    "story_period": "北宋",
+    "rating_source": "https://movie.douban.com/subject/26758243/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://k.sinaimg.cn/n/sinakd20241017s/600/w1080h1920/20241017/28fe-244d81c0ef599c8a55f4ce0a8fd5a133.jpg/w700d1q75cms.jpg"
+  },
+  {
+    "id": "guosefanghua",
+    "title": "国色芳华",
+    "category": "romance",
+    "douban_rating": 7.8,
+    "douban_rating_count": 434536,
+    "episode_count": 32,
+    "release_year": 2025,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "tang",
+    "historical_anchor": "唐代长安的牡丹培育与花市交易",
+    "core_tension": "何惟芳要摆脱包办婚姻，靠种花卖花自立",
+    "poster_url": "/posters/medium/guosefanghua.webp",
+    "platforms": [
+      {
+        "name": "芒果TV",
+        "url": "https://www.mgtv.com/h/615428.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.news.cn/ent/20250117/347ccaf3884a4b1e94d1f2495e79f3ee/c.html",
+      "https://www.mgtv.com/h/615428.html"
+    ],
+    "story_period": "唐代",
+    "rating_source": "https://movie.douban.com/subject/36126283/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/wyw724k7qTsVagK0M7gu1VFksq.jpg"
+  },
+  {
+    "id": "changandelizhi",
+    "title": "长安的荔枝",
+    "category": "romance",
+    "douban_rating": 6.6,
+    "douban_rating_count": 121364,
+    "episode_count": 35,
+    "release_year": 2025,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "tang",
+    "historical_anchor": "长安上林署小吏李善德奉命从岭南运送鲜荔枝",
+    "core_tension": "保鲜期限只有几天，沿途官府又层层加码",
+    "poster_url": "/posters/medium/changandelizhi.webp",
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/mzc00200iyue5he.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.news.cn/ent/20250605/63c619ec93f743bb874e5ad91e659d89/c.html",
+      "https://www.news.cn/ent/20250704/c686f753801148e38d3d2b2001ee10d3/c.html"
+    ],
+    "story_period": "唐代",
+    "rating_source": "https://movie.douban.com/subject/35651341/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://imgpai.thepaper.cn/pph/newpai/image/20250612/0f7c616f-86c6-4967-8b51-932b3751e9b7.jpg"
+  },
+  {
+    "id": "tangchaoguishiluzhichangan",
+    "title": "唐朝诡事录之长安",
+    "category": "romance",
+    "douban_rating": 8,
+    "douban_rating_count": 208091,
+    "episode_count": 40,
+    "release_year": 2025,
+    "story_start_year": 713,
+    "story_end_year": 713,
+    "dynasty_id": "tang",
+    "historical_anchor": "先天二年夏秋之交，天子与大长公主相争",
+    "core_tension": "卢凌风和苏无名重回长安，查案时要避开朝中各方的拉拢",
+    "poster_url": "/posters/medium/tangchaoguishiluzhichangan.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_lx3ojrnwbx.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "recorded",
+    "sources": [
+      "https://www.iqiyi.com/a_lx3ojrnwbx.html",
+      "https://news.bjd.com.cn/2025/11/12/11401950.shtml"
+    ],
+    "rating_source": "https://movie.douban.com/subject/36318037/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/2u3P6GalX67Hc1HYj1In1pxvI3K.jpg"
+  },
+  {
+    "id": "dashengyiren",
+    "title": "大生意人",
+    "category": "romance",
+    "douban_rating": 7.2,
+    "douban_rating_count": 53787,
+    "episode_count": 40,
+    "release_year": 2025,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "qing",
+    "historical_anchor": "清末票号、茶业与盐业相互牵连",
+    "core_tension": "被流放的古平原如何重获立足之地，又在危局中保住粮路",
+    "poster_url": "/posters/medium/dashengyiren.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_14nwgc8fiq1.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/a_14nwgc8fiq1.html",
+      "https://1118.cctv.cn/2025/12/19/ARTI6sWjjTU8bTawZWjwFVgD251219.shtml"
+    ],
+    "story_period": "晚清",
+    "rating_source": "https://movie.douban.com/subject/35496393/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://p0.qhimg.com/t11fd4c3301425cc9c1df6ba726.jpg?size=640x961"
+  },
+  {
+    "id": "tanggongqianzhiqingwufengming",
+    "title": "唐宫奇案之青雾风鸣",
+    "category": "romance",
+    "douban_rating": 6.8,
+    "douban_rating_count": 108575,
+    "episode_count": 34,
+    "release_year": 2026,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "tang",
+    "historical_anchor": "大唐内廷接连发生奇案，牵出李家旧案",
+    "core_tension": "李佩仪与萧怀瑾查办宫案，逐渐逼近李家灭门真相",
+    "poster_url": "/posters/medium/tanggongqianzhiqingwufengming.webp",
+    "platforms": [
+      {
+        "name": "优酷",
+        "url": "https://v.youku.com/v_show/id_XNjUyMTY1NzIzNg%3D%3D.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.news.cn/ent/20260213/80f2878a64574809843c0fca19a489a8/c.html",
+      "https://www.nrta.gov.cn/cms_files/jcms1/web1/site/attach/0/50486c7c8a6147a1a6f362c11fcd690d.pdf?fileName=50486c7c8a6147a1a6f362c11fcd690d.pdf#page=2",
+      "https://tv.cctv.com/2026/02/16/VIDEyfe3dyDyFteqBqJ6dsoS260216.shtml"
+    ],
+    "story_period": "盛唐",
+    "rating_source": "https://movie.douban.com/subject/36415590/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/gcVAHWtwC64Uxu4MukbiSNb1qde.jpg"
+  },
+  {
+    "id": "ludingji1998",
+    "title": "鹿鼎记",
+    "category": "romance",
+    "douban_rating": 9,
+    "douban_rating_count": 198039,
+    "episode_count": 45,
+    "release_year": 1998,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "qing",
+    "historical_anchor": "韦小宝入宫结识少年康熙，又拜天地会总舵主陈近南为师",
+    "core_tension": "康熙要他剿灭天地会，韦小宝如何保全朋友与师门",
+    "poster_url": "/posters/medium/ludingji1998.webp",
+    "platforms": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/watch?v=6ygEcKdeoeg",
+        "checked_at": "2026-12-17",
+        "note": "TVB Drama · 粤语。核对时所在地区不可播放"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/v/2006-07-31/ba1180237.shtml",
+      "https://www.youtube.com/watch?v=hTouPsGtG_o",
+      "https://www.youtube.com/watch?v=vi9M-C1MhYA"
+    ],
+    "story_period": "清·康熙年间",
+    "rating_source": "https://movie.douban.com/subject/1863923/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://images.justwatch.com/poster/321318901/s718/the-duke-of-mount-deer.jpg"
+  },
+  {
+    "id": "zhenguanchangge",
+    "title": "贞观长歌",
+    "category": "romance",
+    "douban_rating": 7.8,
+    "douban_rating_count": 10365,
+    "episode_count": 82,
+    "release_year": 2007,
+    "story_start_year": 626,
+    "story_end_year": 649,
+    "dynasty_id": "tang",
+    "historical_anchor": "玄武门之变后李世民即位，晚年重定储君",
+    "core_tension": "李世民如何防止儿子们重演自己夺位时的骨肉相争",
+    "poster_url": "/posters/medium/zhenguanchangge.webp",
+    "platforms": [
+      {
+        "name": "央视网",
+        "url": "https://tv.cctv.com/2012/12/01/VIDA1354364775513962.shtml",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "approximate",
+    "sources": [
+      "https://tv.cctv.com/2010/04/10/VIDE1354365802386225.shtml",
+      "https://tv.cctv.com/2010/05/11/VIDE1354367009291397.shtml",
+      "https://ad.cctv.com/20061218/103470.shtml",
+      "https://www.aisixiang.com/data/104926.html",
+      "https://tv.cctv.com/v/vd/VIDA1354364775513962.html"
+    ],
+    "rating_source": "https://movie.douban.com/subject/2155226/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image2.sina.com.cn/ent/d/w/2006-11-12/U92P28T52D577F872DT20061112185957.jpg"
+  },
+  {
+    "id": "xinshanghaitan",
+    "title": "新上海滩",
+    "category": "romance",
+    "douban_rating": 7.2,
+    "douban_rating_count": 19054,
+    "episode_count": 42,
+    "release_year": 2007,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "republicOfChina",
+    "historical_anchor": "许文强初到上海，结识丁力和商会大亨之女冯程程",
+    "core_tension": "许文强追查冯敬尧与日方的交易，如何面对爱人和结义兄弟",
+    "poster_url": "/posters/medium/xinshanghaitan.webp",
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/phpy0hfv4kpdeez/m00267e8mo5.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://ent.sina.com.cn/f/xsht/index.shtml",
+      "https://ent.sina.com.cn/v/2007-03-13/ba1476920.shtml"
+    ],
+    "story_period": "民国·1930年代",
+    "rating_source": "https://movie.douban.com/subject/2210238/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://images.plex.tv/photo?scale=1&size=large-1920&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F5prbSx5KOpB2r7CJ3B01MhPNN9d.jpg"
+  },
+  {
+    "id": "gongsuoxinyu",
+    "title": "宫锁心玉",
+    "category": "romance",
+    "douban_rating": 6.6,
+    "douban_rating_count": 154486,
+    "episode_count": 35,
+    "release_year": 2011,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "qing",
+    "historical_anchor": "现代女孩洛晴川穿越入清宫，卷入九子夺嫡",
+    "core_tension": "晴川知道夺嫡的结局，却无法置身四阿哥与八阿哥的争斗之外",
+    "poster_url": "/posters/medium/gongsuoxinyu.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrjactit.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.iqiyi.com/dianshiju/gsxy.html/",
+      "https://ent.sina.com.cn/v/m/2012-08-27/16453723218.shtml"
+    ],
+    "story_period": "清·康熙末年",
+    "rating_source": "https://movie.douban.com/subject/4917905/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://img-tv.chinesemov.com/tv/images/2011/palace-2011-2.jpg"
+  },
+  {
+    "id": "jinxiuweiyang",
+    "title": "锦绣未央",
+    "category": "romance",
+    "douban_rating": 4.9,
+    "douban_rating_count": 85461,
+    "episode_count": 54,
+    "release_year": 2016,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "northernAndSouthern",
+    "historical_anchor": "北凉公主逃入北魏，以李未央的身份在尚书府求生",
+    "core_tension": "李未央要查清家族遭难的真相，又与北魏皇孙拓跋浚相爱",
+    "poster_url": "/posters/medium/jinxiuweiyang.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/a_19rrhbft05.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.chinanews.com/yl/2016/10-25/8042420.shtml",
+      "https://ent.sina.com.cn/v/m/2016-12-01/doc-ifxyiayq1936417.shtml",
+      "https://www.iqiyi.com/a_19rrhbft05.html"
+    ],
+    "story_period": "南北朝·北魏",
+    "rating_source": "https://movie.douban.com/subject/26344999/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/6RgmEz2SshYu35jGrw73eRd3WSu.jpg"
+  },
+  {
+    "id": "chuqiaozhuan",
+    "title": "楚乔传",
+    "category": "romance",
+    "douban_rating": 5.4,
+    "douban_rating_count": 229590,
+    "episode_count": 67,
+    "release_year": 2017,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "northernAndSouthern",
+    "historical_anchor": "剧版以西魏乱世为背景，剧中称大魏，楚乔从贵族猎场死里逃生",
+    "core_tension": "楚乔追随燕洵谋求自由，却越来越难接受他复仇的代价",
+    "poster_url": "/posters/medium/chuqiaozhuan.webp",
+    "platforms": [
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/v_19rr700mq0.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://media.people.com.cn/n1/2017/0605/c40606-29318148.html",
+      "https://www.thepaper.cn/newsDetail_forward_1521103",
+      "https://m.tv.sohu.com/album/s9218625.shtml"
+    ],
+    "story_period": "南北朝·西魏背景",
+    "rating_source": "https://movie.douban.com/subject/26363186/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://image.tmdb.org/t/p/original/oiqZqahkzk7a12MRilk59htcLBt.jpg"
+  },
+  {
+    "id": "changgexing",
+    "title": "长歌行",
+    "category": "romance",
+    "douban_rating": 6.1,
+    "douban_rating_count": 388534,
+    "episode_count": 49,
+    "release_year": 2021,
+    "story_start_year": null,
+    "story_end_year": null,
+    "dynasty_id": "tang",
+    "historical_anchor": "玄武门之变后，原太子之女李长歌出逃，在边地结识阿诗勒隼",
+    "core_tension": "李长歌一心为父报仇，却发现边境安危也取决于自己的选择",
+    "poster_url": "/posters/medium/changgexing.webp",
+    "platforms": [
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/x/cover/mzc00200c6aodyr.html",
+        "checked_at": "2026-12-17"
+      }
+    ],
+    "time_basis": "unknown",
+    "sources": [
+      "https://www.thepaper.cn/newsDetail_forward_12072632",
+      "https://www.sohu.com/a/407505404_114988",
+      "https://www.chinanews.com/cul/2021/05-10/9473580.shtml",
+      "https://wetv.vip/zh-cn/play/tfvewxolnsm242k/a00365w8dju-Highlight_EP_24_Ver._2_%7C_The_Long_March_of_Princess_Changge"
+    ],
+    "story_period": "唐·武德九年起",
+    "rating_source": "https://movie.douban.com/subject/26926445/",
+    "rating_date": "2026-12-17",
+    "poster_source": "https://hips.hearstapps.com/hmg-prod/images/7-1626340157.png"
   }
 ]

@@ -1,7 +1,7 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import type { Drama, Dynasty } from "@/types";
+import { buildIndex } from "../../shared/timeline.mjs";
 import { validateContent } from "../../shared/content.mjs";
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -23,20 +23,5 @@ export async function getContent() {
   ]);
   const error = validateContent(dynasties, dramas);
   if (error) throw new Error(error);
-  const thumbs = new Set(
-    await readdir(path.join(process.cwd(), "public/posters/thumb")).catch((error) => {
-      if (error.code === "ENOENT") return [];
-      throw error;
-    }),
-  );
-  return {
-    dynasties: dynasties as Dynasty[],
-    dramas: (dramas as Drama[]).map((drama) => {
-      const filename = /^\/posters\/medium\/([^/]+\.webp)$/.exec(drama.poster_url ?? "")?.[1];
-      return {
-        ...drama,
-        thumbnail_url: filename && thumbs.has(filename) ? `/posters/thumb/${filename}` : undefined,
-      };
-    }),
-  };
+  return buildIndex(dynasties, dramas);
 }

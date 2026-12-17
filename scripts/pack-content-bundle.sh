@@ -1,9 +1,23 @@
 #!/usr/bin/env bash
-# 打包「数据 + 海报」，便于与朋友互传或备份。
-# 用法：在仓库根目录执行  bash scripts/pack-content-bundle.sh
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT"
-NAME="huaxia-content-$(date +%Y%m%d-%H%M).zip"
-zip -r -q "$NAME" data public/posters
-echo "已生成: $ROOT/$NAME"
+cd "$(dirname "$0")/.."
+node scripts/check-content.mjs
+NAME="huaxia-content-$(date +%Y%m%d-%H%M%S)-$$.zip"
+test ! -e "$NAME"
+# Materialize the complete list first. zip otherwise silently skips missing inputs.
+manifest=$(node --input-type=module <<'JS'
+import fs from "node:fs";
+import { POSTER_SIZES } from "./scripts/poster-assets.mjs";
+console.log("data/dynasties.json");
+console.log("data/dramas.json");
+for (const d of JSON.parse(fs.readFileSync("data/dramas.json"))) {
+  if (!d.poster_url) continue;
+  for (const size of [...POSTER_SIZES.map(s => s.name), "original"]) {
+    console.log("public/posters/" + size + "/" + d.id + ".webp");
+  }
+}
+JS
+)
+# Store already-compressed images as-is. Require all files, including originals.
+zip -q -MM -n .webp "$NAME" -@ <<< "$manifest"
+echo "已生成: $PWD/$NAME"
