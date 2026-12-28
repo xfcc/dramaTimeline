@@ -77,9 +77,6 @@ body:has(.detail-drawer:modal) {
   @apply rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-base focus:border-[var(--timeline-gold)];
   color-scheme: dark;
 }
-.event-filter {
-  @apply cursor-pointer rounded-full px-2 py-2 text-[var(--fg-muted)] hover:text-white aria-pressed:bg-white/10 aria-pressed:text-[var(--timeline-gold)] sm:px-3;
-}
 .event-action {
   @apply cursor-pointer px-2 py-3 text-sm text-[var(--timeline-gold)] hover:underline;
 }

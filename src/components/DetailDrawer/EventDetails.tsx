@@ -72,7 +72,6 @@ export function EventDetails({
       </div>
       <section>
         <h3 className="mb-2 font-serif text-lg">相关剧集 · {entries.length}</h3>
-        {!entries.length && <p className="text-sm text-[var(--fg-muted)]">暂未找到有剧情依据的相关剧集。</p>}
         {entries.map(({ drama: d, link }) => (
           <RelatedDrama
             key={d.id}
@@ -87,7 +86,7 @@ export function EventDetails({
         ))}
       </section>
       <div className="space-y-3 text-sm leading-6 text-[var(--fg-muted)]">
-        <details open={initial || !entries.length}>
+        <details open={initial}>
           <summary>江山时序 · 编年原录 · {eventYear(source.year)}</summary>
           <p className="my-2">{source.headline}</p>
           <a

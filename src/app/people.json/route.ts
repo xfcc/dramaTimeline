@@ -7,5 +7,7 @@ export const dynamic = "force-static";
 
 export async function GET() {
   const license = await readFile("data/LICENSE-jiangshan.txt", "utf8");
-  return Response.json({ people: profiles, links, origin, license });
+  const linked = new Set(links.map(link => link.person_id));
+  const people = profiles.filter(person => linked.has(person.key));
+  return Response.json({ people, links, origin, license });
 }

@@ -17,7 +17,7 @@ type Selection = {
   reading: Reading;
   trigger: HTMLButtonElement | null;
 };
-const empty = { all: false, query: "", era: "" };
+const empty = { query: "", era: "" };
 const initial: View = { mode: "timeline", category: "all", events: empty, people: empty };
 const start = { scroll: 0, expanded: false, peopleExpanded: false, original: false };
 
@@ -25,8 +25,7 @@ function address(view: View, detail?: Selection) {
   const params = new URLSearchParams();
   if (view.mode !== "timeline") {
     params.set("view", view.mode);
-    const { query, era, all } = view[view.mode];
-    if (all) params.set("scope", "all");
+    const { query, era } = view[view.mode];
     if (era) params.set("era", era);
     if (query) params.set("q", query);
   } else if (view.category !== "all") params.set("type", view.category);
@@ -53,7 +52,6 @@ export function useExplorer(dramas: Drama[]) {
       };
       if (current.mode !== "timeline") {
         current[current.mode] = {
-          all: params.get("scope") === "all",
           query: params.get("q") || "",
           era: params.get("era") || "",
         };
@@ -69,7 +67,7 @@ export function useExplorer(dramas: Drama[]) {
       }));
       if (!id) {
         setDetail(null);
-        if (params.has("drama") || params.has("q") || params.has("type"))
+        if (params.has("scope") || params.has("drama") || params.has("q") || params.has("type"))
           history.replaceState(null, "", address(current));
         return;
       }

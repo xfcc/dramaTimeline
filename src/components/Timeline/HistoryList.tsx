@@ -1,7 +1,7 @@
 import { eventYear, type EventIndex } from "@/lib/events";
 import { displayName, lifeSpan, type PeopleIndex } from "@/lib/people";
 
-export type Filters = { query: string; era: string; all: boolean };
+export type Filters = { query: string; era: string };
 type Props = {
   filters: Filters;
   change: (filters: Filters) => void;
@@ -70,16 +70,16 @@ function HistoryList({
   placeholder: string;
   source: string;
 }) {
-  const { query, era, all } = filters;
+  const { query, era } = filters;
   const { origin, license } = index;
   const events = label === "历史事件";
-  const total = items.length;
-  const linked = items.filter((row) => row.count).length;
-  const matches = items.filter((row) => (all || row.count) && (!era || row.era === era) && row.match);
-  const periods = Array.from(index.eras.values()).filter((d) => items.some((row) => row.era === d.id));
+  const linked = items.filter(row => row.count > 0);
+  const periods = Array.from(index.eras.values()).filter(d => linked.some(row => row.era === d.id));
+  const period = periods.some(d => d.id === era) ? era : "";
+  const matches = linked.filter(row => (!period || row.era === period) && row.match);
   return (
     <>
-      <div className="sticky top-0 z-20 mb-6 space-y-2 border-b border-white/10 bg-[var(--bg-primary)] py-3 text-sm">
+      <div className="sticky top-0 z-20 mb-6 border-b border-white/10 bg-[var(--bg-primary)] py-3 text-sm">
         <div className="flex gap-2">
           <input
             type="search"
@@ -92,7 +92,7 @@ function HistoryList({
           <select
             aria-label="历史时期"
             className="event-field max-w-[43%]"
-            value={era}
+            value={period}
             onChange={(e) => change({ ...filters, era: e.target.value })}
           >
             <option value="">全部时期</option>
@@ -103,22 +103,6 @@ function HistoryList({
             ))}
           </select>
         </div>
-        <div className="flex flex-wrap gap-1" role="group" aria-label={label + "范围"}>
-          <button
-            className="event-filter"
-            aria-pressed={!all}
-            onClick={() => change({ ...filters, all: false })}
-          >
-            有相关剧集 {linked}
-          </button>
-          <button
-            className="event-filter"
-            aria-pressed={all}
-            onClick={() => change({ ...filters, all: true })}
-          >
-            全部{label} {total}
-          </button>
-        </div>
       </div>
       <div role="status" className="sr-only">
         {matches.length} {label === "历史事件" ? "个" : "位"}
@@ -126,13 +110,8 @@ function HistoryList({
       </div>
       {!matches.length && (
         <div className="py-12 text-center text-sm text-[var(--fg-muted)]">
-          <p>没有符合条件的{label}</p>
-          {!all && (
-            <button className="event-action" onClick={() => change({ ...filters, all: true })}>
-              在全部{label}中查找
-            </button>
-          )}
-          <button className="event-action" onClick={() => change({ query: "", era: "", all })}>
+          <p>没有找到相关剧集</p>
+          <button className="event-action" onClick={() => change({ query: "", era: "" })}>
             清除搜索和时期
           </button>
         </div>
@@ -147,7 +126,7 @@ function HistoryList({
                 className="absolute top-2 -left-2 size-4 rounded-full border border-[#c9a96e]"
                 style={{ backgroundColor: d.color }}
               />
-              <h2 className="self-start font-serif text-xl md:sticky md:top-32">{d.name}</h2>
+              <h2 className="self-start font-serif text-xl md:sticky md:top-20">{d.name}</h2>
               <div>
                 {rows.map((row) => (
                   <button
@@ -169,7 +148,7 @@ function HistoryList({
                       </span>
                     )}
                     <span className="text-xs text-[var(--fg-muted)]">
-                      {row.count ? row.count + " 部剧" : "暂无剧集"}
+                      {row.count} 部剧
                     </span>
                     <span aria-hidden>›</span>
                   </button>

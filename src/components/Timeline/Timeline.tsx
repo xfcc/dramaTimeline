@@ -46,6 +46,14 @@ export function Timeline({ rows }: { rows: Row[] }) {
     eras,
   );
 
+  // Old shared links may refer to an entry that has no related drama.
+  const missing =
+    (detail?.kind === "person" && people.index && !people.index.byPerson.has(detail.id)) ||
+    (detail?.kind === "event" && index && !index.byEvent.has(detail.id));
+  useLayoutEffect(() => {
+    if (missing) location.replace("#view=" + (detail?.kind === "person" ? "people" : "events"));
+  }, [missing, detail]);
+
   const pendingEra = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     pendingEra.current?.scrollIntoView();
@@ -87,7 +95,7 @@ export function Timeline({ rows }: { rows: Row[] }) {
           </button>
         ))}
       </nav>
-      {detail && (
+      {detail && !missing && (
         <DetailDrawer
           trigger={detail.trigger}
           reading={detail.reading}

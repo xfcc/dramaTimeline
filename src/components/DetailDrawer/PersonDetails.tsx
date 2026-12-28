@@ -104,7 +104,6 @@ export function PersonDetails({
       </div>
       <section>
         <h3 className="mb-2 font-serif text-lg">相关剧集 · {entries.length}</h3>
-        {!entries.length && <p className="text-sm text-[var(--fg-muted)]">暂未收录相关剧集。</p>}
         {entries.map(({ drama, link }) => (
           <RelatedDrama
             key={drama.id}
@@ -119,7 +118,7 @@ export function PersonDetails({
         ))}
       </section>
       <div className="space-y-3 text-sm leading-6 text-[var(--fg-muted)]">
-        <details open={initial || !entries.length}>
+        <details open={initial}>
           <summary>人物生平 · 江山时序</summary>
           <p className="my-2">{person.descZh}</p>
           <a
