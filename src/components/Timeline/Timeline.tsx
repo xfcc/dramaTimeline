@@ -82,7 +82,7 @@ export function Timeline({ rows }: { rows: Row[] }) {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 md:px-10 md:py-12">
-      <h1 className="font-serif text-3xl tracking-wide">华夏剧典</h1>
+      <h1 className="catalog-brand">华夏剧典</h1>
       <nav aria-label="浏览方式" className="mt-5 flex justify-between sm:justify-start sm:gap-7">
         {(["timeline", "events", "people"] as const).map((key) => (
           <button
@@ -177,7 +177,7 @@ export function Timeline({ rows }: { rows: Row[] }) {
                   style={{ backgroundColor: d.color }}
                 />
                 <div className="sticky top-20 self-start max-md:static">
-                  <h2 className="font-serif text-xl tracking-wide">
+                  <h2 className="era-title">
                     {d.name}
                     {["北宋", "南宋", "西汉", "西晋"].includes(d.name) && "时期"}
                   </h2>
@@ -187,7 +187,7 @@ export function Timeline({ rows }: { rows: Row[] }) {
                       : years(d.start_year, d.end_year, "recorded")}
                   </p>
                   {d.context && (
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--fg-muted)]">{d.context}</p>
+                    <p className="mt-2 era-context">{d.context}</p>
                   )}
                 </div>
                 <div className="flex min-w-0 flex-wrap gap-4">

@@ -27,7 +27,7 @@ export function DramaPeople({
           <button
             key={person.key}
             onClick={() => open(person.key)}
-            className={`min-h-10 cursor-pointer rounded-md border px-3 py-2 text-sm max-[360px]:px-2 hover:bg-white/10 ${
+            className={`min-h-10 cursor-pointer rounded-md border px-3 py-2 entry-name max-[360px]:px-2 hover:bg-white/10 ${
               link.role === "核心人物"
                 ? "border-[#c9a96e]/50 bg-[#c9a96e]/5 text-[var(--timeline-gold)]"
                 : "border-white/15"
@@ -43,7 +43,7 @@ export function DramaPeople({
 
   return (
     <section className="border-t border-white/10 pt-4">
-      <h3 className="mb-3 font-serif text-lg">
+      <h3 className="mb-3 font-medium text-lg">
         历史人物 <small className="text-[var(--timeline-gold)]">{entries.length}</small>
       </h3>
       <div id="drama-people" className="space-y-4">
@@ -94,16 +94,16 @@ export function PersonDetails({
   return (
     <>
       <div>
-        <h2 className="font-serif text-2xl">{name}</h2>
+        <h2 className="entry-title">{name}</h2>
         <p className="mt-2 text-sm text-[var(--timeline-gold)]">
           {[index.eras.get(person.dynasty_id)?.name, ...(person.eraRegimes ?? []), lifeSpan(person)].join(
             " · ",
           )}
         </p>
-        {heading && <p className="mt-2 text-sm text-[var(--fg-muted)]">{heading}</p>}
+        {heading && <p className="mt-2 history-note">{heading}</p>}
       </div>
       <section>
-        <h3 className="mb-2 font-serif text-lg">相关剧集 · {entries.length}</h3>
+        <h3 className="mb-2 font-medium text-lg">相关剧集 · {entries.length}</h3>
         {entries.map(({ drama, link }) => (
           <RelatedDrama
             key={drama.id}
@@ -120,7 +120,7 @@ export function PersonDetails({
       <div className="space-y-3 text-sm leading-6 text-[var(--fg-muted)]">
         <details open={initial}>
           <summary>人物生平 · 江山时序</summary>
-          <p className="my-2">{person.descZh}</p>
+          <p className="my-2 history-text biography">{person.descZh}</p>
           <a
             className="mr-4 underline"
             href={origin[person.profileFile].url + "#L" + person.profileLine}

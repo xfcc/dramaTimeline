@@ -25,7 +25,7 @@ export function RelatedDrama({
           <Image unoptimized src={d.thumbnail_url} width={68} height={102} alt="" className="rounded" />
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="font-serif text-lg group-hover:text-[var(--timeline-gold)]">{d.title}</span>
+          <span className="item-title group-hover:text-[var(--timeline-gold)]">{d.title}</span>
           <span className="text-xs text-[var(--fg-muted)]">
             {d.release_year} 年版 · {d.episode_count} 集
           </span>
@@ -33,7 +33,7 @@ export function RelatedDrama({
             {role}
             {extra && " · " + extra}
           </span>
-          <span className="text-sm leading-6">{description}</span>
+          <span className="narrative">{description}</span>
         </span>
         <span aria-hidden className="self-center">
           ›

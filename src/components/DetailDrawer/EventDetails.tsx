@@ -18,7 +18,7 @@ export function DramaEvents({
   if (!entries) return null;
   return (
     <section className="border-y border-white/10 py-4">
-      <h3 className="mb-2 font-serif text-lg">
+      <h3 className="mb-2 font-medium text-lg">
         历史事件 <small className="text-[var(--timeline-gold)]">{entries.length}</small>
       </h3>
       <div id="drama-events">
@@ -27,7 +27,7 @@ export function DramaEvents({
             <span className="history-year">{eventYear(event.year)}</span>
             <span className="history-node" aria-hidden />
             <span className="flex-1">
-              {event.title}
+              <span className="entry-name">{event.title}</span>
               {link.role === "历史背景" && <small className="ml-1 text-[var(--fg-muted)]">背景</small>}
             </span>
             <span className="max-w-[30%] text-xs text-[var(--fg-muted)]">{episodes(link)}</span>
@@ -65,13 +65,13 @@ export function EventDetails({
   return (
     <>
       <div>
-        <h2 className="font-serif text-2xl">{event.title}</h2>
+        <h2 className="entry-title">{event.title}</h2>
         <p className="mt-2 text-sm text-[var(--timeline-gold)]">
           {index.eras.get(event.dynasty_id)?.name} · {eventYear(event.year)}
         </p>
       </div>
       <section>
-        <h3 className="mb-2 font-serif text-lg">相关剧集 · {entries.length}</h3>
+        <h3 className="mb-2 font-medium text-lg">相关剧集 · {entries.length}</h3>
         {entries.map(({ drama: d, link }) => (
           <RelatedDrama
             key={d.id}
@@ -88,7 +88,7 @@ export function EventDetails({
       <div className="space-y-3 text-sm leading-6 text-[var(--fg-muted)]">
         <details open={initial}>
           <summary>江山时序 · 编年原录 · {eventYear(source.year)}</summary>
-          <p className="my-2">{source.headline}</p>
+          <p className="my-2 history-text">{source.headline}</p>
           <a
             className="underline"
             href={index.origin.url + "#L" + source.line}

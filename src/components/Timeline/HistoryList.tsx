@@ -126,7 +126,7 @@ function HistoryList({
                 className="absolute top-2 -left-2 size-4 rounded-full border border-[#c9a96e]"
                 style={{ backgroundColor: d.color }}
               />
-              <h2 className="self-start font-serif text-xl md:sticky md:top-20">{d.name}</h2>
+              <h2 className="self-start era-title md:sticky md:top-20">{d.name}</h2>
               <div>
                 {rows.map((row) => (
                   <button
@@ -139,11 +139,11 @@ function HistoryList({
                     {events ? (
                       <>
                         <span className="history-year">{row.date}</span>
-                        <span className="flex-1">{row.title}</span>
+                        <span className="flex-1 item-title">{row.title}</span>
                       </>
                     ) : (
                       <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-5">
-                        <span className="font-serif text-lg">{row.title}</span>
+                        <span className="item-title">{row.title}</span>
                         <span className="text-sm text-[var(--timeline-gold)]">{row.date}</span>
                       </span>
                     )}

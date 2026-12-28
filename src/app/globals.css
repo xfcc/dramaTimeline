@@ -2,6 +2,41 @@
 @source "../components";
 @source "./";
 
+@font-face {
+  font-family: "GenRyu";
+  src: url("/fonts/GenRyuMin-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GenRyu";
+  src: url("/fonts/GenRyuMin-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GenRyu";
+  src: url("/fonts/GenRyuMin-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zhuque";
+  src: url("/fonts/ZhuqueFangsong-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zhuque Context";
+  src: url("/fonts/ZhuqueFangsong-Context.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   /* Core theme (fixed dark, museum-like) */
   --bg-primary: #1a1a1e;
@@ -11,6 +46,11 @@
   /* Font stacks: avoid build-time downloads from Google Fonts. */
   --font-noto-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Heiti SC", system-ui, sans-serif;
   --font-noto-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+
+  --font-ui: var(--font-noto-sans);
+  --font-display: "GenRyu", var(--font-noto-serif);
+  --font-narrative: "GenRyu", var(--font-noto-serif);
+  --font-history: "Zhuque", "GenRyu", "FangSong", "STFangsong", var(--font-noto-serif);
 
   /* Signature accents */
   --timeline-gold: #c9a96e;
@@ -37,18 +77,37 @@
   --color-background: var(--bg-primary);
   --color-foreground: var(--fg-primary);
   --font-sans: var(--font-noto-sans);
-  --font-serif: var(--font-noto-serif);
+  --font-serif: var(--font-display);
 }
 
 body {
   background: var(--bg-primary);
   color: var(--fg-primary);
-  font-family: var(--font-noto-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-ui);
 }
 
 body:has(.detail-drawer:modal) {
   overflow: hidden;
 }
+
+/* Text roles shared by the three browsing modes. */
+.catalog-brand, .era-title, .entry-title, .item-title, .entry-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.catalog-brand { font-size: 2rem; font-weight: 600; letter-spacing: .12em; line-height: 1.3; }
+.era-title { font-size: 1.375rem; line-height: 1.4; letter-spacing: .05em; }
+.entry-title { font-size: 1.625rem; font-weight: 600; line-height: 1.4; letter-spacing: .04em; }
+.item-title { font-size: 1.125rem; line-height: 1.5; }
+.entry-name { font-size: 1rem; line-height: 1.6; }
+.narrative { font: 1rem/1.75 var(--font-narrative); text-wrap: balance; }
+.history-text, .history-note, .era-context {
+  font: 1.0625rem/1.85 var(--font-history);
+  color: var(--fg-primary);
+}
+.history-note, .era-context { font-size: 1rem; color: #cecac1; }
+.era-context { font-family: "Zhuque Context", var(--font-history); }
+.biography { line-height: 1.9; letter-spacing: .02em; }
 
 .drama-card {
   @apply flex w-[120px] flex-col text-left motion-safe:transition-transform motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02];
@@ -63,7 +122,7 @@ body:has(.detail-drawer:modal) {
   @apply absolute right-1.5 top-1.5 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium text-[color:var(--timeline-gold)] backdrop-blur-sm;
 }
 .card-title {
-  @apply mt-2 line-clamp-2 text-sm font-medium leading-snug;
+  @apply mt-2 font-serif text-base font-medium leading-snug;
 }
 .drama-card:hover .card-title { color: var(--timeline-gold); }
 .card-period {
@@ -71,7 +130,7 @@ body:has(.detail-drawer:modal) {
 }
 
 .browse-mode {
-  @apply cursor-pointer border-b-2 border-transparent py-2 font-serif text-lg text-[var(--fg-muted)] hover:text-white aria-pressed:border-[var(--timeline-gold)] aria-pressed:text-[var(--timeline-gold)];
+  @apply cursor-pointer border-b-2 border-transparent py-2 font-medium text-lg text-[var(--fg-muted)] hover:text-white aria-pressed:border-[var(--timeline-gold)] aria-pressed:text-[var(--timeline-gold)];
 }
 .event-field {
   @apply rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-base focus:border-[var(--timeline-gold)];

@@ -201,7 +201,7 @@ function DramaDetails({ drama, children }: { drama: Drama; children: React.React
   return (
     <>
       {/* Title */}
-      <h2 className="font-[family-name:var(--font-noto-serif)] text-2xl font-semibold tracking-wide text-[color:var(--fg-primary)]">
+      <h2 className="entry-title text-[color:var(--fg-primary)]">
         {drama.title}
       </h2>
 
@@ -224,7 +224,7 @@ function DramaDetails({ drama, children }: { drama: Drama; children: React.React
         <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
           时间锚点
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--fg-primary)]">
+        <p className="mt-1.5 history-text">
           {drama.historical_anchor}
         </p>
       </div>
@@ -234,7 +234,7 @@ function DramaDetails({ drama, children }: { drama: Drama; children: React.React
         <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
           核心张力
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--fg-primary)]">{drama.core_tension}</p>
+        <p className="mt-1.5 narrative">{drama.core_tension}</p>
       </div>
 
       {/* Main setting */}
