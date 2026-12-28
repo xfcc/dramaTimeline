@@ -24,6 +24,21 @@ async (page) => {
     const khan = page.locator('#southernSong [data-drama-id="chengjisihan"]');
     assert((await khan.innerText()).includes("大蒙古国"), "concurrent polity");
     await khan.click();
+    const checkModal = async () => {
+      const path = new URL(page.url()).pathname;
+      assert(/^\/(dramas|people|events)\/[a-z0-9-]+\/$/.test(path), "detail permalink");
+      const canonical = await page.locator('head link[rel="canonical"]').getAttribute("href");
+      assert(new URL(canonical).pathname === path, "single matching canonical");
+      const centered = await page.getByRole("dialog").evaluate(el => {
+        const box = el.getBoundingClientRect();
+        const panel = el.firstElementChild;
+        return el.matches(":modal") && Math.abs(box.left - (innerWidth - box.right)) < 2 &&
+          Math.abs(box.top - (innerHeight - box.bottom)) < 2 && box.top > 0 && box.left > 0 &&
+          panel.scrollWidth <= panel.clientWidth;
+      });
+      assert(centered, "centered modal without horizontal overflow");
+    };
+    await checkModal();
     const khanDetail = await page.getByRole("dialog").innerText();
     assert(["南宋", "大蒙古国", "1227年"].every(value => khanDetail.includes(value)), "period and polity");
     await page.keyboard.press("Escape");
@@ -58,11 +73,13 @@ async (page) => {
     assert(await card.evaluate(el => el === document.activeElement), "focus");
     await card.click();
     await page.reload();
+    await page.waitForLoadState("networkidle");
     await dialog.waitFor({timeout:2500});
     await page.keyboard.press("Escape");
     await page.getByRole("dialog").waitFor({state:"hidden",timeout:2500});
+    await page.waitForFunction(n => document.querySelectorAll("[data-drama-id]").length === n, romance);
     assert(await cards.count() === romance && page.url().endsWith("#type=romance"), "restore category");
-    const mode = name => page.getByRole("button",{name,exact:true});
+    const mode = name => page.getByRole(["历史事件","历史人物","朝代时间轴"].includes(name) ? "link" : "button",{name,exact:true});
     await mode("历史事件").click();
     const search = page.getByRole("searchbox");
     await search.waitFor({timeout:3000});
@@ -73,12 +90,13 @@ async (page) => {
     await search.fill("马谡失街亭");
     await page.getByRole("combobox").selectOption("threeKingdoms");
     await events.click();
-    const related = dialog.locator("button").filter({hasText:"三国演义"});
+    const related = dialog.locator("a").filter({hasText:"三国演义"});
     await related.waitFor({timeout:3000});
+    await checkModal();
     const text = await dialog.innerText();
     assert(text.includes("第70、71集") && text.indexOf("虎啸龙吟") < text.indexOf("风起陇西"),"episode and role order");
     await related.click();
-    const timeline = dialog.locator("#drama-events button");
+    const timeline = dialog.locator("#drama-events a");
     assert(await timeline.count()===5,"folded");
     await dialog.locator('[aria-controls="drama-events"]').click();
     assert(await timeline.count()===33,"expanded");
@@ -106,13 +124,15 @@ async (page) => {
     await search.fill("马谡失街亭");
     await events.click();
     await page.reload();
+    await page.waitForLoadState("networkidle");
     await dialog.getByText("马谡失街亭",{exact:true}).waitFor({timeout:3000});
     assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth && document.querySelector("dialog").scrollWidth<=innerWidth),"events overflow");
     await mode("关闭").click();
     await dialog.waitFor({state:"hidden",timeout:2500});
+    await page.waitForFunction(() => document.querySelectorAll("[data-event-id]").length === 1);
     assert(await events.count()===1 && await search.inputValue()==="马谡失街亭","shared event reload");
     await page.goto(home+"#view=events&scope=all&event=js-zhanguo-b403-1");
-    await page.waitForFunction(()=>location.hash==="#view=events" && !document.querySelector("dialog") && document.querySelectorAll("[data-event-id]").length===184,undefined,{timeout:3500});
+    await page.waitForFunction(()=>location.pathname==="/events/" && !document.querySelector("dialog") && document.querySelectorAll("[data-event-id]").length===184,undefined,{timeout:3500});
     await mode("历史人物").click();
     const people = page.locator("[data-person-id]");
     await people.first().waitFor({timeout:3000});
@@ -127,13 +147,14 @@ async (page) => {
     await search.fill("孔明");
     await page.getByRole("combobox").selectOption("threeKingdoms");
     await people.click();
-    const title = dialog.locator("h2");
+    const title = dialog.locator("h1");
     assert(await title.innerText() === "诸葛亮", "alias");
+    await checkModal();
     const details = await dialog.innerText();
     assert(details.includes("相关剧集 · 4") && details.indexOf("虎啸龙吟") < details.indexOf("风起陇西"), "roles");
     await dialog.locator("summary").click();
     await related.click();
-    const chips = dialog.locator("#drama-people button");
+    const chips = dialog.locator("#drama-people a");
     assert(await chips.count() === 6, "six previews");
     await dialog.locator('[aria-controls="drama-people"]').click();
     assert(await chips.count() === 21 && await timeline.count() === 5, "independent sections");
@@ -147,12 +168,14 @@ async (page) => {
     assert(Math.abs(await last.evaluate(el=>el.getBoundingClientRect().top)-chipTop)<3, "chip position");
     await dialog.getByText("‹ 返回").click();
     await dialog.locator("details[open]").waitFor({timeout:3000});
-    assert(page.url().includes("person=zhugeliang"), "share person");
+    assert(page.url().endsWith("/people/zhugeliang/"), "share person");
     await page.reload();
+    await page.waitForLoadState("networkidle");
     await related.waitFor({timeout:3000});
     assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth && document.querySelector("dialog").scrollWidth<=innerWidth),"people overflow");
     await mode("关闭").click();
     await dialog.waitFor({state:"hidden"});
+    await page.waitForFunction(() => document.querySelectorAll("[data-person-id]").length === 1);
     assert(await search.inputValue()==="孔明" && await people.count()===1,"shared person reload");
     await page.getByRole("combobox").selectOption("");
     await search.fill("李白");
@@ -160,14 +183,24 @@ async (page) => {
     await mode("清除搜索和时期").click();
     assert(await people.count()===134,"linked people restored");
     await page.goto(home+"#view=people&scope=all&person=libai");
-    await page.waitForFunction(()=>location.hash==="#view=people" && !document.querySelector("dialog") && document.querySelectorAll("[data-person-id]").length===134,undefined,{timeout:3500});
+    await page.waitForFunction(()=>location.pathname==="/people/" && !document.querySelector("dialog") && document.querySelectorAll("[data-person-id]").length===134,undefined,{timeout:3500});
     await mode("朝代时间轴").click();
     await page.locator('[data-drama-id="liangjian"]').click();
-    await dialog.locator("h2").waitFor();
+    await dialog.locator("h1").waitFor();
     assert(await dialog.locator("#drama-people").count()===0, "hide empty section");
     await mode("关闭").click();
     await dialog.waitFor({state:"hidden"});
     results.push(width);
+  }
+  for (const [hash, path] of [
+    ["drama=sanguoyanyi", "/dramas/sanguoyanyi/"],
+    ["view=people&person=zhugeliang", "/people/zhugeliang/"],
+    ["view=events&event=js-sanguo-228-2", "/events/masu-shijieting/"],
+  ]) {
+    await page.goto(home + "#" + hash);
+    await page.waitForSelector("dialog:modal h1");
+    const canonical = await page.locator('head link[rel="canonical"]').getAttribute("href");
+    assert(page.url().endsWith(path) && new URL(canonical).pathname === path, "legacy " + hash);
   }
   assert(!errors.length, errors.join(", "));
   return results;

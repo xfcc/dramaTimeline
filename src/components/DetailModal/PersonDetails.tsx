@@ -1,4 +1,8 @@
+import { EntryLink } from "../EntryLink";
+import { publicPath } from "../../../shared/urls.mjs";
+import { useReveal } from "../useReveal";
 import { useState } from "react";
+import { useStaticReading } from "./useStaticReading";
 import { displayName, lifeSpan, roles, type PeopleIndex, type Person } from "@/lib/people";
 import { RelatedDrama } from "./RelatedDrama";
 
@@ -14,6 +18,8 @@ export function DramaPeople({
   open: (id: string) => void;
 }) {
   const [expanded, setExpanded] = useState(initial);
+  const staticReading = useStaticReading();
+  const section = useReveal<HTMLDivElement>("section", expanded);
   const entries = index.byDrama.get(id);
   if (!entries) return null;
 
@@ -22,12 +28,12 @@ export function DramaPeople({
       rows.length >= 5 &&
       rows.every(({ person, link }) => person.zh === link.character && person.zh.length <= 4);
     return (
-      <div className={compact ? "grid grid-cols-3 gap-2" : "flex flex-wrap gap-2"}>
+      <div className={compact ? "grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-2" : "flex flex-wrap gap-2"}>
         {rows.map(({ person, link }) => (
-          <button
+          <EntryLink kind="person" entryId={person.key}
             key={person.key}
             onClick={() => open(person.key)}
-            className={`min-h-10 cursor-pointer rounded-md border px-3 py-2 entry-name max-[360px]:px-2 hover:bg-white/10 ${
+            className={`inline-block text-center min-h-10 cursor-pointer rounded-md border px-3 py-2 entry-name max-[360px]:px-2 hover:bg-white/10 ${
               link.role === "核心人物"
                 ? "border-[#c9a96e]/50 bg-[#c9a96e]/5 text-[var(--timeline-gold)]"
                 : "border-white/15"
@@ -35,7 +41,7 @@ export function DramaPeople({
           >
             {person.zh}
             {link.character !== person.zh && "（" + link.character + "）"}
-          </button>
+          </EntryLink>
         ))}
       </div>
     );
@@ -46,8 +52,8 @@ export function DramaPeople({
       <h3 className="mb-3 font-medium text-lg">
         历史人物 <small className="text-[var(--timeline-gold)]">{entries.length}</small>
       </h3>
-      <div id="drama-people" className="space-y-4">
-        {expanded
+      <div ref={section} id="drama-people" className="space-y-4">
+        {expanded || (staticReading && entries.length > 6)
           ? roles.map((role) => {
               const rows = entries.filter((row) => row.link.role === role);
               return rows.length ? (
@@ -59,7 +65,7 @@ export function DramaPeople({
             })
           : chips(entries.slice(0, 6))}
       </div>
-      {entries.length > 6 && (
+      {!staticReading && entries.length > 6 && (
         <button
           className="event-action mt-2 w-full"
           aria-expanded={expanded}
@@ -94,15 +100,14 @@ export function PersonDetails({
   return (
     <>
       <div>
-        <h2 className="entry-title">{name}</h2>
+        <h1 className="entry-title">{name}</h1>
         <p className="mt-2 text-sm text-[var(--timeline-gold)]">
-          {[index.eras.get(person.dynasty_id)?.name, ...(person.eraRegimes ?? []), lifeSpan(person)].join(
-            " · ",
-          )}
+          <a href={publicPath("dynasty", person.dynasty_id)}>{index.eras.get(person.dynasty_id)?.name}</a>
+          {" · "}{[...(person.eraRegimes ?? []), lifeSpan(person)].join(" · ")}
         </p>
         {heading && <p className="mt-2 history-note">{heading}</p>}
       </div>
-      <section>
+      <section className="related-list">
         <h3 className="mb-2 font-medium text-lg">相关剧集 · {entries.length}</h3>
         {entries.map(({ drama, link }) => (
           <RelatedDrama

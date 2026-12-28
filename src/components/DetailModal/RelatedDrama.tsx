@@ -1,3 +1,4 @@
+import { EntryLink } from "../EntryLink";
 import Image from "next/image";
 import type { Drama } from "@/types";
 
@@ -20,9 +21,9 @@ export function RelatedDrama({
 }) {
   return (
     <div className="border-t border-white/10 py-4">
-      <button className="group flex w-full items-start gap-3 text-left" onClick={() => open(d.id)}>
+      <EntryLink kind="drama" entryId={d.id} className="group flex w-full items-start gap-3 text-left" onClick={() => open(d.id)}>
         {d.thumbnail_url && (
-          <Image unoptimized src={d.thumbnail_url} width={68} height={102} alt="" className="rounded" />
+          <Image unoptimized src={d.thumbnail_url} width={68} height={102} alt={d.title + "海报"} className="rounded" />
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="item-title group-hover:text-[var(--timeline-gold)]">{d.title}</span>
@@ -38,8 +39,8 @@ export function RelatedDrama({
         <span aria-hidden className="self-center">
           ›
         </span>
-      </button>
-      <div className="mt-1 flex flex-wrap gap-3 pl-20 text-xs text-[var(--fg-muted)]">
+      </EntryLink>
+      <div className="mt-1 flex flex-wrap gap-3 text-xs text-[var(--fg-muted)]">
         {sources.map((url, i) => (
           <a
             className="py-2 underline underline-offset-4"

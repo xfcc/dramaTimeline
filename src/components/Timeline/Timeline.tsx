@@ -1,14 +1,21 @@
 "use client";
 
+import { activateWithSpace } from "../EntryLink";
+import { ExplorerSchema } from "./ExplorerSchema";
+import Link from "next/link";
 import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import type { Drama, DramaCategory, Dynasty } from "@/types";
 import { EventList, PeopleList } from "./HistoryList";
 import { indexPeople } from "@/lib/people";
+import { useReveal } from "../useReveal";
 import { useCatalog } from "./useCatalog";
-import { useExplorer } from "./useExplorer";
+import type { EventIndex } from "@/lib/events";
+import type { PeopleIndex } from "@/lib/people";
+import { useExplorer, type Entry } from "./useExplorer";
 import { indexEvents } from "@/lib/events";
-import { DetailDrawer } from "@/components/DetailDrawer/DetailDrawer";
+import { DetailModal } from "@/components/DetailModal/DetailModal";
 import { DramaCard } from "@/components/DramaNode/DramaCard";
+import { publicPath } from "../../../shared/urls.mjs";
 import { years } from "../../../shared/timeline.mjs";
 
 type Row = { dynasty: Dynasty; dramas: Drama[] };
@@ -16,7 +23,22 @@ const modes = { timeline: "朝代时间轴", events: "历史事件", people: "�
 const labels = { all: "全部", serious: "正剧", romance: "演义" };
 type Filter = "all" | DramaCategory;
 
-export function Timeline({ rows }: { rows: Row[] }) {
+type Props = {
+  origin: string;
+  periods: string[];
+  rows: Row[];
+  mode?: keyof typeof modes;
+  entry?: Entry;
+  seed?: { people: PeopleIndex | null; events: EventIndex | null };
+};
+const noDramas: Drama[] = [];
+const noEras: Dynasty[] = [];
+const asRows = (rows: Row[]) => rows;
+
+export function Timeline({ origin, periods, rows: initialRows, mode: initialMode = "timeline", entry, seed }: Props) {
+  const timeline = useCatalog("/timeline.json", "时间轴", !!entry, asRows, noDramas, noEras);
+  const rows = timeline.index ?? initialRows;
+  const readyRows = !entry || !!timeline.index;
   const toolbar = useRef<HTMLDivElement>(null);
 
   const dramasInOrder = useMemo(() => rows.flatMap((row) => row.dramas), [rows]);
@@ -26,13 +48,16 @@ export function Timeline({ rows }: { rows: Row[] }) {
     return { all: dramasInOrder.length, serious, romance: dramasInOrder.length - serious };
   }, [dramasInOrder]);
 
-  const { view, detail, open, change } = useExplorer(dramasInOrder);
+  const { view, detail, open, change } = useExplorer(dramasInOrder, initialMode, entry);
   const { category, mode } = view;
   const eras = useMemo(() => rows.map((r) => r.dynasty), [rows]);
-  const { index, loading } = useCatalog(
+  // Detail seeds contain only one article. Never use them for a full directory.
+  const sameEntry = entry && detail?.kind === entry.kind && detail.id === entry.id;
+  const events = useCatalog(
     "/events.json",
     "历史事件",
-    mode === "events" || detail?.kind === "event" || detail?.kind === "drama",
+    readyRows && (!!entry || !seed?.events) &&
+      (mode === "events" || (!sameEntry && (detail?.kind === "event" || detail?.kind === "drama"))),
     indexEvents,
     dramasInOrder,
     eras,
@@ -40,18 +65,25 @@ export function Timeline({ rows }: { rows: Row[] }) {
   const people = useCatalog(
     "/people.json",
     "历史人物",
-    mode === "people" || detail?.kind === "person" || detail?.kind === "drama",
+    readyRows && (!!entry || !seed?.people) &&
+      (mode === "people" || (!sameEntry && (detail?.kind === "person" || detail?.kind === "drama"))),
     indexPeople,
     dramasInOrder,
     eras,
   );
 
+  const allEvents = events.index ?? (!entry ? seed?.events : null);
+  const allPeople = people.index ?? (!entry ? seed?.people : null);
+  const index = (sameEntry ? seed?.events : allEvents) ?? null;
+  const profiles = (sameEntry ? seed?.people : allPeople) ?? null;
+  const loading = events.loading;
+
   // Old shared links may refer to an entry that has no related drama.
   const missing =
-    (detail?.kind === "person" && people.index && !people.index.byPerson.has(detail.id)) ||
+    (detail?.kind === "person" && profiles && !profiles.byPerson.has(detail.id)) ||
     (detail?.kind === "event" && index && !index.byEvent.has(detail.id));
   useLayoutEffect(() => {
-    if (missing) location.replace("#view=" + (detail?.kind === "person" ? "people" : "events"));
+    if (missing) location.replace(detail?.kind === "person" ? "/people/" : "/events/");
   }, [missing, detail]);
 
   const pendingEra = useRef<HTMLElement | null>(null);
@@ -59,6 +91,10 @@ export function Timeline({ rows }: { rows: Row[] }) {
     pendingEra.current?.scrollIntoView();
     pendingEra.current = null;
   }, [category]);
+
+  const ready = mode === "timeline" || !!(mode === "events" ? index : profiles);
+  const filter = mode === "timeline" ? category : view[mode].era;
+  const catalog = useReveal<HTMLElement>("catalog", `${mode}:${filter}:${ready}`);
 
   function switchCategory(next: Filter) {
     if (next === category) return;
@@ -74,48 +110,60 @@ export function Timeline({ rows }: { rows: Row[] }) {
   }
 
   const openDrama = useCallback(
-    (drama: Drama, trigger: HTMLButtonElement) => {
+    (drama: Drama, trigger: HTMLAnchorElement) => {
       open("drama", drama.id, trigger);
     },
     [open],
   );
 
+  const Brand = detail ? "div" : "h1";
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8 md:px-10 md:py-12">
-      <h1 className="catalog-brand">华夏剧典</h1>
-      <nav aria-label="浏览方式" className="mt-5 flex justify-between sm:justify-start sm:gap-7">
+    <section ref={catalog} className="mx-auto max-w-6xl px-4 py-8 md:px-10 md:py-14">
+      {!missing && <ExplorerSchema origin={origin} mode={mode} detail={detail}
+        dramas={dramasInOrder} people={profiles} events={index} />}
+      <Brand className="catalog-brand">华夏剧典</Brand>
+      <nav aria-label="浏览方式" className="mt-5 flex justify-between sm:justify-start sm:gap-9">
         {(["timeline", "events", "people"] as const).map((key) => (
-          <button
+          <a
+            href={key === "timeline" ? "/" : "/" + key + "/"}
             key={key}
             className="browse-mode max-sm:text-base"
-            aria-pressed={mode === key}
-            onClick={() => change({ ...view, mode: key })}
+            aria-current={mode === key ? "page" : undefined}
+            onKeyDown={activateWithSpace}
+            onClick={event => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              change({ ...view, mode: key });
+            }}
           >
             {modes[key]}
-          </button>
+          </a>
         ))}
       </nav>
       {detail && !missing && (
-        <DetailDrawer
+        <DetailModal
           trigger={detail.trigger}
           reading={detail.reading}
           depth={detail.depth}
           onClose={() => history.go(-detail.depth)}
           onBack={() => history.back()}
-          navigate={(kind, id, position) => open(kind, id, detail.trigger, position)}
+          navigate={(kind, id, position) => {
+            if (!readyRows) location.assign(publicPath(kind, id));
+            else open(kind, id, detail.trigger, position);
+          }}
           index={index}
-          people={people.index}
+          people={profiles}
           personId={detail.kind === "person" ? detail.id : undefined}
-          peopleLoading={people.index ? <p>未找到这位历史人物。</p> : people.loading}
+          peopleLoading={profiles ? <p>未找到这位历史人物。</p> : people.loading}
           loading={index ? <p>未找到这条历史事件。</p> : loading}
           drama={detail.kind === "drama" ? dramasInOrder.find((d) => d.id === detail.id) : undefined}
           event={detail.kind === "event" ? index?.byId.get(detail.id) : undefined}
         />
       )}
-      {mode === "people" ? (
-        people.index ? (
+      {!readyRows ? (detail ? null : timeline.loading) : mode === "people" ? (
+        allPeople ? (
           <PeopleList
-            index={people.index}
+            index={allPeople}
             filters={view.people}
             change={(people) => {
               change({ ...view, people });
@@ -127,9 +175,9 @@ export function Timeline({ rows }: { rows: Row[] }) {
           people.loading
         )
       ) : mode === "events" ? (
-        index ? (
+        allEvents ? (
           <EventList
-            index={index}
+            index={allEvents}
             filters={view.events}
             change={(filters) => {
               change({ ...view, events: filters });
@@ -142,14 +190,14 @@ export function Timeline({ rows }: { rows: Row[] }) {
         )
       ) : (
         <>
-          <p className="mt-3 mb-2 text-sm text-[var(--fg-muted)]">
-            按主要剧情所处的时期排列。同一时期，不同政权的故事放在一起看。
+          <p className="mt-4 mb-1 text-sm leading-6 text-pretty text-[var(--fg-muted)]">
+            按<Link prefetch={false} href="/dramas/">主要剧情</Link>所处的<Link prefetch={false} href="/dynasties/">时期</Link>排列。同一时期，不同政权的故事放在一起看。
           </p>
           <div
             role="group"
             aria-label="剧集类型"
             ref={toolbar}
-            className="sticky top-0 z-20 mb-6 flex gap-1 border-b border-white/10 bg-[var(--bg-primary)] py-3"
+            className="catalog-tools flex gap-1"
           >
             {(Object.keys(labels) as Filter[]).map((key) => (
               <button
@@ -157,14 +205,14 @@ export function Timeline({ rows }: { rows: Row[] }) {
                 type="button"
                 aria-pressed={category === key}
                 onClick={() => switchCategory(key)}
-                className="rounded-full px-3 py-2 text-sm text-[var(--fg-muted)] aria-pressed:bg-white/10 aria-pressed:text-[var(--timeline-gold)]"
+                className="category-option"
               >
                 {labels[key]} {counts[key]}
               </button>
             ))}
           </div>
 
-          <div className="relative ml-2 border-l border-[#c9a96e]/40">
+          <div className="catalog-list relative ml-2 border-l border-[#c9a96e]/40">
             {rows.map(({ dynasty: d, dramas }) => (
               <section
                 key={d.id}
@@ -173,15 +221,15 @@ export function Timeline({ rows }: { rows: Row[] }) {
                 className="relative grid scroll-mt-20 gap-4 pb-10 pl-5 md:grid-cols-[12rem_1fr] md:pl-10"
               >
                 <span
-                  className="absolute top-2 -left-2 size-4 rounded-full border border-[#c9a96e]"
+                  className="era-marker"
                   style={{ backgroundColor: d.color }}
                 />
                 <div className="sticky top-20 self-start max-md:static">
                   <h2 className="era-title">
-                    {d.name}
+                    {!periods.includes(d.id) ? d.name : <a href={publicPath("dynasty", d.id)}>{d.name}</a>}
                     {["北宋", "南宋", "西汉", "西晋"].includes(d.name) && "时期"}
                   </h2>
-                  <p className="mt-1 text-xs text-[var(--fg-muted)]">
+                  <p className="mt-1 text-sm tabular-nums text-[var(--fg-muted)]">
                     {d.end_year === null
                       ? `${d.start_year}年至今`
                       : years(d.start_year, d.end_year, "recorded")}
@@ -190,7 +238,7 @@ export function Timeline({ rows }: { rows: Row[] }) {
                     <p className="mt-2 era-context">{d.context}</p>
                   )}
                 </div>
-                <div className="flex min-w-0 flex-wrap gap-4">
+                <div className="poster-grid">
                   {dramas
                     .filter((drama) => category === "all" || drama.category === category)
                     .map((drama) => (
@@ -202,11 +250,11 @@ export function Timeline({ rows }: { rows: Row[] }) {
                       />
                     ))}
                   {!dramas.length ? (
-                    <p className="text-sm text-[var(--fg-muted)]">暂无收录剧集</p>
+                    <p className="col-span-full text-sm text-[var(--fg-muted)]">暂无收录剧集</p>
                   ) : (
                     category !== "all" &&
                     !dramas.some((d) => d.category === category) && (
-                      <p className="text-sm text-[var(--fg-muted)]">暂无{labels[category]}</p>
+                      <p className="col-span-full text-sm text-[var(--fg-muted)]">暂无{labels[category]}</p>
                     )
                   )}
                 </div>

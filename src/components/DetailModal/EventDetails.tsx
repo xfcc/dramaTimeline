@@ -1,4 +1,8 @@
+import { EntryLink } from "../EntryLink";
+import { publicPath } from "../../../shared/urls.mjs";
+import { useReveal } from "../useReveal";
 import { useState } from "react";
+import { useStaticReading } from "./useStaticReading";
 import { RelatedDrama } from "./RelatedDrama";
 import { episodes, eventYear, type EventIndex, type HistoricEvent } from "@/lib/events";
 
@@ -14,16 +18,18 @@ export function DramaEvents({
   open: (id: string) => void;
 }) {
   const [expanded, setExpanded] = useState(initial);
+  const staticReading = useStaticReading();
+  const section = useReveal<HTMLDivElement>("section", expanded);
   const entries = index.byDrama.get(id);
   if (!entries) return null;
   return (
-    <section className="border-y border-white/10 py-4">
+    <section className="border-t border-white/10 pt-4">
       <h3 className="mb-2 font-medium text-lg">
         历史事件 <small className="text-[var(--timeline-gold)]">{entries.length}</small>
       </h3>
-      <div id="drama-events">
-        {(expanded ? entries : entries.slice(0, 5)).map(({ event, link }) => (
-          <button className="history-row border-0 text-sm" key={event.id} onClick={() => open(event.id)}>
+      <div ref={section} id="drama-events">
+        {(expanded || staticReading ? entries : entries.slice(0, 5)).map(({ event, link }) => (
+          <EntryLink kind="event" entryId={event.id} className="history-row border-0 text-sm" key={event.id} onClick={() => open(event.id)}>
             <span className="history-year">{eventYear(event.year)}</span>
             <span className="history-node" aria-hidden />
             <span className="flex-1">
@@ -32,10 +38,10 @@ export function DramaEvents({
             </span>
             <span className="max-w-[30%] text-xs text-[var(--fg-muted)]">{episodes(link)}</span>
             <span aria-hidden>›</span>
-          </button>
+          </EntryLink>
         ))}
       </div>
-      {entries.length > 5 && (
+      {!staticReading && entries.length > 5 && (
         <button
           className="event-action w-full"
           aria-expanded={expanded}
@@ -65,12 +71,12 @@ export function EventDetails({
   return (
     <>
       <div>
-        <h2 className="entry-title">{event.title}</h2>
+        <h1 className="entry-title">{event.title}</h1>
         <p className="mt-2 text-sm text-[var(--timeline-gold)]">
-          {index.eras.get(event.dynasty_id)?.name} · {eventYear(event.year)}
+          <a href={publicPath("dynasty", event.dynasty_id)}>{index.eras.get(event.dynasty_id)?.name}</a> · {eventYear(event.year)}
         </p>
       </div>
-      <section>
+      <section className="related-list">
         <h3 className="mb-2 font-medium text-lg">相关剧集 · {entries.length}</h3>
         {entries.map(({ drama: d, link }) => (
           <RelatedDrama

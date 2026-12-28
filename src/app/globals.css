@@ -39,9 +39,9 @@
 
 :root {
   /* Core theme (fixed dark, museum-like) */
-  --bg-primary: #1a1a1e;
+  --bg-primary: #11191c;
   --fg-primary: #e8e6df;
-  --fg-muted: #b7b4ab;
+  --fg-muted: #c2c2b9;
 
   /* Font stacks: avoid build-time downloads from Google Fonts. */
   --font-noto-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Heiti SC", system-ui, sans-serif;
@@ -53,7 +53,7 @@
   --font-history: "Zhuque", "GenRyu", "FangSong", "STFangsong", var(--font-noto-serif);
 
   /* Signature accents */
-  --timeline-gold: #c9a96e;
+  --timeline-gold: #dfbf83;
 
   /* Dynasty palette (MVP set, can expand) */
   --dyn-warringStates: #7a4e2d;
@@ -81,12 +81,16 @@
 }
 
 body {
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
+  background-image: linear-gradient(transparent 125px, var(--bg-primary) 235px), url("/landscape.svg");
+  background-position: center top, 85% top;
+  background-size: 100% 100%, max(960px, 100%) auto;
+  background-repeat: no-repeat;
   color: var(--fg-primary);
   font-family: var(--font-ui);
 }
 
-body:has(.detail-drawer:modal) {
+body:has(.detail-modal:modal) {
   overflow: hidden;
 }
 
@@ -95,12 +99,12 @@ body:has(.detail-drawer:modal) {
   font-family: var(--font-display);
   font-weight: 500;
 }
-.catalog-brand { font-size: 2rem; font-weight: 600; letter-spacing: .12em; line-height: 1.3; }
-.era-title { font-size: 1.375rem; line-height: 1.4; letter-spacing: .05em; }
+.catalog-brand { font-size: clamp(2rem, 3.6vw, 2.875rem); color: #f6e9cc; font-weight: 600; letter-spacing: .16em; line-height: 1.3; }
+.era-title { color: #f1ddba; font-size: 1.5rem; line-height: 1.4; letter-spacing: .05em; }
 .entry-title { font-size: 1.625rem; font-weight: 600; line-height: 1.4; letter-spacing: .04em; }
 .item-title { font-size: 1.125rem; line-height: 1.5; }
 .entry-name { font-size: 1rem; line-height: 1.6; }
-.narrative { font: 1rem/1.75 var(--font-narrative); text-wrap: balance; }
+.narrative { font: 1rem/1.75 var(--font-narrative); text-wrap: pretty; }
 .history-text, .history-note, .era-context {
   font: 1.0625rem/1.85 var(--font-history);
   color: var(--fg-primary);
@@ -110,27 +114,27 @@ body:has(.detail-drawer:modal) {
 .biography { line-height: 1.9; letter-spacing: .02em; }
 
 .drama-card {
-  @apply flex w-[120px] flex-col text-left motion-safe:transition-transform motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02];
+  @apply flex min-w-0 w-full flex-col text-left motion-safe:transition-transform motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02];
 }
 .card-poster {
-  @apply relative h-[180px] w-full overflow-hidden rounded-lg bg-white/8 shadow-[0_4px_16px_rgba(0,0,0,0.3)] transition-shadow;
+  @apply relative aspect-[2/3] w-full overflow-hidden rounded-md bg-white/8 shadow-[0_4px_16px_rgba(0,0,0,0.3)] transition-shadow;
 }
 .drama-card:hover .card-poster {
   @apply shadow-[0_8px_24px_rgba(0,0,0,0.45)];
 }
 .card-rating {
-  @apply absolute right-1.5 top-1.5 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium text-[color:var(--timeline-gold)] backdrop-blur-sm;
+  @apply absolute right-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 text-xs font-medium text-[color:var(--timeline-gold)] backdrop-blur-sm;
 }
 .card-title {
   @apply mt-2 font-serif text-base font-medium leading-snug;
 }
 .drama-card:hover .card-title { color: var(--timeline-gold); }
 .card-period {
-  @apply mt-0.5 text-xs text-[color:var(--fg-muted)];
+  @apply mt-1 text-[13px] leading-5 text-[color:var(--fg-muted)];
 }
 
 .browse-mode {
-  @apply cursor-pointer border-b-2 border-transparent py-2 font-medium text-lg text-[var(--fg-muted)] hover:text-white aria-pressed:border-[var(--timeline-gold)] aria-pressed:text-[var(--timeline-gold)];
+  @apply cursor-pointer border-b-2 border-transparent py-2 font-medium text-lg text-[var(--fg-muted)] hover:text-white aria-[current=page]:border-[var(--timeline-gold)] aria-[current=page]:text-[var(--timeline-gold)];
 }
 .event-field {
   @apply rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-base focus:border-[var(--timeline-gold)];
@@ -143,7 +147,7 @@ body:has(.detail-drawer:modal) {
   @apply flex min-h-12 w-full cursor-pointer items-center gap-2 border-b border-white/10 py-3 text-left leading-6 hover:bg-white/5 hover:text-[var(--timeline-gold)] sm:gap-4 sm:pr-3;
 }
 .history-year {
-  @apply w-16 text-sm tabular-nums text-[var(--timeline-gold)];
+  @apply w-16 shrink-0 text-sm tabular-nums text-[var(--timeline-gold)];
 }
 #drama-events .history-row { border: 0; padding-block: 0; }
 #drama-events .history-row > .flex-1 { padding-block: .75rem; }
@@ -155,7 +159,123 @@ body:has(.detail-drawer:modal) {
   content: "";
   @apply absolute top-1/2 size-2 -translate-y-1/2 rounded-full bg-[var(--timeline-gold)];
 }
-#drama-events button:first-child .history-node { background-position: bottom; background-size: 1px 50%; }
-#drama-events button:last-child .history-node { background-position: top; background-size: 1px 50%; }
-#drama-events button:only-child .history-node { background: none; }
+#drama-events a:first-child .history-node { background-position: bottom; background-size: 1px 50%; }
+#drama-events a:last-child .history-node { background-position: top; background-size: 1px 50%; }
+#drama-events a:only-child .history-node { background: none; }
 summary { cursor:pointer; }
+
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--timeline-gold); outline-offset: 3px; }
+.catalog-tools {
+  @apply sticky top-0 z-20 mb-7 items-center border-b border-white/10 py-3;
+}
+.catalog-tools:has(input) { @apply flex flex-wrap gap-x-6 gap-y-2; }
+.catalog-tools:has(input) > div { min-width: min(100%, 26rem); }
+.category-option {
+  @apply min-h-11 rounded-md px-3 text-sm tabular-nums text-[var(--fg-muted)] hover:bg-white/5 aria-pressed:bg-[#dfbf83]/15 aria-pressed:text-[var(--timeline-gold)] sm:px-5;
+}
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(122px, 46%), 1fr));
+  gap: 1.5rem 1rem;
+  min-width: 0;
+}
+.card-poster img { width: 100%; height: 100%; object-fit: cover; }
+.card-title, .entry-title { text-wrap: balance; overflow-wrap: anywhere; }
+.history-row { scroll-margin-top: 7rem; }
+.history-row > span:last-child { color: var(--timeline-gold); font-size: 1.25rem; }
+.history-row > span:nth-last-child(2) { font-variant-numeric: tabular-nums; }
+
+.detail-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(49rem, calc(100% - 1.25rem));
+  max-width: none;
+  max-height: min(90dvh, 58rem);
+  overflow: hidden;
+  background: linear-gradient(150deg, #202f31, #141d20 52%);
+  color: var(--fg-primary);
+  border: 1px solid #c9a96e52;
+  border-radius: 14px;
+  box-shadow: 0 22px 90px #0009;
+  --gutter: clamp(1rem, 4vw, 2.25rem);
+}
+.detail-modal[open] { display: flex; flex-direction: column; }
+.detail-modal::backdrop { background: #03070ab8; backdrop-filter: blur(5px); }
+.modal-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #1c292b;
+  padding: .375rem .75rem .375rem var(--gutter);
+  border-bottom: 1px solid #ffffff1a;
+}
+.modal-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem var(--gutter) 2rem; }
+.drama-overview {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 1rem 1.75rem;
+}
+.detail-poster { grid-row: span 2; aspect-ratio: 2/3; align-self: start; overflow: hidden; border-radius: 6px; }
+.drama-story h3, .drama-facts dt { color: var(--fg-muted); font: .8125rem/1.75 var(--font-ui); }
+.drama-facts {
+  display: grid;
+  grid-template-columns: 10em 1fr;
+  gap: .5rem 1rem;
+  background: #ffffff08;
+  padding: 1rem;
+  font-size: .9375rem;
+}
+.related-list .narrative { max-width: 34em; }
+.related-list img { width: 5.5rem; }
+.related-list a:has(img) + div { padding-left: 6.25rem; }
+@media (width < 640px) {
+  .drama-overview { align-items: center; gap: 1rem; grid-template-rows: auto auto; }
+  .detail-poster { grid-row: auto; }
+  .drama-story { grid-column: 1/-1; }
+  .drama-facts { grid-template-columns: 5.3rem 1fr; gap: .5rem; padding: .75rem; }
+  .related-list img { width: 3.5rem; }
+  .related-list a:has(img) + div { padding-left: 4.25rem; }
+  .modal-content { padding-top: 1rem; gap: 1.125rem; }
+  .entry-title { font-size: 1.375rem; }
+}
+
+@media (width < 640px) {
+  body { background-size: 100% 100%, min(205vw, 850px) auto; }
+}
+.catalog-tools {
+  background: #11191cf5;
+  backdrop-filter: blur(12px);
+  border-color: #dfbf833d;
+}
+.era-marker {
+  position: absolute;
+  top: .75rem;
+  left: -.375rem;
+  width: .6875rem;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  border: 1px solid var(--timeline-gold);
+  box-shadow: 0 0 0 3px var(--bg-primary), 0 0 0 4px #dfbf8366;
+}
+.card-poster::after, .detail-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid #ffedc42b;
+  border-radius: inherit;
+}
+.detail-poster { position: relative; }
+.drama-card:hover .card-poster::after { border-color: var(--timeline-gold); }
+.modal-content h3:not(.drama-story h3) { font: 500 1.25rem/1.5 var(--font-display); color: #f1ddba; }
+.modal-bar span { display: flex; align-items: center; gap: .65rem; }
+.modal-bar span::before { content: ""; width: .45rem; height: .45rem; background: var(--timeline-gold); transform: rotate(45deg); }
+.modal-bar :is(button, [role="button"]) { cursor: pointer; outline-offset: -2px; }
+.detail-modal { color-scheme: dark; }
+.event-field option { background: var(--bg-primary); }

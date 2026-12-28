@@ -1,89 +1,94 @@
 import { useCallback, useEffect, useState } from "react";
-import type { Drama } from "@/types";
-import type { Reading } from "../DetailDrawer/DetailDrawer";
+import type { Drama, DramaCategory } from "@/types";
+import type { Reading } from "../DetailModal/DetailModal";
 import type { Filters } from "./HistoryList";
+import { publicPath } from "../../../shared/urls.mjs";
 
-type Category = "all" | Drama["category"];
 type View = {
   mode: "timeline" | "events" | "people";
-  category: Category;
+  category: "all" | DramaCategory;
   events: Filters;
   people: Filters;
 };
-type Selection = {
-  kind: "drama" | "event" | "person";
-  id: string;
+export type Entry = { kind: "drama" | "event" | "person"; id: string };
+type Selection = Entry & {
   depth: number;
   reading: Reading;
-  trigger: HTMLButtonElement | null;
+  trigger: HTMLAnchorElement | null;
 };
 const empty = { query: "", era: "" };
 const initial: View = { mode: "timeline", category: "all", events: empty, people: empty };
 const start = { scroll: 0, expanded: false, peopleExpanded: false, original: false };
 
-function address(view: View, detail?: Selection) {
+function address(view: View) {
   const params = new URLSearchParams();
   if (view.mode !== "timeline") {
-    params.set("view", view.mode);
     const { query, era } = view[view.mode];
     if (era) params.set("era", era);
     if (query) params.set("q", query);
   } else if (view.category !== "all") params.set("type", view.category);
-  if (detail) params.set(detail.kind, detail.id);
-  return location.pathname + location.search + (params.size ? "#" + params : "");
+  return (view.mode === "timeline" ? "/" : "/" + view.mode + "/") + (params.size ? "#" + params : "");
 }
 
-export function useExplorer(dramas: Drama[]) {
-  const [view, setView] = useState(initial);
-  const [detail, setDetail] = useState<Selection | null>(null);
+function save(method: "pushState" | "replaceState", view: View, detail?: Selection) {
+  const url = detail ? publicPath(detail.kind, detail.id) : address(view);
+  const entry = detail && { ...detail, trigger: null };
+  history[method]({ explorer: { view, entry, url } }, "", url);
+}
+
+export function useExplorer(dramas: Drama[], mode: View["mode"], entry?: Entry) {
+  const [view, setView] = useState<View>({ ...initial, mode });
+  const [detail, setDetail] = useState<Selection | null>(
+    entry ? { ...entry, depth: 1, reading: start, trigger: null } : null,
+  );
 
   useEffect(() => {
     function restore() {
+      const state = history.state?.explorer;
+      const saved = state?.url === location.pathname + location.hash ? state : null;
       const params = new URLSearchParams(location.hash.slice(1));
       const type = params.get("type");
-      const mode = params.get("view");
-      const drama = dramas.find((d) => d.id === params.get("drama"));
-      const event = params.get("event");
-      const person = params.get("person");
-      const current: View = {
+      const legacy = params.get("view");
+      const current: View = saved?.view ?? {
         ...initial,
-        mode: mode === "events" || mode === "people" ? mode : "timeline",
+        mode: legacy === "events" || legacy === "people" ? legacy :
+          location.pathname === "/people/" ? "people" : location.pathname === "/events/" ? "events" : "timeline",
         category: type === "serious" || type === "romance" ? type : "all",
       };
-      if (current.mode !== "timeline") {
-        current[current.mode] = {
-          query: params.get("q") || "",
-          era: params.get("era") || "",
-        };
+      if (!saved && current.mode !== "timeline") {
+        current[current.mode] = { query: params.get("q") || "", era: params.get("era") || "" };
       }
-      const saved = history.state?.explorer;
-      const id = person || event || drama?.id;
-      setView((prev) => ({
-        ...prev,
-        mode: current.mode,
-        ...(current.mode === "timeline"
-          ? { category: current.category }
-          : { [current.mode]: current[current.mode] }),
-      }));
-      if (!id) {
-        setDetail(null);
-        if (params.has("scope") || params.has("drama") || params.has("q") || params.has("type"))
-          history.replaceState(null, "", address(current));
+      setView(current);
+      if (saved) {
+        setDetail(prev => saved.entry ? { ...saved.entry, trigger: prev?.trigger ?? null } : null);
         return;
       }
-      const next: Selection = {
-        kind: person ? "person" : event ? "event" : "drama",
-        id,
-        depth: saved?.depth ?? 1,
-        reading: saved?.reading ?? start,
-        trigger: null,
-      };
-      // A shared detail URL needs a list entry underneath it for Back and Close.
-      if (!saved) {
-        history.replaceState(null, "", address(current));
-        history.pushState({ explorer: { depth: 1 } }, "", address(current, next));
+
+      // Legacy fragments are resolved once, then replaced with a stable path.
+      const person = params.get("person");
+      const event = params.get("event");
+      const drama = dramas.find(d => d.id === params.get("drama"));
+      const target: Entry | undefined = person ? { kind: "person", id: person } :
+        event ? { kind: "event", id: event } : drama ? { kind: "drama", id: drama.id } :
+        entry && location.pathname === publicPath(entry.kind, entry.id) ? entry : undefined;
+      if (!target) {
+        setDetail(null);
+        if (location.hash) save("replaceState", current);
+        return;
       }
-      setDetail((prev) => ({ ...next, trigger: prev?.trigger ?? null }));
+      const next = { ...target, depth: 1, reading: start, trigger: null };
+      try {
+        publicPath(next.kind, next.id);
+      } catch {
+        const fallback: View = { ...current, mode: person ? "people" : "events" };
+        save("replaceState", fallback);
+        setView(fallback);
+        setDetail(null);
+        return;
+      }
+      save("replaceState", current);
+      save("pushState", current, next);
+      setDetail(next);
     }
     restore();
     window.addEventListener("popstate", restore);
@@ -92,20 +97,18 @@ export function useExplorer(dramas: Drama[]) {
       window.removeEventListener("popstate", restore);
       window.removeEventListener("hashchange", restore);
     };
-  }, [dramas]);
+  }, [dramas, entry]);
 
   function change(next: View) {
-    history.replaceState(null, "", address(next));
+    save("replaceState", next);
     setView(next);
   }
 
   const open = useCallback(
-    (kind: Selection["kind"], id: string, trigger: HTMLButtonElement | null, reading?: Reading) => {
-      if (detail && reading) {
-        history.replaceState({ explorer: { depth: detail.depth, reading } }, "", address(view, detail));
-      }
-      const next: Selection = { kind, id, trigger, depth: (detail?.depth ?? 0) + 1, reading: start };
-      history.pushState({ explorer: { depth: next.depth } }, "", address(view, next));
+    (kind: Entry["kind"], id: string, trigger: HTMLAnchorElement | null, reading?: Reading) => {
+      if (detail && reading) save("replaceState", view, { ...detail, reading });
+      const next = { kind, id, trigger, depth: (detail?.depth ?? 0) + 1, reading: start };
+      save("pushState", view, next);
       setDetail(next);
     },
     [view, detail],

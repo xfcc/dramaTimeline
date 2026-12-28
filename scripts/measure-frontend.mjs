@@ -27,7 +27,9 @@ for (const name of readdirSync("out", { recursive: true })) {
 console.log({ total, html: statSync("out/index.html").size, gzip: files.get("/index.html").body.length });
 
 const server = createServer((req, res) => {
-  const file = files.get(req.url === "/" ? "/index.html" : req.url.split("?")[0]);
+  // Webpack encodes brackets in the URL of a catch-all route chunk.
+  const path = decodeURIComponent(req.url.split("?")[0]);
+  const file = files.get(path.endsWith("/") ? path + "index.html" : path);
   if (!file) return res.writeHead(404).end();
   res.setHeader("Content-Type", file.type);
   if (file.zip) res.setHeader("Content-Encoding", "gzip");
@@ -35,6 +37,12 @@ const server = createServer((req, res) => {
 });
 
 async function sample(page) {
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("response", response => {
+    if (response.status() >= 400) errors.push(response.status() + " " + response.url());
+  });
+  page.on("requestfailed", request => errors.push(request.url() + " " + request.failure()?.errorText));
   const session = await page.context().newCDPSession(page);
   await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await session.send("Network.enable");
@@ -63,6 +71,7 @@ async function sample(page) {
       nodes: document.querySelectorAll("*").length,
     };
   });
+  if (errors.length) throw new Error(errors.join("\n"));
   if (!result.lcp) throw new Error("No LCP sample");
   return { ...result, cpu: initial.TaskDuration, layout: initial.LayoutDuration };
 }

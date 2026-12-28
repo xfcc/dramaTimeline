@@ -1,3 +1,5 @@
+import { publicPath } from "../../../shared/urls.mjs";
+import { EntryLink } from "../EntryLink";
 import { eventYear, type EventIndex } from "@/lib/events";
 import { displayName, lifeSpan, type PeopleIndex } from "@/lib/people";
 
@@ -5,7 +7,7 @@ export type Filters = { query: string; era: string };
 type Props = {
   filters: Filters;
   change: (filters: Filters) => void;
-  open: (id: string, trigger: HTMLButtonElement) => void;
+  open: (id: string, trigger: HTMLAnchorElement) => void;
 };
 
 export function EventList({ index, ...props }: Props & { index: EventIndex }) {
@@ -79,19 +81,19 @@ function HistoryList({
   const matches = linked.filter(row => (!period || row.era === period) && row.match);
   return (
     <>
-      <div className="sticky top-0 z-20 mb-6 border-b border-white/10 bg-[var(--bg-primary)] py-3 text-sm">
-        <div className="flex gap-2">
+      <div className="catalog-tools text-sm">
+        <div className="flex flex-1 gap-2">
           <input
             type="search"
             aria-label={"搜索" + label}
             placeholder={placeholder}
-            className="event-field min-w-0 flex-1"
+            className="event-field min-w-0 flex-1 placeholder:text-[var(--fg-muted)]"
             value={query}
             onChange={(e) => change({ ...filters, query: e.target.value })}
           />
           <select
             aria-label="历史时期"
-            className="event-field max-w-[43%]"
+            className="event-field max-w-[43%] sm:w-52"
             value={period}
             onChange={(e) => change({ ...filters, era: e.target.value })}
           >
@@ -103,33 +105,32 @@ function HistoryList({
             ))}
           </select>
         </div>
-      </div>
-      <div role="status" className="sr-only">
-        {matches.length} {label === "历史事件" ? "个" : "位"}
-        {label}
+        <p role="status" className="text-[var(--fg-muted)] tabular-nums">
+          {matches.length} {events ? "个历史事件" : "位历史人物"}有相关剧集
+        </p>
       </div>
       {!matches.length && (
         <div className="py-12 text-center text-sm text-[var(--fg-muted)]">
-          <p>没有找到相关剧集</p>
+          <p>未找到有关联剧集的{label}</p>
           <button className="event-action" onClick={() => change({ query: "", era: "" })}>
             清除搜索和时期
           </button>
         </div>
       )}
-      <div className="relative ml-2 border-l border-[#c9a96e]/40">
+      <div className="catalog-list relative ml-2 border-l border-[#c9a96e]/40">
         {periods.map((d) => {
           const rows = matches.filter((e) => e.era === d.id);
           if (!rows.length) return null;
           return (
             <section key={d.id} className="relative grid gap-3 pb-9 pl-5 md:grid-cols-[12rem_1fr] md:pl-10">
               <span
-                className="absolute top-2 -left-2 size-4 rounded-full border border-[#c9a96e]"
+                className="era-marker"
                 style={{ backgroundColor: d.color }}
               />
-              <h2 className="self-start era-title md:sticky md:top-20">{d.name}</h2>
+              <h2 className="self-start era-title md:sticky md:top-24"><a href={publicPath("dynasty", d.id)}>{d.name}</a></h2>
               <div>
                 {rows.map((row) => (
-                  <button
+                  <EntryLink kind={events ? "event" : "person"} entryId={row.id}
                     key={row.id}
                     data-event-id={events ? row.id : undefined}
                     data-person-id={events ? undefined : row.id}
@@ -142,7 +143,7 @@ function HistoryList({
                         <span className="flex-1 item-title">{row.title}</span>
                       </>
                     ) : (
-                      <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-5">
+                      <span className="flex flex-1 flex-col gap-1 md:grid md:grid-cols-2 md:items-baseline md:gap-5">
                         <span className="item-title">{row.title}</span>
                         <span className="text-sm text-[var(--timeline-gold)]">{row.date}</span>
                       </span>
@@ -151,7 +152,7 @@ function HistoryList({
                       {row.count} 部剧
                     </span>
                     <span aria-hidden>›</span>
-                  </button>
+                  </EntryLink>
                 ))}
               </div>
             </section>

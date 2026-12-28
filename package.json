@@ -5,7 +5,8 @@
   "scripts": {
     "fonts": "node scripts/build-fonts.mjs",
     "dev": "npm run fonts && next dev",
-    "build": "node scripts/check-content.mjs && npm run fonts && next build --webpack && node scripts/prune-export-posters.mjs && node scripts/check-content.mjs --export",
+    "build": "node scripts/check-content.mjs && npm run fonts && next build --webpack && node scripts/prune-export-posters.mjs && node scripts/check-content.mjs --export && npm run check:seo",
+    "check:seo": "node scripts/check-seo.mjs",
     "lint": "eslint",
     "test": "node --test scripts/*.test.mjs",
     "fetch-posters": "node scripts/fetch-posters.mjs",
@@ -15,6 +16,8 @@
     "verify": "npm test && npm run lint && npm run build"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
     "next": "16.4.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",

@@ -1,5 +1,8 @@
 "use client";
 
+import { activateWithSpace } from "../EntryLink";
+import { publicPath } from "../../../shared/urls.mjs";
+import { useReveal } from "../useReveal";
 import { useLayoutEffect, useRef } from "react";
 import { years } from "../../../shared/timeline.mjs";
 import Image from "next/image";
@@ -22,7 +25,7 @@ function categoryLabel(category: Drama["category"]) {
 }
 
 export type Reading = { scroll: number; expanded: boolean; peopleExpanded: boolean; original: boolean };
-export function DetailDrawer({
+export function DetailModal({
   drama,
   event,
   people,
@@ -44,7 +47,7 @@ export function DetailDrawer({
   peopleLoading: React.ReactNode;
   index: EventIndex | null;
   loading: React.ReactNode;
-  trigger: HTMLButtonElement | null;
+  trigger: HTMLAnchorElement | null;
   onClose: () => void;
   onBack: () => void;
   navigate: (kind: "drama" | "event" | "person", id: string, position: Reading) => void;
@@ -52,8 +55,8 @@ export function DetailDrawer({
   depth: number;
 }) {
   const person = personId ? people?.byId.get(personId) : undefined;
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useReveal<HTMLDialogElement>("entry", [depth, drama?.id, event?.id, personId].join(":"));
+  const closeRef = useRef<HTMLAnchorElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   function visit(kind: "drama" | "event" | "person", id: string) {
     const panel = scrollRef.current!;
@@ -68,13 +71,14 @@ export function DetailDrawer({
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    if (dialog.open) dialog.close();
     dialog.showModal();
     closeRef.current?.focus();
     return () => {
       dialog.close();
       trigger?.focus({ preventScroll: true });
     };
-  }, [trigger]);
+  }, [dialogRef, trigger]);
 
   useLayoutEffect(() => {
     const panel = scrollRef.current;
@@ -85,8 +89,9 @@ export function DetailDrawer({
 
   return (
     <dialog
+      open
       ref={dialogRef}
-      className="detail-drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[480px] flex-col border-l border-white/10 bg-[color:var(--bg-primary)] text-[color:var(--fg-primary)] shadow-[-8px_0_32px_rgba(0,0,0,0.4)] open:flex backdrop:bg-black/50 backdrop:backdrop-blur-[2px]"
+      className="detail-modal"
       aria-label={
         drama
           ? "剧集详情：" + drama.title
@@ -116,29 +121,37 @@ export function DetailDrawer({
     >
       <div
         ref={scrollRef}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain scroll-pt-20"
+        className="min-h-0 overflow-y-auto overscroll-contain scroll-pt-20"
       >
         {/* Close button */}
-        <div className="sticky top-0 z-10 flex shrink-0 justify-end border-b border-white/8 bg-[color:var(--bg-primary)]/90 p-3 backdrop-blur-sm">
+        <div className="modal-bar">
           {depth > 1 && (
-            <button className="mr-auto px-2 text-sm text-[var(--timeline-gold)]" onClick={onBack}>
+            <button className="px-2 text-sm text-[var(--timeline-gold)]" onClick={onBack}>
               ‹ 返回
             </button>
           )}
-          <button
+          <span className="mr-auto text-sm tracking-widest text-[var(--fg-muted)]">
+            {drama ? "剧集详情" : personId ? "人物详情" : "事件详情"}
+          </span>
+          <a
             ref={closeRef}
-            type="button"
-            onClick={onClose}
+            href={publicPath(drama ? "drama" : personId ? "person" : "event")}
+            role="button"
+            onKeyDown={activateWithSpace}
+            onClick={event => {
+              event.preventDefault();
+              onClose();
+            }}
             className="grid size-11 place-items-center rounded-lg text-[color:var(--fg-muted)] hover:bg-white/10 hover:text-[color:var(--fg-primary)] focus-visible:outline-2 focus-visible:outline-[color:var(--timeline-gold)]"
             aria-label="关闭"
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
-          </button>
+          </a>
         </div>
 
-        <div className="flex flex-col gap-6 p-6">
+        <div className="modal-content">
           {drama ? (
             <DramaDetails drama={drama}>
               {people ? (
@@ -200,85 +213,53 @@ function DramaDetails({ drama, children }: { drama: Drama; children: React.React
 
   return (
     <>
-      {/* Title */}
-      <h2 className="entry-title text-[color:var(--fg-primary)]">
-        {drama.title}
-      </h2>
-
-      {/* Meta row */}
-      <div className="flex flex-wrap items-center gap-2 text-sm text-[color:var(--fg-muted)]">
-        <span>
-          {drama.episode_count}集 · {drama.release_year}年
-        </span>
-        <span className="text-white/40">·</span>
-        <span
-          className="rounded-md border border-white/15 px-2 py-0.5 text-xs text-[color:var(--timeline-gold)]"
-          aria-label="分类"
-        >
-          {categoryLabel(drama.category)}
-        </span>
-      </div>
-
-      {/* Historical anchor */}
-      <div>
-        <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
-          时间锚点
+      <div className="drama-overview">
+        <div className="detail-poster">
+          {drama.poster_url ? (
+            <Image
+              src={drama.poster_url}
+              alt={drama.title + "海报"}
+              width={240}
+              height={360}
+              unoptimized
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <TextPoster drama={drama} />
+          )}
         </div>
-        <p className="mt-1.5 history-text">
-          {drama.historical_anchor}
-        </p>
-      </div>
-
-      {/* Core tension */}
-      <div>
-        <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
-          核心张力
+        <header>
+          <h1 className="entry-title">{drama.title}</h1>
+          <p className="mt-2 text-sm leading-6 text-[var(--fg-muted)]">
+            <span className="text-[var(--timeline-gold)]">{categoryLabel(drama.category)}</span>
+            {" · "}{drama.release_year}年 · {drama.episode_count}集
+          </p>
+        </header>
+        <div className="drama-story">
+          <h3>时间锚点</h3>
+          <p className="history-text">{drama.historical_anchor}</p>
+          <h3 className="mt-3">核心张力</h3>
+          <p className="narrative">{drama.core_tension}</p>
         </div>
-        <p className="mt-1.5 narrative">{drama.core_tension}</p>
       </div>
-
-      {/* Main setting */}
-      <div>
-        <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
-          主线所在时段
-        </div>
-        <p className="mt-1.5 text-sm text-[color:var(--fg-primary)]">
-          {drama.mainEra}
-          {drama.main_period && ` · ${drama.main_period}`}
-        </p>
-      </div>
-
-      <div>
-        <div className="text-[11px] font-medium tracking-wider text-[color:var(--fg-muted)]">相关政权</div>
-        <p className="mt-1.5 text-sm">{drama.polities.join("、")}</p>
-      </div>
-
-      {/* Timeline span */}
-      <div>
-        <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
-          故事跨度
-        </div>
-        <p className="mt-1.5 text-sm text-[color:var(--fg-primary)]">
-          {years(drama.story_start_year, drama.story_end_year, drama.time_basis, drama.story_period)}
-        </p>
-      </div>
-
-      {drama.periods.length > 0 && drama.periods.join() !== drama.mainEra && (
-        <p className="text-sm text-[var(--fg-muted)]">与剧情年代重叠的时段 · {drama.periods.join("、")}</p>
-      )}
+      <dl className="drama-facts">
+        <dt>主线所在时段</dt>
+        <dd><a href={publicPath("dynasty", drama.dynasty_id)}>{drama.mainEra}</a>{drama.main_period && ` · ${drama.main_period}`}</dd>
+        <dt>故事跨度</dt>
+        <dd>{years(drama.story_start_year, drama.story_end_year, drama.time_basis, drama.story_period)}</dd>
+        <dt>相关政权</dt>
+        <dd>{drama.polities.join("、")}</dd>
+        {drama.periods.length > 0 && drama.periods.join() !== drama.mainEra && (
+          <>
+            <dt>与剧情年代重叠的时段</dt>
+            <dd>{drama.periods.join("、")}</dd>
+          </>
+        )}
+      </dl>
       {children}
-      {drama.sources && (
-        <div className="flex flex-wrap gap-3 text-sm">
-          {drama.sources.map((url, i) => (
-            <a key={url} href={url} target="_blank" rel="noreferrer" className="underline">
-              {i + 1}. {new URL(url).hostname.replace(/^www\./, "")}
-            </a>
-          ))}
-        </div>
-      )}
       {/* Rating block */}
-      <div className="rounded-lg border border-white/10 bg-white/5 px-4 py-3">
-        <div className="text-[11px] uppercase tracking-wider text-[color:var(--fg-muted)]">
+      <div className="border-t border-white/10 pt-4">
+        <div className="text-xs uppercase tracking-wider text-[color:var(--fg-muted)]">
           豆瓣 · 评分快照
         </div>
         <div className="mt-1 text-lg font-medium text-[color:var(--fg-primary)]">
@@ -292,38 +273,12 @@ function DramaDetails({ drama, children }: { drama: Drama; children: React.React
         </div>
       </div>
 
-      <div className="h-px bg-white/10" />
-
-      {/* Poster 2:3 */}
-      <div className="flex justify-center">
-        <div
-          className="relative max-w-full overflow-hidden rounded-lg bg-white/10"
-          style={{
-            width: 240,
-            aspectRatio: "2/3",
-          }}
-        >
-          {drama.poster_url ? (
-            <Image
-              src={drama.poster_url}
-              alt=""
-              width={240}
-              height={360}
-              unoptimized
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <TextPoster drama={drama} />
-          )}
-        </div>
-      </div>
-
       {/* Platforms */}
       {platforms.length === 0 ? (
         <p className="text-sm text-[color:var(--fg-muted)]">在哪看 · 暂无已核实入口</p>
       ) : (
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
+          <div className="text-xs font-medium uppercase tracking-wider text-[color:var(--fg-muted)]">
             在哪看 · 播放受地区、会员和版权限制
           </div>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -341,6 +296,16 @@ function DramaDetails({ drama, children }: { drama: Drama; children: React.React
               </a>
             ))}
           </div>
+        </div>
+      )}
+      {!!drama.sources?.length && (
+        <div className="flex flex-wrap gap-3 text-sm">
+          <span className="text-[var(--fg-muted)]">参考资料</span>
+          {drama.sources.map((url, i) => (
+            <a key={url} href={url} target="_blank" rel="noreferrer" className="underline">
+              {i + 1}. {new URL(url).hostname.replace(/^www\./, "")}
+            </a>
+          ))}
         </div>
       )}
     </>

@@ -1,5 +1,6 @@
 "use client";
 
+import { EntryLink } from "../EntryLink";
 import { memo } from "react";
 import { years } from "../../../shared/timeline.mjs";
 import { TextPoster } from "@/components/TextPoster";
@@ -11,7 +12,7 @@ export const DramaCard = memo(function DramaCard({
   priority,
 }: {
   drama: Drama;
-  onClick: (drama: Drama, trigger: HTMLButtonElement) => void;
+  onClick: (drama: Drama, trigger: HTMLAnchorElement) => void;
   priority: boolean;
 }) {
   const poster = drama.thumbnail_url ?? drama.poster_url;
@@ -19,8 +20,7 @@ export const DramaCard = memo(function DramaCard({
     !drama.polities.includes(drama.mainEra === "民国" ? "中华民国" : drama.mainEra) &&
     !drama.story_period?.includes(drama.polities[0]);
   return (
-    <button
-      type="button"
+    <EntryLink kind="drama" entryId={drama.id}
       data-drama-id={drama.id}
       onClick={(event) => onClick(drama, event.currentTarget)}
       className="drama-card"
@@ -29,7 +29,7 @@ export const DramaCard = memo(function DramaCard({
         {poster ? (
           // Static WebP variants are generated offline and already sized for 2x displays.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={poster} alt="" width={120} height={180} decoding="async"
+          <img src={poster} alt={drama.title + "海报"} width={120} height={180} decoding="async"
             loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} />
         ) : (
           <TextPoster drama={drama} />
@@ -45,6 +45,6 @@ export const DramaCard = memo(function DramaCard({
       {showPolities && (
         <p className="mt-1 text-xs text-[var(--timeline-gold)]">{drama.polities.join(" · ")}</p>
       )}
-    </button>
+    </EntryLink>
   );
 });
