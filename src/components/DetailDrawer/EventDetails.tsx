@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Image from "next/image";
+import { RelatedDrama } from "./RelatedDrama";
 import { episodes, eventYear, type EventIndex, type HistoricEvent } from "@/lib/events";
 
 export function DramaEvents({
@@ -74,40 +74,16 @@ export function EventDetails({
         <h3 className="mb-2 font-serif text-lg">相关剧集 · {entries.length}</h3>
         {!entries.length && <p className="text-sm text-[var(--fg-muted)]">暂未找到有剧情依据的相关剧集。</p>}
         {entries.map(({ drama: d, link }) => (
-          <div key={d.id} className="border-t border-white/10 py-4">
-            <button className="group flex w-full items-start gap-3 text-left" onClick={() => open(d.id)}>
-              {d.thumbnail_url && (
-                <Image unoptimized src={d.thumbnail_url} width={68} height={102} alt="" className="rounded" />
-              )}
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-serif text-lg group-hover:text-[var(--timeline-gold)]">{d.title}</span>
-                <span className="text-xs text-[var(--fg-muted)]">
-                  {d.release_year} 年版 · {d.episode_count} 集
-                </span>
-                <span className="text-sm text-[var(--timeline-gold)]">
-                  {link.role}
-                  {link.episodes.length > 0 && " · " + episodes(link)}
-                </span>
-                <span className="text-sm leading-6">{link.description}</span>
-              </span>
-              <span aria-hidden className="self-center">
-                ›
-              </span>
-            </button>
-            <div className="mt-1 flex flex-wrap gap-3 pl-20 text-xs text-[var(--fg-muted)]">
-              {[link.source, ...(link.additional_sources ?? [])].map((url, i) => (
-                <a
-                  className="py-2 underline underline-offset-4"
-                  href={url}
-                  key={url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  剧情依据{i ? i + 1 : ""} ↗
-                </a>
-              ))}
-            </div>
-          </div>
+          <RelatedDrama
+            key={d.id}
+            drama={d}
+            role={link.role}
+            extra={episodes(link)}
+            description={link.description}
+            sources={[link.source, ...(link.additional_sources ?? [])]}
+            sourceLabel="剧情依据"
+            open={open}
+          />
         ))}
       </section>
       <div className="space-y-3 text-sm leading-6 text-[var(--fg-muted)]">

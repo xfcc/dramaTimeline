@@ -26,6 +26,14 @@ if (base === "out") {
       throw new Error("历史事件导出不一致：" + filename);
   }
   if (catalog.license !== read("data/LICENSE-jiangshan.txt")) throw new Error("缺少江山时序许可");
+  const people = JSON.parse(read("out/people.json"));
+  for (const [key, filename] of Object.entries({
+    people: "people", links: "drama-people", origin: "people-source",
+  })) {
+    if (JSON.stringify(people[key]) !== JSON.stringify(JSON.parse(read("data/" + filename + ".json"))))
+      throw new Error("历史人物导出不一致：" + filename);
+  }
+  if (people.license !== catalog.license) throw new Error("人物资料缺少江山时序许可");
   const html = read("out/index.html");
   const cards = Array.from(html.matchAll(/data-drama-id="([^"]+)"/g), match => match[1]);
   if (cards.length !== entries.length || entries.some((d, i) => cards[i] !== d.id))

@@ -1,15 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import type { Drama, DramaCategory, Dynasty } from "@/types";
-import { EventList } from "./EventList";
+import { EventList, PeopleList } from "./HistoryList";
+import { indexPeople } from "@/lib/people";
+import { useCatalog } from "./useCatalog";
 import { useExplorer } from "./useExplorer";
-import { indexEvents, type EventIndex } from "@/lib/events";
+import { indexEvents } from "@/lib/events";
 import { DetailDrawer } from "@/components/DetailDrawer/DetailDrawer";
 import { DramaCard } from "@/components/DramaNode/DramaCard";
 import { years } from "../../../shared/timeline.mjs";
 
 type Row = { dynasty: Dynasty; dramas: Drama[] };
+const modes = { timeline: "朝代时间轴", events: "历史事件", people: "历史人物" };
 const labels = { all: "全部", serious: "正剧", romance: "演义" };
 type Filter = "all" | DramaCategory;
 
@@ -24,44 +27,23 @@ export function Timeline({ rows }: { rows: Row[] }) {
   }, [dramasInOrder]);
 
   const { view, detail, open, change } = useExplorer(dramasInOrder);
-  const { category, events, filters } = view;
-  const [index, setIndex] = useState<EventIndex | null>(null);
-  const [failed, setFailed] = useState(false);
-  const needed = events || !!detail;
-  useEffect(() => {
-    if (!needed || index || failed) return;
-    const controller = new AbortController();
-    fetch("/events.json", { signal: controller.signal, cache: "no-cache" })
-      .then((response) => {
-        if (!response.ok) throw new Error("events.json");
-        return response.json();
-      })
-      .then((data) =>
-        setIndex(
-          indexEvents(
-            data,
-            dramasInOrder,
-            rows.map((r) => r.dynasty),
-          ),
-        ),
-      )
-      .catch(() => {
-        if (!controller.signal.aborted) setFailed(true);
-      });
-    return () => controller.abort();
-  }, [needed, index, failed, dramasInOrder, rows]);
-
-  const loading = failed ? (
-    <p role="alert">
-      历史事件加载失败。
-      <button className="event-action" onClick={() => setFailed(false)}>
-        重试
-      </button>
-    </p>
-  ) : (
-    <p role="status" className="text-sm text-[var(--fg-muted)]">
-      正在加载历史事件…
-    </p>
+  const { category, mode } = view;
+  const eras = useMemo(() => rows.map((r) => r.dynasty), [rows]);
+  const { index, loading } = useCatalog(
+    "/events.json",
+    "历史事件",
+    mode === "events" || detail?.kind === "event" || detail?.kind === "drama",
+    indexEvents,
+    dramasInOrder,
+    eras,
+  );
+  const people = useCatalog(
+    "/people.json",
+    "历史人物",
+    mode === "people" || detail?.kind === "person" || detail?.kind === "drama",
+    indexPeople,
+    dramasInOrder,
+    eras,
   );
 
   const pendingEra = useRef<HTMLElement | null>(null);
@@ -93,15 +75,15 @@ export function Timeline({ rows }: { rows: Row[] }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 md:px-10 md:py-12">
       <h1 className="font-serif text-3xl tracking-wide">华夏剧典</h1>
-      <nav aria-label="浏览方式" className="mt-5 flex gap-7">
-        {[false, true].map((mode) => (
+      <nav aria-label="浏览方式" className="mt-5 flex justify-between sm:justify-start sm:gap-7">
+        {(["timeline", "events", "people"] as const).map((key) => (
           <button
-            key={String(mode)}
-            className="browse-mode"
-            aria-pressed={events === mode}
-            onClick={() => change({ ...view, events: mode })}
+            key={key}
+            className="browse-mode max-sm:text-base"
+            aria-pressed={mode === key}
+            onClick={() => change({ ...view, mode: key })}
           >
-            {mode ? "历史事件" : "朝代时间轴"}
+            {modes[key]}
           </button>
         ))}
       </nav>
@@ -114,18 +96,35 @@ export function Timeline({ rows }: { rows: Row[] }) {
           onBack={() => history.back()}
           navigate={(kind, id, position) => open(kind, id, detail.trigger, position)}
           index={index}
+          people={people.index}
+          personId={detail.kind === "person" ? detail.id : undefined}
+          peopleLoading={people.index ? <p>未找到这位历史人物。</p> : people.loading}
           loading={index ? <p>未找到这条历史事件。</p> : loading}
           drama={detail.kind === "drama" ? dramasInOrder.find((d) => d.id === detail.id) : undefined}
           event={detail.kind === "event" ? index?.byId.get(detail.id) : undefined}
         />
       )}
-      {events ? (
+      {mode === "people" ? (
+        people.index ? (
+          <PeopleList
+            index={people.index}
+            filters={view.people}
+            change={(people) => {
+              change({ ...view, people });
+              window.scrollTo(0, 0);
+            }}
+            open={(id, trigger) => open("person", id, trigger)}
+          />
+        ) : (
+          people.loading
+        )
+      ) : mode === "events" ? (
         index ? (
           <EventList
             index={index}
-            filters={filters}
+            filters={view.events}
             change={(filters) => {
-              change({ ...view, filters });
+              change({ ...view, events: filters });
               window.scrollTo(0, 0);
             }}
             open={(id, trigger) => open("event", id, trigger)}

@@ -11,6 +11,7 @@ import { POSTER_SIZES } from "./scripts/poster-assets.mjs";
 console.log("data/dynasties.json");
 console.log("data/dramas.json");
 for (const file of ["events.json", "drama-events.json", "event-review-gaps.json",
+  "people.json", "drama-people.json", "people-source.json", "people-review-notes.json", "人物目录.md",
   "jiangshan-milestones.json", "jiangshan-source.json", "LICENSE-jiangshan.txt", "事件目录.md"]) {
   console.log("data/" + file);
 }

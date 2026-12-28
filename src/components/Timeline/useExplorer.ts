@@ -1,25 +1,31 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Drama } from "@/types";
 import type { Reading } from "../DetailDrawer/DetailDrawer";
-import type { Filters } from "./EventList";
+import type { Filters } from "./HistoryList";
 
 type Category = "all" | Drama["category"];
-type View = { events: boolean; category: Category; filters: Filters };
+type View = {
+  mode: "timeline" | "events" | "people";
+  category: Category;
+  events: Filters;
+  people: Filters;
+};
 type Selection = {
-  kind: "drama" | "event";
+  kind: "drama" | "event" | "person";
   id: string;
   depth: number;
   reading: Reading;
   trigger: HTMLButtonElement | null;
 };
-const initial: View = { events: false, category: "all", filters: { all: false, query: "", era: "" } };
-const start = { scroll: 0, expanded: false, original: false };
+const empty = { all: false, query: "", era: "" };
+const initial: View = { mode: "timeline", category: "all", events: empty, people: empty };
+const start = { scroll: 0, expanded: false, peopleExpanded: false, original: false };
 
 function address(view: View, detail?: Selection) {
   const params = new URLSearchParams();
-  if (view.events) {
-    params.set("view", "events");
-    const { query, era, all } = view.filters;
+  if (view.mode !== "timeline") {
+    params.set("view", view.mode);
+    const { query, era, all } = view[view.mode];
     if (all) params.set("scope", "all");
     if (era) params.set("era", era);
     if (query) params.set("q", query);
@@ -36,19 +42,31 @@ export function useExplorer(dramas: Drama[]) {
     function restore() {
       const params = new URLSearchParams(location.hash.slice(1));
       const type = params.get("type");
-      const events = params.get("view") === "events";
+      const mode = params.get("view");
       const drama = dramas.find((d) => d.id === params.get("drama"));
       const event = params.get("event");
+      const person = params.get("person");
       const current: View = {
-        events,
+        ...initial,
+        mode: mode === "events" || mode === "people" ? mode : "timeline",
         category: type === "serious" || type === "romance" ? type : "all",
-        filters: events
-          ? { all: params.get("scope") === "all", query: params.get("q") || "", era: params.get("era") || "" }
-          : initial.filters,
       };
+      if (current.mode !== "timeline") {
+        current[current.mode] = {
+          all: params.get("scope") === "all",
+          query: params.get("q") || "",
+          era: params.get("era") || "",
+        };
+      }
       const saved = history.state?.explorer;
-      const id = event || drama?.id;
-      setView(current);
+      const id = person || event || drama?.id;
+      setView((prev) => ({
+        ...prev,
+        mode: current.mode,
+        ...(current.mode === "timeline"
+          ? { category: current.category }
+          : { [current.mode]: current[current.mode] }),
+      }));
       if (!id) {
         setDetail(null);
         if (params.has("drama") || params.has("q") || params.has("type"))
@@ -56,7 +74,7 @@ export function useExplorer(dramas: Drama[]) {
         return;
       }
       const next: Selection = {
-        kind: event ? "event" : "drama",
+        kind: person ? "person" : event ? "event" : "drama",
         id,
         depth: saved?.depth ?? 1,
         reading: saved?.reading ?? start,

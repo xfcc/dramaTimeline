@@ -1,0 +1,15 @@
+{
+  "name": "江山时序 Jiangshan Atlas",
+  "copyright": "Copyright © 2026 DeanChensj",
+  "license": "GPL-3.0",
+  "commit": "eaea62959a9ad0249ba774db3ba7842f2dc280ec",
+  "core": {
+    "url": "https://github.com/DeanChensj/jiangshan-map/blob/eaea62959a9ad0249ba774db3ba7842f2dc280ec/js/lore_core.js",
+    "blob": "6457f9a7fe1697b08ffaf70d06933f49577bb5ff"
+  },
+  "detail": {
+    "url": "https://github.com/DeanChensj/jiangshan-map/blob/eaea62959a9ad0249ba774db3ba7842f2dc280ec/js/lore_detail.js",
+    "blob": "bbe2ab556945f59eec39a59b8cb36b943b5f1c64"
+  },
+  "changes": "合并基础与扩展人物档案及对应 PERSON_DETAILS，排除事件专题和文物。保留原始字段，增加剧典分期、资料文件及原始行号。独立整理历史人物与剧集关系。"
+}

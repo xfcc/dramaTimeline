@@ -5,6 +5,8 @@ import { years } from "../../../shared/timeline.mjs";
 import Image from "next/image";
 import { TextPoster } from "@/components/TextPoster";
 
+import { DramaPeople, PersonDetails } from "./PersonDetails";
+import type { PeopleIndex } from "@/lib/people";
 import { DramaEvents, EventDetails } from "./EventDetails";
 import type { EventIndex, HistoricEvent } from "@/lib/events";
 import type { Drama } from "@/types";
@@ -19,10 +21,13 @@ function categoryLabel(category: Drama["category"]) {
   return category === "serious" ? "严肃正剧" : "史事演义";
 }
 
-export type Reading = { scroll: number; expanded: boolean; original: boolean };
+export type Reading = { scroll: number; expanded: boolean; peopleExpanded: boolean; original: boolean };
 export function DetailDrawer({
   drama,
   event,
+  people,
+  personId,
+  peopleLoading,
   index,
   loading,
   trigger,
@@ -34,23 +39,28 @@ export function DetailDrawer({
 }: {
   drama?: Drama;
   event?: HistoricEvent;
+  people: PeopleIndex | null;
+  personId?: string;
+  peopleLoading: React.ReactNode;
   index: EventIndex | null;
   loading: React.ReactNode;
   trigger: HTMLButtonElement | null;
   onClose: () => void;
   onBack: () => void;
-  navigate: (kind: "drama" | "event", id: string, position: Reading) => void;
+  navigate: (kind: "drama" | "event" | "person", id: string, position: Reading) => void;
   reading: Reading;
   depth: number;
 }) {
+  const person = personId ? people?.byId.get(personId) : undefined;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  function visit(kind: "drama" | "event", id: string) {
+  function visit(kind: "drama" | "event" | "person", id: string) {
     const panel = scrollRef.current!;
     navigate(kind, id, {
       scroll: panel.scrollTop,
-      expanded: !!panel.querySelector('[aria-expanded="true"]'),
+      expanded: !!panel.querySelector('[aria-controls="drama-events"][aria-expanded="true"]'),
+      peopleExpanded: !!panel.querySelector('[aria-controls="drama-people"][aria-expanded="true"]'),
       original: !!panel.querySelector("details[open]"),
     });
   }
@@ -71,13 +81,19 @@ export function DetailDrawer({
     if (!panel) return;
     closeRef.current?.focus({ preventScroll: true });
     panel.scrollTop = reading.scroll;
-  }, [depth, reading, index]);
+  }, [depth, reading, person, event]);
 
   return (
     <dialog
       ref={dialogRef}
       className="detail-drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[480px] flex-col border-l border-white/10 bg-[color:var(--bg-primary)] text-[color:var(--fg-primary)] shadow-[-8px_0_32px_rgba(0,0,0,0.4)] open:flex backdrop:bg-black/50 backdrop:backdrop-blur-[2px]"
-      aria-label={drama ? "剧集详情：" + drama.title : "事件详情：" + (event?.title ?? "")}
+      aria-label={
+        drama
+          ? "剧集详情：" + drama.title
+          : personId
+            ? "人物详情：" + (person?.zh ?? "")
+            : "事件详情：" + (event?.title ?? "")
+      }
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -125,6 +141,17 @@ export function DetailDrawer({
         <div className="flex flex-col gap-6 p-6">
           {drama ? (
             <DramaDetails drama={drama}>
+              {people ? (
+                <DramaPeople
+                  index={people}
+                  id={drama.id}
+                  key={"people-" + depth}
+                  initial={reading.peopleExpanded}
+                  open={(id) => visit("person", id)}
+                />
+              ) : (
+                peopleLoading
+              )}
               {index ? (
                 <DramaEvents
                   index={index}
@@ -137,6 +164,18 @@ export function DetailDrawer({
                 loading
               )}
             </DramaDetails>
+          ) : personId ? (
+            people && person ? (
+              <PersonDetails
+                index={people}
+                key={depth}
+                person={person}
+                initial={reading.original}
+                open={(id) => visit("drama", id)}
+              />
+            ) : (
+              peopleLoading
+            )
           ) : index && event ? (
             <EventDetails
               index={index}

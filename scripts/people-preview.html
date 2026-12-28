@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>华夏剧典 · 历史人物试阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#292d29;font:15px/1.65 system-ui}header{background:#183b36;color:#fff8e7;border-bottom:3px solid #bf9553}main,header div,footer{width:min(1100px,92%);margin:auto}header div,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header div{padding:20px 0;justify-content:space-between}b,h1,h2,strong{font-family:"Songti SC",serif}b{font-size:23px;letter-spacing:3px}header span{color:#e9d5ad;font-size:13px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 14px}button,input,select{font:inherit;padding:9px 14px;background:#fffdf7;color:inherit;border:1px solid #ded8c9;border-radius:7px;cursor:pointer}input{flex:1;min-width:130px;cursor:text}button:hover,button:focus-visible{border-color:#957844}button.active{background:#205049;color:white}#filters{gap:6px}h1{font-size:32px;line-height:1.25;margin:8px 0}h2{margin:22px 0 12px;font-size:21px}small,footer,.meta{font-size:13px;color:#65665d}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:12px;align-items:start}article,.hero{background:#fffdf8;border:1px solid #e2dccd;border-radius:10px;padding:18px}article{border-top:3px solid #c2b596}article.core{border-top-color:#a4432c}article button{padding:0;border:none;text-align:left;background:transparent;color:#204e45;font-size:21px}article button:hover{text-decoration:underline}article p,.hero p{margin:8px 0}article .flex{justify-content:space-between;gap:4px}em{color:#96482d;font-size:13px;font-style:normal;background:#f7ecdd;padding:2px 7px;border-radius:4px}img{width:100px;aspect-ratio:2/3;object-fit:cover;border-radius:5px}.hero{display:flex;align-items:center;gap:20px;background:#efe9dc;margin:20px 0}.hero div{flex:1}a{color:#356557;font-size:13px;text-underline-offset:3px}footer{padding:24px 0 44px}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}#back{margin-top:16px} [hidden]{display:none!important}
+@media(max-width:600px){header div{gap:2px;padding:12px 0}nav button,select,input{font-size:14px;padding:9px}h1{font-size:25px}.hero{padding:12px;gap:12px}.hero img{width:72px}article{padding:14px}nav{margin-top:16px}}
+.note{margin:0 0 16px;padding:12px 16px;border-left:3px solid #bf9553;background:#fffdf7}.note summary{font-weight:600;color:#205049}
+</style>
+<header><div><b>华夏剧典　·　人物</b><span id="stats"></span></div></header>
+<main>
+<nav><button data-tab="d">按剧集</button><button data-tab="p">已关联人物</button><button data-tab="a">全部人物</button><button data-tab="u">未关联剧集</button></nav>
+<div id="filters" class="flex"><input type="search" aria-label="检索" placeholder="剧名、人物或别名"><select aria-label="分期"><option value="">全部时期</option></select></div>
+<button id="back" hidden>← 返回上页</button>
+<section id="top"></section><section id="cards"></section>
+</main>
+<footer>剧集仅列江山时序收录且有出场依据的人物。角色分级与剧情概括由剧典整理。<br>
+人物档案来自江山时序 © 2026 DeanChensj · GPL-3.0　<a id="origin">来源版本</a>
+<details><summary>整理说明与许可</summary><pre></pre></details></footer>
+<script>
+const {eras,dramas,links,notes,people,source,license}=/*PAYLOAD*/;
+const $=q=>document.querySelector(q), q=$('input'), era=$('select'), cards=$('#cards'), topBox=$('#top');
+const person=id=>people.find(p=>p.key===id), drama=id=>dramas.find(d=>d.id===id);
+const byPerson=new Map(people.map(p=>[p.key,[]])), byDrama=new Map(dramas.map(d=>[d.id,[]]));
+for(const l of links){byPerson.get(l.person_id).push(l);byDrama.get(l.drama_id).push(l)}
+const ofP=p=>byPerson.get(p.key), ofD=d=>byDrama.get(d.id);
+const inDramas=()=>tab==='d'||tab==='u';
+const visible=d=>tab!=='u'||!ofD(d).length;
+const year=n=>(n<0?'前':'')+Math.abs(n)+'年';
+const span=p=>[(['birth','both'].includes(p.spanUnknown)?'生年不详':year(p.span[0])),(['death','both'].includes(p.spanUnknown)?'卒年不详':year(p.span[1]))].join(' — ');
+const title=p=>eras.find(e=>e.id===p.dynasty_id).name+' · '+span(p);
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const anchor=(url,t)=>'<a target="_blank" rel="noreferrer" href="'+esc(url)+'">'+esc(t)+'</a>';
+const go=(id,t)=>'<button data-id="'+esc(id)+'"><strong>'+esc(t)+'</strong></button>';
+const pic=d=>'<img alt="" src="'+d.poster+'">';
+const names=p=>[p.zh,p.en,p.courtesyZh,...p.aliases];
+const levels=['核心人物','重要人物','出场人物'];
+$('#stats').textContent='试阅　'+people.length+' 位人物　/　'+dramas.length+' 部剧（'+dramas.filter(d=>ofD(d).length).length+' 部已关联）　/　'+links.length+' 条关联';
+$('#origin').href=source.core.url;$('pre').textContent=source.changes+'\n'+license;
+let tab='d';
+function modes(){
+const prev=era.value;era.length=1;
+for(const e of eras)if(inDramas()?dramas.some(d=>visible(d)&&d.era===e.name):people.some(p=>p.dynasty_id===e.id&&(tab==='a'||ofP(p).length)))era.add(new Option(e.name,e.name));
+era.value=[...era.options].some(o=>o.value===prev)?prev:'';
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+}
+function render(){
+const [k,id]=location.hash.slice(1).split('/');
+const d=k==='d'&&drama(id),p=k==='p'&&person(id);
+$('#filters').hidden=!!(d||p);$('#back').hidden=!(d||p);
+if(d||p){
+const ls=d?ofD(d):ofP(p).slice().sort((a,b)=>levels.indexOf(a.role)-levels.indexOf(b.role)||drama(a.drama_id).year-drama(b.drama_id).year);
+topBox.innerHTML='<div class="hero">'+(d?pic(d)+'<div><small>'+esc(d.era)+' · '+d.year+' · '+d.episodes+' 集</small><h1>'+esc(d.title)+'</h1><p>'+esc(d.intro)+'</p>':'<div><small>'+esc(title(p))+' '+esc(p.eraRegimes?.join(' / '))+'</small><h1>'+esc(p.zh)+'</h1>'+esc(p.courtesyZh)+'<p>'+esc(p.descZh)+'</p>'+anchor(source[p.profileFile].url+'#L'+p.profileLine,'人物原录')+'　'+anchor(source.detail.url+'#L'+p.detailLine,'生平出处')+'　'+anchor('https://deanchen.me/jiangshan-map/?person='+encodeURIComponent(p.key),'江山时序 ↗'))+'</div></div><h2>'+(d?'历史人物':'相关剧集')+' · '+ls.length+'</h2>';
+const note=d&&notes.find(r=>r.drama_id===d.id);
+if(note)topBox.innerHTML+='<details class="note" '+(ls.length?'':'open')+'><summary>核查说明</summary>'+esc(note.reason)+'<br>'+note.sources.map((u,i)=>anchor(u,'核查资料 '+(i+1)+' ↗')).join('　')+'</details>';
+cards.innerHTML=ls.map(l=>{
+const a=person(l.person_id),b=drama(l.drama_id);
+return '<article class="'+(l.role===levels[0]?'core':'')+'"><div class="flex">'+(d?go('p/'+a.key,a.zh):go('d/'+b.id,b.title+' · '+b.year))+'<em>'+l.role+'</em></div>'+(a.zh===l.character?'':'<small>剧中称为「'+esc(l.character)+'」</small>')+'<p>'+esc(l.description)+'</p>'+l.sources.map((s,i)=>anchor(s,'资料 '+(i+1)+' ↗')).join('　')+'</article>'}).join('')||(d?'':'目前在剧典中尚无已核实的出场记录。');
+return}
+const hit=arr=>arr.join(' ').toLowerCase().includes(q.value.trim().toLowerCase());
+const result=inDramas()?dramas.filter(b=>visible(b)&&(!era.value||b.era===era.value)&&hit([b.title,b.year,...ofD(b).flatMap(l=>[...names(person(l.person_id)),l.character])])).map(b=>'<article><div class="flex" style="justify-content:start;gap:14px">'+pic(b)+'<div><small>'+esc(b.era)+' · '+b.year+'</small><br>'+go('d/'+b.id,b.title)+'<p>'+(ofD(b).length?ofD(b).length+' 位历史人物':'暂无关联 · 查看原因')+'</p></div></div></article>'):
+people.filter(a=>(tab==='a'||ofP(a).length)&&(!era.value||eras.find(e=>e.id===a.dynasty_id).name===era.value)&&hit([...names(a),...ofP(a).flatMap(l=>[drama(l.drama_id).title,l.character])])).sort((a,b)=>a.span[0]-b.span[0]).map(a=>'<article><div class="flex">'+go('p/'+a.key,a.zh)+'<em>'+ofP(a).length+' 部剧</em></div><small>'+esc(title(a))+'</small><br>'+esc(a.courtesyZh)+'</article>');
+topBox.innerHTML='<h2>'+(tab==='u'?'未关联剧集':tab==='d'?'剧集':'历史人物')+' · '+result.length+'</h2>';cards.innerHTML=result.join('')||'没有匹配项，请调整关键词或时期。';
+}
+function save(){history.replaceState({...history.state,tab,query:q.value,period:era.value,y:scrollY},'')}
+function restore(){const state=history.state||{};tab=state.tab||'d';q.value=state.query||'';modes();era.value=state.period||'';render();scrollTo(0,state.y||0)}
+history.scrollRestoration='manual';
+window.onpopstate=restore;
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='back'&&history.state?.inner){history.back();return}
+save();
+if(b.dataset.id){history.pushState({...history.state,inner:true,y:0},'','#'+b.dataset.id);render();scrollTo(0,0);return}
+history.pushState({tab:b.dataset.tab||tab,query:$('#filters').hidden?'':q.value},'',location.href.split('#')[0]);restore()};
+q.oninput=era.onchange=render;restore();
+</script></html>
