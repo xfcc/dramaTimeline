@@ -9,7 +9,7 @@
     "release_year": 1996,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
+    "dynasty_id": "springAndAutumn",
     "display_order": 10,
     "main_period": "春秋列国争霸",
     "historical_anchor": "从周幽王烽火戏诸侯到春秋列国争霸、吴越交锋",
@@ -29,7 +29,13 @@
     ],
     "story_period": "西周末至春秋",
     "rating_source": "https://movie.douban.com/subject/2341884/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "周",
+      "晋",
+      "吴",
+      "越"
+    ]
   },
   {
     "id": "dongzhoulieguozhanguo",
@@ -41,8 +47,8 @@
     "release_year": 1997,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 60,
+    "dynasty_id": "warringStates",
+    "display_order": 10,
     "main_period": "战国列国争雄",
     "historical_anchor": "从豫让刺赵襄子等列国故事讲到荆轲刺秦王",
     "core_tension": "合纵连横间的存亡博弈",
@@ -62,7 +68,14 @@
     ],
     "story_period": "战国·至荆轲刺秦王",
     "rating_source": "https://movie.douban.com/subject/2972189/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "赵",
+      "魏",
+      "齐",
+      "燕",
+      "秦"
+    ]
   },
   {
     "id": "daqindiguozhiliebian",
@@ -74,8 +87,8 @@
     "release_year": 2009,
     "story_start_year": -362,
     "story_end_year": -338,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 70,
+    "dynasty_id": "warringStates",
+    "display_order": 20,
     "main_period": "商鞅变法",
     "historical_anchor": "秦魏少梁交战，秦孝公求贤，卫鞅在秦国推行变法",
     "core_tension": "一场以生命为赌注的制度革命",
@@ -100,7 +113,11 @@
       "https://thetvdb.com/series/the-qin-empire/allseasons/official"
     ],
     "rating_source": "https://movie.douban.com/subject/3114220/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "秦",
+      "魏"
+    ]
   },
   {
     "id": "daqindiguozhizongheng",
@@ -112,8 +129,8 @@
     "release_year": 2013,
     "story_start_year": -338,
     "story_end_year": -307,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 90,
+    "dynasty_id": "warringStates",
+    "display_order": 40,
     "main_period": "秦惠文王时期",
     "historical_anchor": "从商鞅身后秦国政局变化、六国合纵抗秦，讲到秦武王举鼎身亡",
     "core_tension": "国家博弈中的纵横捭阖",
@@ -132,7 +149,12 @@
       "https://www.bjcc.gov.cn/article/50163165.html"
     ],
     "rating_source": "https://movie.douban.com/subject/4858790/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "秦",
+      "楚",
+      "魏"
+    ]
   },
   {
     "id": "zhaoshigueran",
@@ -144,7 +166,7 @@
     "release_year": 2013,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
+    "dynasty_id": "springAndAutumn",
     "display_order": 20,
     "historical_anchor": "剧中屠岸贾构陷赵氏，程婴冒死保住赵氏孤儿",
     "core_tension": "复仇与正义在权力面前的艰难抉择",
@@ -162,7 +184,10 @@
     ],
     "story_period": "春秋·晋国",
     "rating_source": "https://movie.douban.com/subject/10527293/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "晋"
+    ]
   },
   {
     "id": "miyuezhuan",
@@ -174,8 +199,8 @@
     "release_year": 2015,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 100,
+    "dynasty_id": "warringStates",
+    "display_order": 50,
     "historical_anchor": "芈月从楚国进入秦宫，成为秦宣太后",
     "core_tension": "从楚国公主到大秦太后的权谋人生",
     "poster_url": "/posters/medium/miyuezhuan.webp",
@@ -193,7 +218,11 @@
     ],
     "story_period": "战国·秦宣太后时期",
     "rating_source": "https://movie.douban.com/subject/21766654/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "秦",
+      "楚"
+    ]
   },
   {
     "id": "daqindiguozhijueqi",
@@ -205,8 +234,8 @@
     "release_year": 2017,
     "story_start_year": -306,
     "story_end_year": -251,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 110,
+    "dynasty_id": "warringStates",
+    "display_order": 60,
     "main_period": "秦昭襄王时期",
     "historical_anchor": "以秦昭襄王在位时期为主轴，讲述嬴稷掌权、长平之战和秦取九鼎",
     "core_tension": "统一进程中的铁血与人性",
@@ -226,7 +255,11 @@
       "https://www.mianchi.gov.cn/136963/617099616/2014942.html"
     ],
     "rating_source": "https://movie.douban.com/subject/5923466/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "秦",
+      "赵"
+    ]
   },
   {
     "id": "daqinfu",
@@ -238,8 +271,8 @@
     "release_year": 2020,
     "story_start_year": -259,
     "story_end_year": -221,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 150,
+    "dynasty_id": "warringStates",
+    "display_order": 100,
     "main_period": "战国末年，秦灭六国",
     "historical_anchor": "从邯郸之战与嬴政出生到秦灭六国、统一天下",
     "core_tension": "统一的代价：法与人、国与家的碰撞",
@@ -258,7 +291,16 @@
       "https://wetv.vip/zh-cn/play/ppyvmvgo4s0xpq3/w0035l48ghu-%E5%A4%A7%E7%A7%A6%E8%B3%A6_78"
     ],
     "rating_source": "https://movie.douban.com/subject/26413293/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "秦",
+      "赵",
+      "韩",
+      "魏",
+      "楚",
+      "燕",
+      "齐"
+    ]
   },
   {
     "id": "chuhanchuanqi",
@@ -270,7 +312,7 @@
     "release_year": 2012,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "chuHan",
+    "dynasty_id": "qin",
     "display_order": 10,
     "main_period": "刘邦与项羽争夺天下",
     "historical_anchor": "从秦末起兵、楚汉相争，讲到刘邦建立西汉后的晚年",
@@ -292,7 +334,12 @@
     ],
     "story_period": "秦末至汉初",
     "rating_source": "https://movie.douban.com/subject/6804373/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "秦",
+      "西楚",
+      "汉"
+    ]
   },
   {
     "id": "dahantianzi",
@@ -323,7 +370,10 @@
     ],
     "story_period": "西汉·武帝早年",
     "rating_source": "https://movie.douban.com/subject/2343687/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "西汉"
+    ]
   },
   {
     "id": "hanwudadi",
@@ -354,7 +404,10 @@
     ],
     "story_period": "西汉·景帝至武帝",
     "rating_source": "https://movie.douban.com/subject/2411184/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "西汉"
+    ]
   },
   {
     "id": "meirenxinji",
@@ -386,7 +439,10 @@
     ],
     "story_period": "西汉初年至武帝初年",
     "rating_source": "https://movie.douban.com/subject/3933008/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "西汉"
+    ]
   },
   {
     "id": "sanguoyanyi",
@@ -415,10 +471,17 @@
     "sources": [
       "https://ent.cctv.com/special/C18572/20070607/106277.shtml",
       "https://m.thepaper.cn/newsDetail_forward_3206668",
-      "https://www.iqiyi.com/a_19rrk2t1dx.html"
+      "https://www.iqiyi.com/a_19rrk2t1dx.html",
+      "https://tv.cctv.com/2010/05/21/VIDE1355904453891241.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/1830528/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "东汉",
+      "曹魏",
+      "蜀汉",
+      "东吴"
+    ]
   },
   {
     "id": "xinsanguo",
@@ -453,7 +516,13 @@
       "https://www.wenxian.gov.cn/2016/06-16/439233.html"
     ],
     "rating_source": "https://movie.douban.com/subject/3237723/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "东汉",
+      "曹魏",
+      "蜀汉",
+      "东吴"
+    ]
   },
   {
     "id": "junshilianmeng",
@@ -466,7 +535,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "easternHan",
-    "display_order": 50,
+    "display_order": 10,
     "main_period": "曹操掌权与曹丕、曹植争储",
     "historical_anchor": "官渡之战前许都政争牵连司马家，司马懿后来辅佐曹丕",
     "core_tension": "乱世之中如何以隐忍换取生存空间",
@@ -488,7 +557,11 @@
     ],
     "story_period": "东汉末至曹魏初年",
     "rating_source": "https://movie.douban.com/subject/26605881/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "东汉",
+      "曹魏"
+    ]
   },
   {
     "id": "huxiaolongyin",
@@ -500,7 +573,7 @@
     "release_year": 2017,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "wei",
+    "dynasty_id": "threeKingdoms",
     "display_order": 40,
     "historical_anchor": "曹叡继位后，司马懿对阵诸葛亮，又与曹爽争夺朝政，故事讲到司马懿晚年",
     "core_tension": "两个天才的宿命对决与权力的终极归宿",
@@ -522,7 +595,11 @@
     ],
     "story_period": "三国·曹魏",
     "rating_source": "https://movie.douban.com/subject/27087788/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "曹魏",
+      "蜀汉"
+    ]
   },
   {
     "id": "fengqilongxi",
@@ -554,7 +631,11 @@
       "https://jhj.hanzhong.gov.cn/hzjhjwz/lswh/202108/0e92e0eacfe14f77ad45f1fffe47554a.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/26766214/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "蜀汉",
+      "曹魏"
+    ]
   },
   {
     "id": "lanlingwang",
@@ -585,7 +666,11 @@
     ],
     "story_period": "南北朝·北齐",
     "rating_source": "https://movie.douban.com/subject/10566582/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "北齐",
+      "北周"
+    ]
   },
   {
     "id": "suitangyingxiongzhuan",
@@ -619,7 +704,11 @@
     ],
     "story_period": "隋末至唐初",
     "rating_source": "https://movie.douban.com/subject/2364060/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "隋",
+      "唐"
+    ]
   },
   {
     "id": "wuzetian",
@@ -650,7 +739,11 @@
       "https://oss.ly.gov.cn/upload-file/files/20241218/4bf4f3e74241441c9b6f9dc5f46ace8f.pdf#page=149"
     ],
     "rating_source": "https://movie.douban.com/subject/2208933/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "唐",
+      "武周"
+    ]
   },
   {
     "id": "shentandirenjie",
@@ -682,7 +775,10 @@
     ],
     "story_period": "武周",
     "rating_source": "https://movie.douban.com/subject/2995948/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "武周"
+    ]
   },
   {
     "id": "zhenguanzhizhi",
@@ -713,7 +809,10 @@
       "https://ent.sina.com.cn/v/2006-11-28/ba1347311.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/2155164/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "datangrongyao",
@@ -744,7 +843,10 @@
     ],
     "story_period": "唐·安史之乱前后",
     "rating_source": "https://movie.douban.com/subject/24827545/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "changan12shichen",
@@ -774,7 +876,10 @@
       "https://news.cctv.com/2019/07/08/ARTIJ3zXXQsJltlBZnJfeCTZ190708.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/26849758/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "baoqingtian",
@@ -787,7 +892,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
-    "display_order": 30,
+    "display_order": 40,
     "historical_anchor": "开封府包拯审理秦香莲等民间公案",
     "core_tension": "铁面无私背后的人情与法理",
     "poster_url": "/posters/medium/baoqingtian.webp",
@@ -805,7 +910,10 @@
     ],
     "story_period": "北宋·仁宗朝",
     "rating_source": "https://movie.douban.com/subject/2156704/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "北宋"
+    ]
   },
   {
     "id": "shuihuzhuan",
@@ -835,7 +943,10 @@
     ],
     "story_period": "北宋·徽宗朝",
     "rating_source": "https://movie.douban.com/subject/3904560/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "北宋"
+    ]
   },
   {
     "id": "shaonianbaoqingtian",
@@ -848,7 +959,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
-    "display_order": 20,
+    "display_order": 30,
     "historical_anchor": "青年包拯在庐州求学，卷入辽使来访引出的疑案",
     "core_tension": "探案背后的正邪较量",
     "poster_url": "/posters/medium/shaonianbaoqingtian.webp",
@@ -866,7 +977,11 @@
     ],
     "story_period": "北宋·仁宗朝",
     "rating_source": "https://movie.douban.com/subject/2157131/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "北宋",
+      "辽"
+    ]
   },
   {
     "id": "tianlongbabu",
@@ -896,7 +1011,13 @@
     ],
     "story_period": "北宋",
     "rating_source": "https://movie.douban.com/subject/1718150/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "北宋",
+      "辽",
+      "西夏",
+      "大理"
+    ]
   },
   {
     "id": "shediaoyingxiongzhuan",
@@ -909,7 +1030,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "southernSong",
-    "display_order": 100,
+    "display_order": 30,
     "historical_anchor": "从牛家村郭杨两家的变故讲起，郭靖在蒙古与南宋之间作出选择",
     "core_tension": "侠之大者为国为民",
     "poster_url": "/posters/medium/shediaoyingxiongzhuan.webp",
@@ -927,7 +1048,12 @@
     ],
     "story_period": "南宋·成吉思汗时期",
     "rating_source": "https://movie.douban.com/subject/2245704/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "南宋",
+      "金",
+      "蒙古"
+    ]
   },
   {
     "id": "dasongtixingguan",
@@ -940,7 +1066,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "southernSong",
-    "display_order": 110,
+    "display_order": 40,
     "historical_anchor": "以宋慈和《洗冤集录》为创作依据，讲述他检验尸伤、查办疑案的故事",
     "core_tension": "以法对抗权：真相如何穿透人情网",
     "poster_url": "/posters/medium/dasongtixingguan.webp",
@@ -957,7 +1083,10 @@
     ],
     "story_period": "南宋",
     "rating_source": "https://movie.douban.com/subject/2239292/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "南宋"
+    ]
   },
   {
     "id": "jingzhongyuefei",
@@ -970,7 +1099,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "southernSong",
-    "display_order": 90,
+    "display_order": 10,
     "main_period": "南宋初年，岳飞抗金",
     "historical_anchor": "金兵南下、徽宗禅位，岳飞从军抗金，至南宋绍兴年间蒙冤入狱",
     "core_tension": "忠义与冤屈：一代名将的悲壮命运",
@@ -990,7 +1119,12 @@
     ],
     "story_period": "北宋末至南宋初",
     "rating_source": "https://movie.douban.com/subject/6539421/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "北宋",
+      "南宋",
+      "金"
+    ]
   },
   {
     "id": "zhifouzhifou",
@@ -1022,7 +1156,10 @@
     ],
     "story_period": "北宋背景·半架空",
     "rating_source": "https://movie.douban.com/subject/26928226/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "北宋"
+    ]
   },
   {
     "id": "menghualu",
@@ -1053,7 +1190,10 @@
     ],
     "story_period": "北宋·约真宗年间",
     "rating_source": "https://movie.douban.com/subject/35231822/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "北宋"
+    ]
   },
   {
     "id": "yitiantulongji",
@@ -1084,7 +1224,10 @@
     ],
     "story_period": "元末",
     "rating_source": "https://movie.douban.com/subject/3901418/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "元"
+    ]
   },
   {
     "id": "chengjisihan",
@@ -1096,8 +1239,8 @@
     "release_year": 2004,
     "story_start_year": 1162,
     "story_end_year": 1227,
-    "dynasty_id": "mongol",
-    "display_order": 10,
+    "dynasty_id": "southernSong",
+    "display_order": 20,
     "main_period": "蒙古诸部统一与西征",
     "historical_anchor": "铁木真统一蒙古诸部、建立大蒙古国，随后西征并在征战中去世",
     "core_tension": "草原霸主的崛起与征服的代价",
@@ -1117,7 +1260,11 @@
       "https://bnuhh.bnu.edu.cn/lsyj/38432.html"
     ],
     "rating_source": "https://movie.douban.com/subject/2993072/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "蒙古诸部",
+      "大蒙古国"
+    ]
   },
   {
     "id": "xiaoaojianghu",
@@ -1151,7 +1298,8 @@
       "https://www.jclshk.org/LLM/LLM42/P65-84.pdf#page=1"
     ],
     "rating_source": "https://movie.douban.com/subject/2155290/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": []
   },
   {
     "id": "zhuyuanzhang",
@@ -1182,7 +1330,11 @@
     ],
     "story_period": "元末明初",
     "rating_source": "https://movie.douban.com/subject/3055467/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "元",
+      "明"
+    ]
   },
   {
     "id": "damingwangchao1566",
@@ -1212,7 +1364,10 @@
       "https://discovery.cctv.com/20070117/103750.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/2210001/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "明"
+    ]
   },
   {
     "id": "damingfenghua",
@@ -1246,7 +1401,10 @@
     ],
     "story_period": "明·靖难之役至英宗复辟后",
     "rating_source": "https://movie.douban.com/subject/27094895/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "明"
+    ]
   },
   {
     "id": "shanheyueming",
@@ -1279,7 +1437,10 @@
     ],
     "story_period": "明·洪武至永乐",
     "rating_source": "https://movie.douban.com/subject/30122636/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "明"
+    ]
   },
   {
     "id": "xishuoqianlong",
@@ -1310,7 +1471,10 @@
     ],
     "story_period": "清·乾隆朝",
     "rating_source": "https://movie.douban.com/subject/2154868/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "zaixiangliuluoguo",
@@ -1342,7 +1506,10 @@
     ],
     "story_period": "清·乾隆至嘉庆四年",
     "rating_source": "https://movie.douban.com/subject/2239286/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "huanzhugegeI",
@@ -1373,7 +1540,10 @@
     ],
     "story_period": "清·乾隆朝",
     "rating_source": "https://movie.douban.com/subject/1786739/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "yongzhengwangchao",
@@ -1405,7 +1575,10 @@
       "https://www.tvmao.com/drama/UyxqWg%3D%3D/episode/14-44"
     ],
     "rating_source": "https://movie.douban.com/subject/1830575/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "kangxiweifusifangji",
@@ -1436,7 +1609,10 @@
     ],
     "story_period": "清·康熙朝",
     "rating_source": "https://movie.douban.com/subject/2252736/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "kangxiwangchao",
@@ -1449,7 +1625,7 @@
     "story_start_year": 1661,
     "story_end_year": 1722,
     "dynasty_id": "qing",
-    "display_order": 50,
+    "display_order": 20,
     "main_period": "康熙朝",
     "historical_anchor": "从顺治末年玄烨登基讲起，历经擒鳌拜、平三藩等大事",
     "core_tension": "少年天子在内忧外患中完成帝国整合",
@@ -1470,7 +1646,10 @@
       "https://tv.cctv.com/2014/09/01/VIDE1409583605097601.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/1830590/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "dazhaimeng",
@@ -1503,7 +1682,11 @@
       "https://thetvdb.com/series/the-grand-mansion-gate/allseasons/official"
     ],
     "rating_source": "https://movie.douban.com/subject/2181930/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清",
+      "中华民国"
+    ]
   },
   {
     "id": "tiechitongyajixiaolan",
@@ -1533,7 +1716,10 @@
     ],
     "story_period": "清·乾隆朝",
     "rating_source": "https://movie.douban.com/subject/2248757/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "zouxianggonghe",
@@ -1560,7 +1746,11 @@
       "https://www.cctv.com/teleplay/special/zxgh/20030408/100571.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/1441794/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清",
+      "中华民国"
+    ]
   },
   {
     "id": "cangqiongzhimao",
@@ -1591,7 +1781,10 @@
     ],
     "story_period": "晚清·戊戌变法前后",
     "rating_source": "https://movie.douban.com/subject/4226460/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "zhenhuanzhuan",
@@ -1624,7 +1817,10 @@
       "https://www.dpm.org.cn/court/lineage/226263.html"
     ],
     "rating_source": "https://movie.douban.com/subject/4922787/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "bubujingxin",
@@ -1658,7 +1854,10 @@
     ],
     "story_period": "清·康熙至雍正年间",
     "rating_source": "https://movie.douban.com/subject/5384548/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "yuchenglong",
@@ -1671,7 +1870,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
-    "display_order": 30,
+    "display_order": 40,
     "main_period": "康熙年间",
     "historical_anchor": "清初圈地风波牵动于家，于成龙步入仕途后整饬吏治",
     "core_tension": "一代廉吏在浊世中的坚守",
@@ -1690,7 +1889,10 @@
     ],
     "story_period": "清·顺治至康熙",
     "rating_source": "https://movie.douban.com/subject/26745143/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "nanianhuakaiyuezhenguan",
@@ -1722,7 +1924,10 @@
     ],
     "story_period": "清末·光绪年间",
     "rating_source": "https://movie.douban.com/subject/26801052/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "ruyizhuan",
@@ -1756,7 +1961,10 @@
     ],
     "story_period": "清·雍正至嘉庆四年",
     "rating_source": "https://movie.douban.com/subject/25812730/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "yanxigonglue",
@@ -1788,7 +1996,10 @@
     ],
     "rating_source": "https://movie.douban.com/subject/26999852/",
     "rating_date": "2026-12-17",
-    "story_period": "清·乾隆年间"
+    "story_period": "清·乾隆年间",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "tianxiachanghe",
@@ -1801,8 +2012,8 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
-    "display_order": 40,
-    "main_period": "康熙年间治河",
+    "display_order": 50,
+    "main_period": "康熙十五年（1676年）水患后的治河工程",
     "historical_anchor": "黄河大水后靳辅与陈潢合力治河，康熙后来将陈潢的治河著述交给于振甲",
     "core_tension": "治水理想与官场现实的博弈",
     "poster_url": "/posters/medium/tianxiachanghe.webp",
@@ -1821,7 +2032,10 @@
     ],
     "story_period": "清·康熙年间",
     "rating_source": "https://movie.douban.com/subject/35517425/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "changzheng",
@@ -1852,7 +2066,10 @@
       "https://tv.cctv.com/2013/06/23/VIDEGbHumGKBdmgVDGclR00X130623.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/2156727/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "daranfang",
@@ -1885,7 +2102,11 @@
     ],
     "story_period": "清末至民国",
     "rating_source": "https://movie.douban.com/subject/2248529/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清",
+      "中华民国"
+    ]
   },
   {
     "id": "liangjian",
@@ -1918,7 +2139,11 @@
       "https://tv.cctv.com/v/v4/VIDERHJIsap7NLOUXDfjhItC130830.html"
     ],
     "rating_source": "https://movie.douban.com/subject/2254648/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国",
+      "中华人民共和国"
+    ]
   },
   {
     "id": "qiatongxueshaonian",
@@ -1949,7 +2174,10 @@
       "https://cctvenchiridion.cctv.com/special/C19140/20070811/101425.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/2148367/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "chuangguandong",
@@ -1987,7 +2215,11 @@
       "https://dianshiju.cctv.com/2012/10/16/VIDE1355934550037996.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/2373267/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "清",
+      "中华民国"
+    ]
   },
   {
     "id": "renjianzhdaoshicangshang",
@@ -2018,7 +2250,10 @@
       "https://www.tvmao.com/drama/bFRVNA%3D%3D/episode/16-50"
     ],
     "rating_source": "https://movie.douban.com/subject/3153641/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "qianfu",
@@ -2052,7 +2287,10 @@
       "https://thetvdb.com/series/lurk/episodes/990341"
     ],
     "rating_source": "https://movie.douban.com/subject/3314870/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "hongse",
@@ -2084,7 +2322,10 @@
     ],
     "story_period": "民国·淞沪会战后至太平洋战争初期",
     "rating_source": "https://movie.douban.com/subject/25966028/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "beipingwuzhanshi",
@@ -2115,7 +2356,10 @@
       "https://ent.sina.com.cn/v/m/2014-10-23/17014229231.shtml?from=wap"
     ],
     "rating_source": "https://movie.douban.com/subject/24695611/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "weizhuangzhe",
@@ -2142,11 +2386,16 @@
     ],
     "time_basis": "unknown",
     "sources": [
-      "https://www.iqiyi.com/a_19rrhb96l5.html"
+      "https://www.iqiyi.com/a_19rrhb96l5.html",
+      "https://dianshiju.cctv.com/2016/09/14/ARTIUd7IawDSbMTmfEmM7vBF160914.shtml"
     ],
     "story_period": "抗战时期",
     "rating_source": "https://movie.douban.com/subject/25994712/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ],
+    "main_period": "汪伪政权成立前后的上海"
   },
   {
     "id": "shaoshuai",
@@ -2180,7 +2429,10 @@
     ],
     "story_period": "民国·张学良少年时期至西安事变",
     "rating_source": "https://movie.douban.com/subject/25986654/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "juexingniandai",
@@ -2210,7 +2462,10 @@
       "https://tv.cctv.com/2021/02/02/VIDAJNNHiuXByYkLTOs0zo2k210202.shtml"
     ],
     "rating_source": "https://movie.douban.com/subject/30228394/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "zhanchangsha",
@@ -2243,7 +2498,10 @@
     ],
     "story_period": "民国·文夕大火至抗战胜利",
     "rating_source": "https://movie.douban.com/subject/20258941/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "xunqinji",
@@ -2255,8 +2513,8 @@
     "release_year": 2001,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 140,
+    "dynasty_id": "warringStates",
+    "display_order": 90,
     "main_period": "战国末年，赵秦两国的王位之争",
     "historical_anchor": "项少龙在战国末年卷入秦国王位之争，嬴政后来下令抹去他的事迹",
     "core_tension": "现代人闯入战国末局并试图改写宿命",
@@ -2277,7 +2535,11 @@
     ],
     "story_period": "战国末年至秦朝",
     "rating_source": "https://movie.douban.com/subject/2983389/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "秦",
+      "赵"
+    ]
   },
   {
     "id": "taipingnian",
@@ -2314,10 +2576,16 @@
       "https://tv.cctv.com/2026/02/02/VIDEXlZtL2Ss4jUKz8ZhWVUx260202.shtml",
       "https://www.mgtv.com/h/701156.html",
       "https://app7.rthk.hk/special/chinaseries830/swordsintoplowshares/epinfo.php",
-      "https://www.news.cn/ent/20260128/5763c0769d044538bbbe2ae3ba32b00c/c.html"
+      "https://www.news.cn/ent/20260128/5763c0769d044538bbbe2ae3ba32b00c/c.html",
+      "https://www.rthk.hk/tv/dtt31/programme/swordsintoplowshares/episode/1113428"
     ],
     "rating_source": "https://movie.douban.com/subject/36317421/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "吴越",
+      "后周",
+      "北宋"
+    ]
   },
   {
     "id": "lvbuweichuanqi",
@@ -2329,8 +2597,8 @@
     "release_year": 2001,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 130,
+    "dynasty_id": "warringStates",
+    "display_order": 80,
     "main_period": "战国末年，秦国王位之争",
     "historical_anchor": "吕不韦在邯郸结识秦国质子异人，参与秦国王位之争",
     "core_tension": "商贾入局后在权力与血脉间的豪赌",
@@ -2349,7 +2617,11 @@
     ],
     "story_period": "战国末年·秦王政时期",
     "rating_source": "https://movie.douban.com/subject/3018524/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "秦",
+      "赵"
+    ]
   },
   {
     "id": "wulinwaizhuan",
@@ -2379,7 +2651,10 @@
     ],
     "story_period": "明·约万历年间",
     "rating_source": "https://movie.douban.com/subject/3882715/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "明"
+    ]
   },
   {
     "id": "tangchaoguishilu",
@@ -2410,7 +2685,10 @@
       "https://fun.youth.cn/gnzx/202512/t20251229_16435649.htm"
     ],
     "rating_source": "https://movie.douban.com/subject/35235151/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "fanchengzhixia",
@@ -2441,7 +2719,10 @@
       "https://www.xinhuanet.com/ent/20231020/ee997862de6f4979bf002a4592863456/c.html"
     ],
     "rating_source": "https://movie.douban.com/subject/35725842/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "明"
+    ]
   },
   {
     "id": "woxinchangdan",
@@ -2453,7 +2734,7 @@
     "release_year": 2007,
     "story_start_year": -496,
     "story_end_year": -473,
-    "dynasty_id": "springAndAutumnWarringStates",
+    "dynasty_id": "springAndAutumn",
     "display_order": 30,
     "historical_anchor": "从越王勾践即位、吴越交战到越军攻入吴都",
     "core_tension": "亡国之辱与复仇大业之间的人性消磨",
@@ -2472,7 +2753,11 @@
       "https://www.nopss.gov.cn/n1/2022/0214/c219544-32351521.html"
     ],
     "rating_source": "https://movie.douban.com/subject/2252766/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "吴",
+      "越"
+    ]
   },
   {
     "id": "yuewanggoujian",
@@ -2484,7 +2769,7 @@
     "release_year": 2006,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
+    "dynasty_id": "springAndAutumn",
     "display_order": 40,
     "historical_anchor": "吴越交战，勾践败后忍辱谋求复国",
     "core_tension": "君王意志与国运重建在漫长忍辱中较量",
@@ -2503,7 +2788,11 @@
     ],
     "story_period": "春秋末年",
     "rating_source": "https://movie.douban.com/subject/3012780/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "吴",
+      "越"
+    ]
   },
   {
     "id": "zhengbachuanqi",
@@ -2515,7 +2804,7 @@
     "release_year": 2006,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
+    "dynasty_id": "springAndAutumn",
     "display_order": 50,
     "historical_anchor": "越国战败后范蠡随勾践入吴，谋划复国",
     "core_tension": "霸业野心与家国责任在乱世里反复撕裂",
@@ -2534,7 +2823,11 @@
     ],
     "story_period": "春秋末年",
     "rating_source": "https://movie.douban.com/subject/3113473/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "吴",
+      "越"
+    ]
   },
   {
     "id": "sunzibingfayusanshiliuji",
@@ -2546,8 +2839,8 @@
     "release_year": 2000,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 80,
+    "dynasty_id": "warringStates",
+    "display_order": 30,
     "historical_anchor": "孙膑与庞涓斗智，马陵之战后孙膑辞别田忌",
     "core_tension": "战争谋略与政治伦理在实战中的冲突",
     "poster_url": "/posters/medium/sunzibingfayusanshiliuji.webp",
@@ -2560,7 +2853,11 @@
     ],
     "story_period": "战国·马陵之战前后",
     "rating_source": "https://movie.douban.com/subject/3145159/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "齐",
+      "魏"
+    ]
   },
   {
     "id": "hufuchuanqi",
@@ -2572,8 +2869,8 @@
     "release_year": 2012,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "springAndAutumnWarringStates",
-    "display_order": 120,
+    "dynasty_id": "warringStates",
+    "display_order": 70,
     "historical_anchor": "以战国四公子为背景，讲述信陵君与如姬窃符救赵的故事",
     "core_tension": "家国大义与儿女情长在虎符之争中并行",
     "poster_url": "/posters/medium/hufuchuanqi.webp",
@@ -2587,11 +2884,18 @@
     "time_basis": "unknown",
     "sources": [
       "https://ent.sina.com.cn/v/2012-12-14/10393811600.shtml",
-      "https://www.tvmao.com/drama/KiIzaCc%3D/episode/9-30"
+      "https://www.tvmao.com/drama/KiIzaCc%3D/episode/9-30",
+      "https://deanchen.me/jiangshan-map/?year=-257"
     ],
     "story_period": "战国·信陵君时期",
     "rating_source": "https://movie.douban.com/subject/5948592/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "魏",
+      "赵",
+      "秦"
+    ],
+    "main_period": "前257年，信陵君窃符救赵"
   },
   {
     "id": "hanliubang",
@@ -2603,7 +2907,7 @@
     "release_year": 1998,
     "story_start_year": null,
     "story_end_year": null,
-    "dynasty_id": "chuHan",
+    "dynasty_id": "qin",
     "display_order": 20,
     "main_period": "刘邦起兵与楚汉相争",
     "historical_anchor": "刘邦起兵反秦，与项羽争夺天下，建立西汉",
@@ -2623,7 +2927,12 @@
     ],
     "story_period": "秦末至西汉初",
     "rating_source": "https://movie.douban.com/subject/3757267/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "秦",
+      "西楚",
+      "汉"
+    ]
   },
   {
     "id": "dafengge",
@@ -2655,7 +2964,10 @@
     ],
     "story_period": "西汉初年",
     "rating_source": "https://movie.douban.com/subject/7058611/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "西汉"
+    ]
   },
   {
     "id": "suitangyanyi",
@@ -2689,7 +3001,11 @@
     ],
     "story_period": "隋末至唐初",
     "rating_source": "https://movie.douban.com/subject/7062604/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "隋",
+      "唐"
+    ]
   },
   {
     "id": "daminggongci",
@@ -2723,7 +3039,11 @@
     ],
     "story_period": "唐高宗至唐玄宗初年",
     "rating_source": "https://movie.douban.com/subject/2154859/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "唐",
+      "武周"
+    ]
   },
   {
     "id": "wumeiniangchuanqi",
@@ -2757,7 +3077,11 @@
     ],
     "story_period": "唐贞观年间至神龙元年",
     "rating_source": "https://movie.douban.com/subject/6984046/",
-    "rating_date": "2026-12-17"
+    "rating_date": "2026-12-17",
+    "polities": [
+      "唐",
+      "武周"
+    ]
   },
   {
     "id": "shendiaoxialv1995",
@@ -2770,7 +3094,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "southernSong",
-    "display_order": 120,
+    "display_order": 50,
     "historical_anchor": "蒙古攻宋，郭靖与黄蓉镇守襄阳",
     "core_tension": "杨过与小龙女的师徒之恋遭遇礼教阻力，襄阳又面临战事",
     "poster_url": "/posters/medium/shendiaoxialv1995.webp",
@@ -2790,7 +3114,11 @@
     "story_period": "南宋末年",
     "rating_source": "https://movie.douban.com/subject/1863947/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://img.tvb.com/mytvs/poster/1133/113258_v1_o.jpg"
+    "poster_source": "https://img.tvb.com/mytvs/poster/1133/113258_v1_o.jpg",
+    "polities": [
+      "南宋",
+      "蒙古"
+    ]
   },
   {
     "id": "qingshenshenyumengmeng",
@@ -2825,7 +3153,10 @@
     "story_period": "民国·七七事变前后至抗战胜利",
     "rating_source": "https://movie.douban.com/subject/1786742/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/vM52TSVNV3GV7Z6iKp8j97ILuPA.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/vM52TSVNV3GV7Z6iKp8j97ILuPA.jpg",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "xiaozhuangmishi",
@@ -2857,7 +3188,11 @@
     "story_period": "明末至清初",
     "rating_source": "https://movie.douban.com/subject/2157146/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://bkimg.cdn.bcebos.com/pic/4610b912c8fcc3cec3fdfde52212c188d43f86948a94"
+    "poster_source": "https://bkimg.cdn.bcebos.com/pic/4610b912c8fcc3cec3fdfde52212c188d43f86948a94",
+    "polities": [
+      "后金",
+      "清"
+    ]
   },
   {
     "id": "tianxialiangcang",
@@ -2889,7 +3224,10 @@
     "story_period": "清·乾隆朝",
     "rating_source": "https://movie.douban.com/subject/2148681/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://m.media-amazon.com/images/M/MV5BY2ViNDQyYWItNzBjZS00NTUxLTk5ZTAtMjY2YTMyZTdhMDRmXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+    "poster_source": "https://m.media-amazon.com/images/M/MV5BY2ViNDQyYWItNzBjZS00NTUxLTk5ZTAtMjY2YTMyZTdhMDRmXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "jinfenshijia",
@@ -2921,7 +3259,10 @@
     "story_period": "民国·北洋时期",
     "rating_source": "https://movie.douban.com/subject/2157130/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/83xeFuMDmtksLYiFBJdacASaZlm.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/83xeFuMDmtksLYiFBJdacASaZlm.jpg",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "jinzhiyunie",
@@ -2953,7 +3294,10 @@
     "story_period": "清·嘉庆年间",
     "rating_source": "https://movie.douban.com/subject/1878360/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/w500/9zzD8jGmi9dXI4Y3GAGG1BkpPq7.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/w500/9zzD8jGmi9dXI4Y3GAGG1BkpPq7.jpg",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "qiaojiadayuan",
@@ -2987,7 +3331,10 @@
     "story_period": "清·咸丰初年至晚清",
     "rating_source": "https://movie.douban.com/subject/2382364/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://m.media-amazon.com/images/M/MV5BYWVmN2MzNDktNWM0Ny00ODIzLWIzZGMtNDVkZDA3NzY2OGE2XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+    "poster_source": "https://m.media-amazon.com/images/M/MV5BYWVmN2MzNDktNWM0Ny00ODIzLWIzZGMtNDVkZDA3NzY2OGE2XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "wodetuanzhangwodetuan",
@@ -3015,12 +3362,17 @@
     "sources": [
       "https://ent.sina.com.cn/v/m/2009-03-06/10192404661.shtml",
       "https://tv.sohu.com/s2009/tuanzhang/",
-      "https://k.sina.cn/article_5724000880_v1552d527001900n2zq.html"
+      "https://k.sina.cn/article_5724000880_v1552d527001900n2zq.html",
+      "https://yule.sohu.com/20080403/n256089603.shtml"
     ],
     "story_period": "抗日战争时期",
     "rating_source": "https://movie.douban.com/subject/2997325/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/F0ul1CM77L6NurBl9oDZxc93OY.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/F0ul1CM77L6NurBl9oDZxc93OY.jpg",
+    "polities": [
+      "中华民国"
+    ],
+    "main_period": "1942年的滇缅战场"
   },
   {
     "id": "luzhenchuanqi",
@@ -3052,7 +3404,10 @@
     "story_period": "南北朝·北齐",
     "rating_source": "https://movie.douban.com/subject/10484007/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/8E4s9Zog4OV2aPXYmAd7KLgGX9B.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/8E4s9Zog4OV2aPXYmAd7KLgGX9B.jpg",
+    "polities": [
+      "北齐"
+    ]
   },
   {
     "id": "nyuyimingfeizhuan",
@@ -3086,7 +3441,10 @@
     "story_period": "明·英宗、代宗至宪宗即位前后",
     "rating_source": "https://movie.douban.com/subject/25817053/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/f7BB4bHpJWlLVOWlCuK9dOiMmLY.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/f7BB4bHpJWlLVOWlCuK9dOiMmLY.jpg",
+    "polities": [
+      "明"
+    ]
   },
   {
     "id": "jinyizhixia",
@@ -3119,7 +3477,10 @@
     "story_period": "明·嘉靖年间",
     "rating_source": "https://movie.douban.com/subject/27107123/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://pimg.1px.tw/dalkichigo/1691699945-1209647611-g.jpg"
+    "poster_source": "https://pimg.1px.tw/dalkichigo/1691699945-1209647611-g.jpg",
+    "polities": [
+      "明"
+    ]
   },
   {
     "id": "qingpingle",
@@ -3132,7 +3493,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "northernSong",
-    "display_order": 40,
+    "display_order": 20,
     "main_period": "仁宗朝",
     "historical_anchor": "仁宗朝的朝政、礼法与宫廷生活",
     "core_tension": "赵祯身为天子，能否为女儿的婚事违背礼法",
@@ -3153,7 +3514,10 @@
     "story_period": "北宋·仁宗时期及其去世之际",
     "rating_source": "https://movie.douban.com/subject/26759908/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/w500/uhBL1TgEXNJsfLHiFYiKLpzChIn.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/w500/uhBL1TgEXNJsfLHiFYiKLpzChIn.jpg",
+    "polities": [
+      "北宋"
+    ]
   },
   {
     "id": "fengqiluoyang",
@@ -3186,7 +3550,10 @@
     "story_period": "武周时期",
     "rating_source": "https://movie.douban.com/subject/33442334/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://wenhui.whb.cn/u/cms/www/202112/20200124wfo5.jpg"
+    "poster_source": "https://wenhui.whb.cn/u/cms/www/202112/20200124wfo5.jpg",
+    "polities": [
+      "武周"
+    ]
   },
   {
     "id": "tangchaoguishiluzhixixing",
@@ -3218,7 +3585,10 @@
     ],
     "rating_source": "https://movie.douban.com/subject/36188849/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://artworks.thetvdb.com/banners/v4/series/425367/posters/66ff004ac6a87.jpg"
+    "poster_source": "https://artworks.thetvdb.com/banners/v4/series/425367/posters/66ff004ac6a87.jpg",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "qingmingshanghetumima",
@@ -3245,12 +3615,16 @@
     "time_basis": "unknown",
     "sources": [
       "https://www.news.cn/ent/20250116/2e76939d5a1844ecbb26c45218baaa45/c.html",
-      "https://tv.sohu.com/item/MTM0NTcwMw%3D%3D.html"
+      "https://tv.sohu.com/item/MTM0NTcwMw%3D%3D.html",
+      "https://m.bjnews.com.cn/detail/1706584183169115.html"
     ],
-    "story_period": "北宋",
+    "story_period": "北宋·宣和年间",
     "rating_source": "https://movie.douban.com/subject/26758243/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://k.sinaimg.cn/n/sinakd20241017s/600/w1080h1920/20241017/28fe-244d81c0ef599c8a55f4ce0a8fd5a133.jpg/w700d1q75cms.jpg"
+    "poster_source": "https://k.sinaimg.cn/n/sinakd20241017s/600/w1080h1920/20241017/28fe-244d81c0ef599c8a55f4ce0a8fd5a133.jpg/w700d1q75cms.jpg",
+    "polities": [
+      "北宋"
+    ]
   },
   {
     "id": "guosefanghua",
@@ -3282,7 +3656,10 @@
     "story_period": "唐代",
     "rating_source": "https://movie.douban.com/subject/36126283/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/wyw724k7qTsVagK0M7gu1VFksq.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/wyw724k7qTsVagK0M7gu1VFksq.jpg",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "changandelizhi",
@@ -3315,7 +3692,10 @@
     "story_period": "唐·天宝年间",
     "rating_source": "https://movie.douban.com/subject/35651341/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://imgpai.thepaper.cn/pph/newpai/image/20250612/0f7c616f-86c6-4967-8b51-932b3751e9b7.jpg"
+    "poster_source": "https://imgpai.thepaper.cn/pph/newpai/image/20250612/0f7c616f-86c6-4967-8b51-932b3751e9b7.jpg",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "tangchaoguishiluzhichangan",
@@ -3347,7 +3727,10 @@
     ],
     "rating_source": "https://movie.douban.com/subject/36318037/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/2u3P6GalX67Hc1HYj1In1pxvI3K.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/2u3P6GalX67Hc1HYj1In1pxvI3K.jpg",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "dashengyiren",
@@ -3374,12 +3757,17 @@
     "time_basis": "unknown",
     "sources": [
       "https://www.iqiyi.com/a_14nwgc8fiq1.html",
-      "https://1118.cctv.cn/2025/12/19/ARTI6sWjjTU8bTawZWjwFVgD251219.shtml"
+      "https://1118.cctv.cn/2025/12/19/ARTI6sWjjTU8bTawZWjwFVgD251219.shtml",
+      "https://news.bjd.com.cn/2025/12/04/11443976.shtml"
     ],
     "story_period": "晚清",
     "rating_source": "https://movie.douban.com/subject/35496393/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://p0.qhimg.com/t11fd4c3301425cc9c1df6ba726.jpg?size=640x961"
+    "poster_source": "https://p0.qhimg.com/t11fd4c3301425cc9c1df6ba726.jpg?size=640x961",
+    "polities": [
+      "清"
+    ],
+    "main_period": "咸丰年间的商帮兴衰"
   },
   {
     "id": "tanggongqianzhiqingwufengming",
@@ -3412,7 +3800,10 @@
     "story_period": "盛唐",
     "rating_source": "https://movie.douban.com/subject/36415590/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/gcVAHWtwC64Uxu4MukbiSNb1qde.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/gcVAHWtwC64Uxu4MukbiSNb1qde.jpg",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "ludingji1998",
@@ -3425,7 +3816,7 @@
     "story_start_year": null,
     "story_end_year": null,
     "dynasty_id": "qing",
-    "display_order": 20,
+    "display_order": 30,
     "historical_anchor": "韦小宝入宫结识少年康熙，又拜天地会总舵主陈近南为师",
     "core_tension": "康熙要他剿灭天地会，韦小宝如何保全朋友与师门",
     "poster_url": "/posters/medium/ludingji1998.webp",
@@ -3446,7 +3837,10 @@
     "story_period": "清·康熙年间",
     "rating_source": "https://movie.douban.com/subject/1863923/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://images.justwatch.com/poster/321318901/s718/the-duke-of-mount-deer.jpg"
+    "poster_source": "https://images.justwatch.com/poster/321318901/s718/the-duke-of-mount-deer.jpg",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "zhenguanchangge",
@@ -3481,7 +3875,10 @@
     ],
     "rating_source": "https://movie.douban.com/subject/2155226/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image2.sina.com.cn/ent/d/w/2006-11-12/U92P28T52D577F872DT20061112185957.jpg"
+    "poster_source": "https://image2.sina.com.cn/ent/d/w/2006-11-12/U92P28T52D577F872DT20061112185957.jpg",
+    "polities": [
+      "唐"
+    ]
   },
   {
     "id": "xinshanghaitan",
@@ -3513,7 +3910,10 @@
     "story_period": "民国·1930年代",
     "rating_source": "https://movie.douban.com/subject/2210238/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://images.plex.tv/photo?scale=1&size=large-1920&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F5prbSx5KOpB2r7CJ3B01MhPNN9d.jpg"
+    "poster_source": "https://images.plex.tv/photo?scale=1&size=large-1920&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2F5prbSx5KOpB2r7CJ3B01MhPNN9d.jpg",
+    "polities": [
+      "中华民国"
+    ]
   },
   {
     "id": "gongsuoxinyu",
@@ -3547,7 +3947,10 @@
     "story_period": "清·康熙末年至雍正年间",
     "rating_source": "https://movie.douban.com/subject/4917905/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://img-tv.chinesemov.com/tv/images/2011/palace-2011-2.jpg"
+    "poster_source": "https://img-tv.chinesemov.com/tv/images/2011/palace-2011-2.jpg",
+    "polities": [
+      "清"
+    ]
   },
   {
     "id": "jinxiuweiyang",
@@ -3580,7 +3983,11 @@
     "story_period": "南北朝·北魏",
     "rating_source": "https://movie.douban.com/subject/26344999/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/6RgmEz2SshYu35jGrw73eRd3WSu.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/6RgmEz2SshYu35jGrw73eRd3WSu.jpg",
+    "polities": [
+      "北魏",
+      "北凉"
+    ]
   },
   {
     "id": "chuqiaozhuan",
@@ -3613,7 +4020,10 @@
     "story_period": "南北朝·西魏背景",
     "rating_source": "https://movie.douban.com/subject/26363186/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://image.tmdb.org/t/p/original/oiqZqahkzk7a12MRilk59htcLBt.jpg"
+    "poster_source": "https://image.tmdb.org/t/p/original/oiqZqahkzk7a12MRilk59htcLBt.jpg",
+    "polities": [
+      "西魏"
+    ]
   },
   {
     "id": "changgexing",
@@ -3649,6 +4059,9 @@
     "story_period": "唐·武德末年至贞观年间",
     "rating_source": "https://movie.douban.com/subject/26926445/",
     "rating_date": "2026-12-17",
-    "poster_source": "https://hips.hearstapps.com/hmg-prod/images/7-1626340157.png"
+    "poster_source": "https://hips.hearstapps.com/hmg-prod/images/7-1626340157.png",
+    "polities": [
+      "唐"
+    ]
   }
 ]

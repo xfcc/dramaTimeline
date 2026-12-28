@@ -7,20 +7,14 @@ export function years(start, end, basis, period = "") {
 
 // Input is validated first. An editorial choice places each story in its main era, independently of its span.
 export function buildIndex(dynasties, dramas) {
-  const nodes = new Map(dynasties.map(d => [d.id, d]));
-  const groups = new Map(dynasties.filter(d => !d.parent_id && d.start_year !== null)
+  const groups = new Map(dynasties.filter(d => d.start_year !== null)
     .sort((a,b) => a.display_order - b.display_order)
     .map(d => [d.id, { dynasty: d, dramas: [] }]));
-  const roots = new Map();
-  function root(d) {
-    if (!roots.has(d.id)) roots.set(d.id, d.parent_id ? root(nodes.get(d.parent_id)) : d.id);
-    return roots.get(d.id);
-  }
-  const periods = [...groups.values()].map(row => row.dynasty).filter(d => d.start_year != null);
+  const periods = [...groups.values()].map(row => row.dynasty);
   for (const drama of dramas) {
-    const mainEra = nodes.get(drama.dynasty_id);
-    const group = groups.get(root(mainEra));
-    if (!group || mainEra.start_year === null) continue;
+    const group = groups.get(drama.dynasty_id);
+    if (!group) continue;
+    const mainEra = group.dynasty;
     const entry = { ...drama };
     delete entry.poster_source; // The browser only needs the local poster paths.
     group.dramas.push({

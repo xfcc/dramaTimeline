@@ -14,8 +14,9 @@ test("reports malformed records and broken dynasty references", () => {
   assert.match(validateContent(dynasties, [{ ...dramas[0], episode_count: "40" }]), /episode_count/);
   assert.match(validateContent(dynasties, [{ ...dramas[0], dynasty_id: "unknown" }]), /unknown/);
   assert.match(validateContent(dynasties, [dramas[0], dramas[0]]), /重复/);
-  assert.match(validateContent([{ ...dynasties[0], parent_id: "unknown" }], dramas), /unknown/);
-  assert.match(validateContent([{ ...dynasties[0], parent_id: dynasties[0].id }], dramas), /循环/);
+  assert.match(validateContent(dynasties, [{ ...dramas[0], polities: [] }]), /缺少相关政权/);
+  assert.match(validateContent(dynasties, [{ ...dramas[0], polities: ["秦", "秦"] }]), /重复/);
+  assert.match(validateContent([dynasties[0], dynasties[2]], dramas), /分界/);
 });
 
 import { buildIndex, years } from "../shared/timeline.mjs";
@@ -35,9 +36,7 @@ test("each published drama appears once in its main era, ordered by narrative fo
   assert.deepEqual(rows.flatMap(r => r.dramas.map(d => d.id)).sort(), dramas.filter(d => d.dynasty_id !== "unassigned").map(d => d.id).sort());
   for (const row of rows) {
     for (const d of row.dramas) {
-      let node = dynasties.find(n => n.id === d.dynasty_id);
-      while (node.parent_id) node = dynasties.find(n => n.id === node.parent_id);
-      assert.equal(row.dynasty.id, node.id);
+      assert.equal(row.dynasty.id, d.dynasty_id);
     }
     const ranks = row.dramas.map(d => d.display_order);
     assert.deepEqual(ranks, [...ranks].sort((a,b) => a-b));
@@ -64,10 +63,10 @@ test("main era must intersect a dated story, but can exclude both endpoints", ()
 test("cross-era narratives keep their full dates independently of their main setting", () => {
   const entries = buildIndex(dynasties, dramas).flatMap(row => row.dramas);
   for (const [title, era, end] of [
-    ["大秦赋", "春秋战国", -221], ["寻秦记", "春秋战国", null],
-    ["楚汉传奇", "楚汉之争", null], ["汉刘邦", "楚汉之争", null],
+    ["大秦赋", "战国", -221], ["寻秦记", "战国", null],
+    ["楚汉传奇", "秦与楚汉之争", null], ["汉刘邦", "秦与楚汉之争", null],
     ["三国演义", "三国", 280], ["新三国", "三国", 251],
-    ["大军师司马懿之军师联盟", "东汉", null], ["大军师司马懿之虎啸龙吟", "曹魏", null],
+    ["大军师司马懿之军师联盟", "东汉", null], ["大军师司马懿之虎啸龙吟", "三国", null],
     ["隋唐英雄传", "隋", null], ["隋唐演义", "隋", null],
     ["太平年", "五代十国", 978], ["步步惊心", "清", null],
     ["延禧攻略", "清", null], ["走向共和", "清", 1917],
@@ -141,4 +140,21 @@ test("rejects values that cannot be indexed and misleading dates or sources", ()
     { platforms: [{ ...dramas[0].platforms[0], checked_at: "2099-01-01" }] },
     { platforms: [{ name: "腾讯视频", checked_at: "2022-01-01", url: "https://v.qq.com/search" }] }])
     assert.ok(validateContent(dynasties, [{ ...d, ...patch }]));
+});
+
+test("periods follow the atlas while polities can coexist and span periods", () => {
+  const rows = buildIndex(dynasties, [...dramas].reverse());
+  assert.deepEqual(rows.map(r => r.dynasty.start_year),
+    [-770, -403, -221, -202, 25, 220, 280, 317, 420, 581, 618, 907, 960, 1127, 1279, 1368, 1644, 1912, 1949]);
+  const song = rows.find(r => r.dynasty.id === "southernSong").dramas;
+  const names = song.map(d => d.title);
+  assert.ok(names.indexOf("成吉思汗") >= 0);
+  assert.equal(names.indexOf("成吉思汗") + 1, names.indexOf("射雕英雄传"));
+  assert.ok(names.indexOf("射雕英雄传") < names.indexOf("神雕侠侣"));
+  const khan = song.find(d => d.title === "成吉思汗");
+  assert.deepEqual(khan.polities, ["蒙古诸部", "大蒙古国"]);
+  assert.deepEqual(khan.periods, ["南宋"]);
+  const wu = rows.flatMap(r => r.dramas).find(d => d.title === "太平年");
+  assert.deepEqual(wu.periods, ["五代十国", "北宋"]);
+  assert.ok(wu.polities.includes("吴越"));
 });

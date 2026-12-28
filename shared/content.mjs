@@ -17,7 +17,7 @@ export const dynastySchema = z
     start_year: year.nullable(),
     end_year: year.nullable(),
     display_order: z.number().int().min(0, "排序值不能为负数"),
-    parent_id: z.string().nullable(),
+    context: text.optional(),
     color: z.string().regex(/^var\(--dyn-[a-zA-Z0-9]+\)$/),
   })
   .refine(d => d.id !== "fictional", "不收录完全架空的作品")
@@ -80,6 +80,7 @@ export const dramaSchema = z
     story_start_year: year.nullable(),
     story_end_year: year.nullable(),
     dynasty_id: text,
+    polities: z.array(text).refine(names => new Set(names).size === names.length, "相关政权重复"),
     historical_anchor: text,
     core_tension: text,
     poster_url: z.string().regex(/^\/posters\/medium\/[A-Za-z0-9]+\.webp$/).nullable(),
@@ -128,16 +129,13 @@ export function validateContent(dynasties, dramas) {
     if (byId.has(dynasty.id)) return `dynasties.json：重复 ID ${dynasty.id}`;
     byId.set(dynasty.id, dynasty);
   }
-  for (const dynasty of dynResult.data) {
-    const visited = new Set();
-    let id = dynasty.id;
-    while (id !== null) {
-      if (visited.has(id)) return `dynasties.json：朝代 ${dynasty.id} 的父级关系存在循环`;
-      const node = byId.get(id);
-      if (!node) return `dynasties.json：朝代 ${dynasty.id} 的父级 ${id} 不存在`;
-      visited.add(id);
-      id = node.parent_id;
-    }
+  const timeline = dynResult.data.filter(d => d.start_year !== null)
+    .sort((a, b) => a.display_order - b.display_order);
+  for (let i = 1; i < timeline.length; i++) {
+    const prev = timeline[i - 1], next = timeline[i];
+    if (prev.display_order === next.display_order || prev.end_year === null ||
+        next.start_year < prev.end_year || next.start_year > prev.end_year + 1)
+      return `dynasties.json：请检查主时间轴的顺序与分界 ${prev.name}、${next.name}`;
   }
   const dramaIds = new Set();
   const subjects = new Map();
@@ -154,6 +152,7 @@ export function validateContent(dynasties, dramas) {
     }
     const era = byId.get(drama.dynasty_id);
     if (era.start_year == null) continue;
+    if (!drama.polities.length) return `dramas.json：剧集「${drama.title}」缺少相关政权`;
     if (drama.display_order == null) return `dramas.json：剧集「${drama.title}」缺少主线排序 display_order`;
     if (drama.story_start_year != null &&
         (drama.story_end_year < era.start_year ||

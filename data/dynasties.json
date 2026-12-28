@@ -1,65 +1,45 @@
 [
   {
-    "id": "springAndAutumnWarringStates",
-    "name": "春秋战国",
+    "id": "springAndAutumn",
+    "name": "春秋",
     "start_year": -770,
+    "end_year": -403,
+    "display_order": 10,
+    "color": "var(--dyn-warringStates)",
+    "context": "这里以前403年三家分晋为分界。"
+  },
+  {
+    "id": "warringStates",
+    "name": "战国",
+    "start_year": -403,
     "end_year": -221,
-    "display_order": 5,
-    "parent_id": null,
+    "display_order": 20,
     "color": "var(--dyn-warringStates)"
   },
   {
     "id": "qin",
-    "name": "秦",
+    "name": "秦与楚汉之争",
     "start_year": -221,
-    "end_year": -206,
-    "display_order": 10,
-    "parent_id": null,
-    "color": "var(--dyn-qin)"
-  },
-  {
-    "id": "chuHan",
-    "name": "楚汉之争",
-    "start_year": -206,
     "end_year": -202,
-    "display_order": 15,
-    "parent_id": null,
-    "color": "var(--dyn-chuHan)"
-  },
-  {
-    "id": "han",
-    "name": "两汉",
-    "start_year": -202,
-    "end_year": 220,
-    "display_order": 20,
-    "parent_id": null,
-    "color": "var(--dyn-han)"
+    "display_order": 30,
+    "color": "var(--dyn-qin)",
+    "context": "前206年秦亡，楚汉相争至前202年。"
   },
   {
     "id": "westernHan",
     "name": "西汉",
     "start_year": -202,
-    "end_year": 8,
-    "display_order": 21,
-    "parent_id": "han",
-    "color": "var(--dyn-han)"
-  },
-  {
-    "id": "xin",
-    "name": "新(王莽)",
-    "start_year": 8,
-    "end_year": 23,
-    "display_order": 22,
-    "parent_id": "han",
-    "color": "var(--dyn-xin)"
+    "end_year": 25,
+    "display_order": 40,
+    "color": "var(--dyn-han)",
+    "context": "后段包括新朝与更始政权。"
   },
   {
     "id": "easternHan",
     "name": "东汉",
     "start_year": 25,
     "end_year": 220,
-    "display_order": 23,
-    "parent_id": "han",
+    "display_order": 50,
     "color": "var(--dyn-han)"
   },
   {
@@ -67,53 +47,32 @@
     "name": "三国",
     "start_year": 220,
     "end_year": 280,
-    "display_order": 30,
-    "parent_id": null,
+    "display_order": 60,
     "color": "var(--dyn-threeKingdoms)"
   },
   {
-    "id": "wei",
-    "name": "曹魏",
-    "start_year": 220,
-    "end_year": 266,
-    "display_order": 31,
-    "parent_id": "threeKingdoms",
-    "color": "var(--dyn-wei)"
+    "id": "westernJin",
+    "name": "西晋",
+    "start_year": 280,
+    "end_year": 316,
+    "display_order": 70,
+    "color": "var(--dyn-jin)",
+    "context": "从280年西晋灭吴算起。"
   },
   {
-    "id": "shu",
-    "name": "蜀汉",
-    "start_year": 221,
-    "end_year": 263,
-    "display_order": 32,
-    "parent_id": "threeKingdoms",
-    "color": "var(--dyn-shu)"
-  },
-  {
-    "id": "wu",
-    "name": "东吴",
-    "start_year": 222,
-    "end_year": 280,
-    "display_order": 33,
-    "parent_id": "threeKingdoms",
-    "color": "var(--dyn-wu)"
-  },
-  {
-    "id": "jin",
-    "name": "两晋",
-    "start_year": 266,
+    "id": "easternJin",
+    "name": "东晋十六国",
+    "start_year": 317,
     "end_year": 420,
-    "display_order": 35,
-    "parent_id": null,
+    "display_order": 80,
     "color": "var(--dyn-jin)"
   },
   {
     "id": "northernAndSouthern",
     "name": "南北朝",
     "start_year": 420,
-    "end_year": 589,
-    "display_order": 37,
-    "parent_id": null,
+    "end_year": 581,
+    "display_order": 90,
     "color": "var(--dyn-northernAndSouthern)"
   },
   {
@@ -121,8 +80,7 @@
     "name": "隋",
     "start_year": 581,
     "end_year": 618,
-    "display_order": 38,
-    "parent_id": null,
+    "display_order": 100,
     "color": "var(--dyn-sui)"
   },
   {
@@ -130,107 +88,51 @@
     "name": "唐",
     "start_year": 618,
     "end_year": 907,
-    "display_order": 40,
-    "parent_id": null,
+    "display_order": 110,
     "color": "var(--dyn-tang)"
   },
   {
     "id": "fiveDynastiesTenKingdoms",
     "name": "五代十国",
     "start_year": 907,
-    "end_year": 979,
-    "display_order": 45,
-    "parent_id": null,
-    "color": "var(--dyn-fiveDynastiesTenKingdoms)"
-  },
-  {
-    "id": "songLiaoXiaJin",
-    "name": "宋辽夏金",
-    "start_year": 916,
-    "end_year": 1279,
-    "display_order": 47,
-    "parent_id": null,
-    "color": "var(--dyn-song)"
-  },
-  {
-    "id": "song",
-    "name": "两宋",
-    "start_year": 960,
-    "end_year": 1279,
-    "display_order": 50,
-    "parent_id": "songLiaoXiaJin",
-    "color": "var(--dyn-song)"
+    "end_year": 960,
+    "display_order": 120,
+    "color": "var(--dyn-fiveDynastiesTenKingdoms)",
+    "context": "960年北宋建立，吴越延续至978年。"
   },
   {
     "id": "northernSong",
     "name": "北宋",
     "start_year": 960,
     "end_year": 1127,
-    "display_order": 51,
-    "parent_id": "song",
-    "color": "var(--dyn-song)"
+    "display_order": 130,
+    "color": "var(--dyn-song)",
+    "context": "同期有辽、西夏、金、大理等政权。"
   },
   {
     "id": "southernSong",
     "name": "南宋",
     "start_year": 1127,
     "end_year": 1279,
-    "display_order": 52,
-    "parent_id": "song",
-    "color": "var(--dyn-song)"
-  },
-  {
-    "id": "liao",
-    "name": "辽",
-    "start_year": 916,
-    "end_year": 1125,
-    "display_order": 48,
-    "parent_id": "songLiaoXiaJin",
-    "color": "var(--dyn-liao)"
-  },
-  {
-    "id": "westernXia",
-    "name": "西夏",
-    "start_year": 1038,
-    "end_year": 1227,
-    "display_order": 49,
-    "parent_id": "songLiaoXiaJin",
-    "color": "var(--dyn-westernXia)"
-  },
-  {
-    "id": "jinDynasty",
-    "name": "金",
-    "start_year": 1115,
-    "end_year": 1234,
-    "display_order": 53,
-    "parent_id": "songLiaoXiaJin",
-    "color": "var(--dyn-jinDynasty)"
-  },
-  {
-    "id": "mongol",
-    "name": "大蒙古国",
-    "start_year": 1206,
-    "end_year": 1271,
-    "display_order": 55,
-    "parent_id": null,
-    "color": "var(--dyn-yuan)"
+    "display_order": 140,
+    "color": "var(--dyn-song)",
+    "context": "同期有金、西夏、大理、大蒙古国及元等政权。"
   },
   {
     "id": "yuan",
     "name": "元",
-    "start_year": 1271,
+    "start_year": 1279,
     "end_year": 1368,
-    "display_order": 60,
-    "parent_id": null,
-    "color": "var(--dyn-yuan)"
+    "display_order": 150,
+    "color": "var(--dyn-yuan)",
+    "context": "1271年定国号为元，1279年南宋灭亡。"
   },
   {
     "id": "ming",
     "name": "明",
     "start_year": 1368,
     "end_year": 1644,
-    "display_order": 70,
-    "parent_id": null,
+    "display_order": 160,
     "color": "var(--dyn-ming)"
   },
   {
@@ -238,8 +140,7 @@
     "name": "清",
     "start_year": 1644,
     "end_year": 1912,
-    "display_order": 80,
-    "parent_id": null,
+    "display_order": 170,
     "color": "var(--dyn-qing)"
   },
   {
@@ -247,8 +148,7 @@
     "name": "民国",
     "start_year": 1912,
     "end_year": 1949,
-    "display_order": 90,
-    "parent_id": null,
+    "display_order": 180,
     "color": "var(--dyn-republicOfChina)"
   },
   {
@@ -256,8 +156,7 @@
     "name": "中华人民共和国",
     "start_year": 1949,
     "end_year": null,
-    "display_order": 100,
-    "parent_id": null,
+    "display_order": 190,
     "color": "var(--dyn-prc)"
   },
   {
@@ -265,8 +164,7 @@
     "name": "朝代待考",
     "start_year": null,
     "end_year": null,
-    "display_order": 101,
-    "parent_id": null,
+    "display_order": 200,
     "color": "var(--dyn-jin)"
   }
 ]

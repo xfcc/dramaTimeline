@@ -18,6 +18,14 @@ for (const d of dynasties) {
 const base = process.argv.includes("--export") ? "out" : "public";
 const entries = base === "out" ? buildIndex(dynasties, dramas).flatMap(row => row.dramas) : dramas;
 if (base === "out") {
+  const catalog = JSON.parse(read("out/events.json"));
+  for (const [key, filename] of Object.entries({
+    events: "events", links: "drama-events", sources: "jiangshan-milestones", origin: "jiangshan-source",
+  })) {
+    if (JSON.stringify(catalog[key]) !== JSON.stringify(JSON.parse(read("data/" + filename + ".json"))))
+      throw new Error("历史事件导出不一致：" + filename);
+  }
+  if (catalog.license !== read("data/LICENSE-jiangshan.txt")) throw new Error("缺少江山时序许可");
   const html = read("out/index.html");
   const cards = Array.from(html.matchAll(/data-drama-id="([^"]+)"/g), match => match[1]);
   if (cards.length !== entries.length || entries.some((d, i) => cards[i] !== d.id))

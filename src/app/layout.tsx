@@ -3,11 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "华夏剧典",
-  description: "以时间/朝代为锚点的国产历史剧可视化索引引擎。",
+  description: "沿朝代时间轴看剧，按历史事件查找相关剧集和集数。",
   applicationName: "华夏剧典",
   openGraph: {
     title: "华夏剧典",
-    description: "以时间/朝代为锚点的国产历史剧可视化索引引擎。",
+    description: "沿朝代时间轴看剧，按历史事件查找相关剧集和集数。",
     type: "website",
   },
   icons: {

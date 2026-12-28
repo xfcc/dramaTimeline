@@ -10,6 +10,10 @@ import fs from "node:fs";
 import { POSTER_SIZES } from "./scripts/poster-assets.mjs";
 console.log("data/dynasties.json");
 console.log("data/dramas.json");
+for (const file of ["events.json", "drama-events.json", "event-review-gaps.json",
+  "jiangshan-milestones.json", "jiangshan-source.json", "LICENSE-jiangshan.txt", "事件目录.md"]) {
+  console.log("data/" + file);
+}
 for (const d of JSON.parse(fs.readFileSync("data/dramas.json"))) {
   if (!d.poster_url) continue;
   for (const size of [...POSTER_SIZES.map(s => s.name), "original"]) {

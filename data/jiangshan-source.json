@@ -1,0 +1,9 @@
+{
+  "name": "江山时序 Jiangshan Atlas",
+  "copyright": "Copyright © 2026 DeanChensj",
+  "url": "https://github.com/DeanChensj/jiangshan-map/blob/eaea62959a9ad0249ba774db3ba7842f2dc280ec/js/map_data.js",
+  "blob": "02d5106bbab1f4ae569975ab70cfe779ee7f8710",
+  "license": "GPL-3.0",
+  "date": "2026-12-28",
+  "changes": "华夏剧典提取 DYNASTY_DATA.milestones，增加来源行、标识及原分期。事件目录拆分复合记录，简写标题，按原文明确时间调整索引年份。未引入边界数据。"
+}

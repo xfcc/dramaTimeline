@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>华夏剧典 · 史事与剧集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#18191b;color:#eee9df;font:15px/1.7 system-ui,sans-serif;--gold:#e0bd81;--muted:#b8b5ae;--line:#ffffff20}
+main{max-width:1080px;margin:auto;padding:30px 4vw}header,nav,.row,.hero{display:flex;align-items:center;gap:16px}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;flex-wrap:wrap}
+strong,h1,h2{font-family:Songti SC,STSong,serif}strong{font-size:24px;letter-spacing:3px}h1{font-size:clamp(24px,4vw,36px);margin:4px 0;line-height:1.4}h2{font-size:20px;margin:24px 0 12px}
+a,summary{color:var(--gold);cursor:pointer;text-decoration:none}a:hover{text-decoration:underline}nav a{padding:5px 0;color:var(--muted)}nav a.on{border-bottom:2px solid var(--gold);color:var(--gold)}
+small,footer,details{font-size:13px;color:var(--muted)}p{margin:6px 0}input,select{background:#262729;color:inherit;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;min-width:0}input{flex:1}
+section{display:grid;grid-template-columns:30% 1fr;gap:5%;margin-top:24px}aside,article{min-width:0}#list{overflow:auto;max-height:70vh;margin-top:12px;scrollbar-width:thin}
+#list a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:6px;line-height:1.5;color:inherit;margin-bottom:3px}
+#list a:hover,#list a.on{background:#e4b96c14;color:var(--gold);text-decoration:none}#list a.on{box-shadow:inset 3px 0 var(--gold)}
+img{width:52px;border-radius:4px;aspect-ratio:2/3;object-fit:cover}.hero img{width:102px}.row{gap:8px}
+.link{display:flex;gap:16px;border-top:1px solid var(--line);padding:16px 0}.link img{width:68px;align-self:flex-start}.link b{font-size:17px}
+.meta{font-size:13px;color:var(--muted)}.meta span{color:#f0c8a0;margin-right:12px}.link p{font-size:14px;color:#ddd8d0}.link small a{color:var(--muted);margin-right:14px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:690px){section{display:block}main{padding:16px}header{gap:8px}#list{max-height:178px}#list img{width:32px}article{padding-top:20px;border-top:1px solid var(--line);margin-top:15px}.hero img{width:80px}.link{gap:12px}nav{font-size:14px}}
+</style>
+<main>
+<header><strong>华夏剧典</strong><nav><a href="#drama/sanguoyanyi">按剧看史</a><a href="#event/js-sanguo-228-2">按事件找剧</a><a href="#all/js-donghan-208-1">全部史事</a></nav></header>
+<section>
+<aside><div class="row"><input type="search" aria-label="搜索"><select aria-label="历史时期"></select></div>
+<div class="row"><small id="count"></small><select id="status" aria-label="关联状态"><option value="">全部作品</option><option value="linked">已关联</option><option value="gap">暂未关联</option></select></div><div id="list"></div></aside>
+<article></article>
+</section>
+<footer><div id="credit"></div><details><summary>整理说明与许可</summary><div id="notice"></div><pre></pre></details></footer>
+</main>
+<script>
+const {eras,dramas,links,events,sources,origin,license}=/*PAYLOAD*/;
+const $=s=>document.querySelector(s), q=$('input'), period=$('select'), article=$('article');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const external=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+label+' ↗</a>';
+const year=y=>(y<0?'前'+(-y):y)+'年';
+const byId=rows=>new Map(rows.map(x=>[x.id,x]));
+const D=byId(dramas), E=byId(events), S=byId(sources), A=byId(eras);
+const era=x=>x.era||A.get(x.dynasty_id).name;
+const art=d=>'<img alt="" src="'+d.poster+'">';
+const linked=new Set(links.map(x=>x.event_id));
+const statusFilter=$('#status');
+const roles=['核心事件','重要情节','历史背景'];
+let mode,id;
+function index(){
+ const isDrama=mode==='drama';
+ statusFilter.hidden=!isDrama;
+ const rows=(isDrama?dramas:events).filter(x=>
+   (!isDrama||!statusFilter.value||statusFilter.value===(x.gap?'gap':'linked')) &&
+   (mode!=='event'||linked.has(x.id)) && (!period.value||era(x)===period.value) &&
+   [x.title,era(x),isDrama?x.version:year(x.year),isDrama?x.intro:S.get(x.source_id).site].join(' ').includes(q.value.trim()));
+ $('#count').textContent=rows.length+(isDrama?' 部作品':mode==='all'?' 条史事，含未关联条目':' 条已关联史事');
+ $('#list').innerHTML=rows.map(x=>'<a class="'+(x.id===id?'on':'')+'" href="#'+mode+'/'+x.id+'">'+
+   (isDrama?art(x):'')+'<div>'+esc(x.title)+'<br><small>'+esc(era(x))+' · '+(isDrama?x.version+'年版 · '+(x.count?x.count+' 条':'暂未关联'):year(x.year))+'</small></div></a>').join('')||'<p>未找到匹配项</p>';
+}
+function show(){
+ let [next,key]=location.hash.slice(1).split('/');
+ if(!['event','all','drama'].includes(next)){next='drama';key='sanguoyanyi'}
+ if(mode!==next){q.value='';statusFilter.value='';mode=next;const names=new Set((mode==='drama'?dramas:events.filter(x=>mode==='all'||linked.has(x.id))).map(era));
+ period.innerHTML='<option value="">全部时期</option>'+eras.filter(x=>names.has(x.name)).map(x=>'<option>'+esc(x.name)+'</option>').join('')}
+ const isDrama=mode==='drama';
+ const obj=(isDrama?D:E).get(key)||(isDrama?dramas[0]:E.get('js-sanguo-228-2'));id=obj.id;
+ q.placeholder=isDrama?'搜索剧名':'事件、年份或原录地点';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash.startsWith('#'+mode+'/')));
+ index();
+ const active=$('#list .on');if(active)$('#list').scrollTop=active.offsetTop-$('#list').firstElementChild.offsetTop-80;
+ const matches=links.filter(l=>isDrama?l.drama_id===id:l.event_id===id).sort((a,b)=>isDrama?
+ E.get(a.event_id).year-E.get(b.event_id).year:roles.indexOf(a.role)-roles.indexOf(b.role));
+ const src=isDrama?null:S.get(obj.source_id);
+ const data=isDrama?esc(obj.period)+' · '+obj.version+'年版':esc(era(obj))+' · '+year(obj.year);
+ const desc=isDrama?esc(obj.intro):'<p>'+external('https://deanchen.me/jiangshan-map/?year='+obj.year,'查看当年地图')+'</p><details><summary>江山时序原录 · '+year(src.year)+'</summary>'+esc(src.headline)+'<br>原录地点 · '+esc(src.site)+'　'+external(origin.url+'#L'+src.line,'原文')+'</details>';
+ article.innerHTML='<div class="hero">'+(isDrama?art(obj):'')+'<div><small>'+data+'</small><h1>'+esc(obj.title)+'</h1>'+desc+'</div></div><h2>'+(isDrama?'涉及的历史事件':'相关剧集')+' · '+matches.length+'</h2>'+
+ (matches.length?'':isDrama?'<p>'+esc(obj.gap.reason)+'</p>'+external(obj.gap.source,'核查资料'):'<p>暂未找到有剧情依据的关联作品。</p>')+
+ matches.map(l=>{
+ const d=D.get(l.drama_id),e=E.get(l.event_id);
+ const target=isDrama?'event/'+e.id:'drama/'+d.id;
+ const title=isDrama?year(e.year)+'　'+esc(e.title):esc(d.title)+' · '+d.version+'年版';
+ return '<div class="link">'+(isDrama?'':art(d))+'<div><a href="#'+target+'"><b>'+title+' ›</b></a><div class="meta"><span>'+l.role+'</span>'+
+ (l.episodes.length?'第'+l.episodes.join('、')+'集':esc(l.note))+'</div><p>'+esc(l.description)+'</p><small>'+
+ [l.source,...l.additional_sources||[]].map((url,i)=>external(url,'剧情依据'+(i?i+1:''))).join('')+'</small></div></div>'
+ }).join('');
+ window.scrollTo(0,0);
+}
+$('#credit').innerHTML='已核查 '+dramas.length+' 部剧 · '+dramas.filter(d=>d.count).length+' 部已关联 · '+linked.size+' 条史事 · '+links.length+' 条关联 · 集号仅列已核对的情节，含剧透。<br>'+external(origin.url,origin.name)+' · '+origin.copyright+' · '+origin.license;
+$('#notice').textContent=origin.date+'　'+origin.changes+' 共 '+sources.length+' 条编年记录，整理出 '+events.length+' 条史事。年份沿用原录口径，地点属于原记录，未逐条考证。';
+$('pre').textContent=license;
+q.oninput=period.onchange=statusFilter.onchange=index;window.onhashchange=show;show();
+</script></html>

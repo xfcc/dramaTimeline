@@ -15,6 +15,9 @@ export const DramaCard = memo(function DramaCard({
   priority: boolean;
 }) {
   const poster = drama.thumbnail_url ?? drama.poster_url;
+  const showPolities = drama.polities.length <= 3 &&
+    !drama.polities.includes(drama.mainEra === "民国" ? "中华民国" : drama.mainEra) &&
+    !drama.story_period?.includes(drama.polities[0]);
   return (
     <button
       type="button"
@@ -39,6 +42,9 @@ export const DramaCard = memo(function DramaCard({
       <p className="card-period">
         {years(drama.story_start_year, drama.story_end_year, drama.time_basis, drama.story_period)}
       </p>
+      {showPolities && (
+        <p className="mt-1 text-xs text-[var(--timeline-gold)]">{drama.polities.join(" · ")}</p>
+      )}
     </button>
   );
 });

@@ -6,7 +6,7 @@ export type Dynasty = {
   start_year: number | null;
   end_year: number | null;
   display_order: number;
-  parent_id: string | null;
+  context?: string;
   color: string;
 };
 
@@ -36,6 +36,7 @@ export type Drama = {
   story_start_year: number | null;
   story_end_year: number | null;
   dynasty_id: string;
+  polities: string[];
   historical_anchor: string;
   core_tension: string;
   poster_url: string | null;
