@@ -90,10 +90,15 @@ export function useExplorer(dramas: Drama[], mode: View["mode"], entry?: Entry) 
       save("pushState", current, next);
       setDetail(next);
     }
-    restore();
+    // Next installs its History API listeners in a parent effect. Resolve old
+    // hash URLs after that effect so usePathname sees the canonical detail path.
+    let active = true;
+    if (location.hash) queueMicrotask(() => { if (active) restore(); });
+    else restore();
     window.addEventListener("popstate", restore);
     window.addEventListener("hashchange", restore);
     return () => {
+      active = false;
       window.removeEventListener("popstate", restore);
       window.removeEventListener("hashchange", restore);
     };
