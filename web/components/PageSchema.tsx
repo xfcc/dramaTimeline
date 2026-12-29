@@ -18,7 +18,8 @@ export function PageSchema({ origin, route, text: [title, description], entity, 
     if (route.id) crumbs.push([String(entity?.name ?? title.split("｜")[0]), url]);
   }
   const poster = typeof entity?.image === "string" ? entity.image : undefined;
-  const image = poster || origin + "/share.png";
+  const image = poster || origin + "/share.png?v=moon";
+  const imageAlt = poster ? entity?.name + "海报" : "华夏剧典｜沿着历史，找到下一部剧。明月下的江面与朝代时间轴";
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -49,10 +50,14 @@ export function PageSchema({ origin, route, text: [title, description], entity, 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {!poster && <meta property="og:image:width" content="1200" />}
+    {!poster && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content={poster ? "summary" : "summary_large_image"} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{
     __html: JSON.stringify(graph).replaceAll("<", "\\u003c"),
   }} />
