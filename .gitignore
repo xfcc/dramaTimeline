@@ -12,8 +12,9 @@
 /coverage
 
 # next.js
-/.next/
-/out/
+/web/.next/
+/web/next-env.d.ts
+/web/out/
 
 # production
 /build
@@ -26,12 +27,14 @@ Thumbs.db
 *.swp
 *.swo
 
-# Local content bundles (scripts/pack-content-bundle.sh)
+# Local content bundles (tools/build/pack-content-bundle.sh)
 huaxia-content-*.zip
 
 # Caches (optional tooling)
 .turbo/
 .cache/
+/.playwright-cli/
+/output/playwright/
 
 # Retired admin app; ignored leftovers may include local credentials and build output
 /admin/
@@ -59,5 +62,5 @@ yarn-error.log*
 .poster-stage-*/
 /data/.poster-lock/
 
-# Generated from assets/fonts and catalog text
-/public/fonts/
+# Generated from web/fonts and catalog text
+/web/public/fonts/

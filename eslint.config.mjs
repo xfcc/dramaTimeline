@@ -4,14 +4,15 @@ import nextTs from "eslint-config-next/typescript";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
+  { settings: { next: { rootDir: "web/" } } },
   ...nextTs,
   globalIgnores([
     // Default ignores of eslint-config-next:
-    ".next/**",
+    "web/.next/**",
     ".cache/**",
-    "out/**",
+    "web/out/**",
     "build/**",
-    "next-env.d.ts",
+    "web/next-env.d.ts",
     "admin/**",
   ]),
 ]);
