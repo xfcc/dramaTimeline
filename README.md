@@ -2,47 +2,56 @@
 
 [打开时间轴](https://dramatimeline.vercel.app/) · [按朝代找剧](https://dramatimeline.vercel.app/dynasties/) · [查历史人物](https://dramatimeline.vercel.app/people/) · [查历史事件](https://dramatimeline.vercel.app/events/)
 
-同样是唐朝，从《贞观之治》的结尾到《长安十二时辰》里的那一天，隔了 **95 年**。
+从《贞观之治》的结尾，到《长安十二时辰》里的那一天，隔了 **95 年**。
 
-华夏剧典把华语历史剧按故事发生的年代排在一条时间轴上。看完一部剧，可以顺着时间往后找下一部。要是对剧里某个人、某件事意犹未尽，点开名字，就能看看还有哪些剧也讲过这段故事。
+我们记得李世民，也记得在长安城里追查案情的张小敬。可要说这两段故事隔了多久，一句「都在唐朝」就不够了。
 
-[![华夏剧典首页，时间轴上依次列出春秋、战国两组剧集，每张海报下方标有剧名和故事年代](.github/readme/timeline.png)](https://dramatimeline.vercel.app/)
+华夏剧典把中国历史剧放在同一条时间轴上。你可以顺着年代找下一部想看的剧，也可以从一场战役、一个人物出发，看看同一段历史还有哪些讲法。
+
+[![华夏剧典首页，春秋和战国的剧集按故事年代排列，海报下标有剧名和年代](.github/readme/timeline.png)](https://dramatimeline.vercel.app/)
+
+<!-- catalog:start -->
+目前收录了 112 部电视剧，横跨 18 个历史时期。可以从剧中查到 134 位历史人物和 184 个历史事件。
+<!-- catalog:end -->
 
 ## 看完《贞观之治》，接着看什么？
 
-[《贞观之治》](https://dramatimeline.vercel.app/dramas/zhenguanzhizhi/)讲到唐太宗在位的最后一年，公元 649 年。沿着[唐朝的时间轴](https://dramatimeline.vercel.app/dynasties/tang/)往后翻，到了景云二年（711 年），[《唐朝诡事录》](https://dramatimeline.vercel.app/dramas/tangchaoguishilu/)的故事开始了。再过 33 年，就是[《长安十二时辰》](https://dramatimeline.vercel.app/dramas/changan12shichen/)里的天宝三载。
+[《贞观之治》](https://dramatimeline.vercel.app/dramas/zhenguanzhizhi/)讲到唐太宗去世的那一年，公元 649 年。想接着看唐宫里的权力更迭，可以选[《武则天》](https://dramatimeline.vercel.app/dramas/wuzetian/)。它从贞观十五年讲起，先带你回到唐太宗在位的最后几年，再一路讲到武则天称帝和晚年。
 
-想接着看朝局如何变化，可以在首页选「正剧」。喜欢看虚构人物在这段历史里的遭遇，可以选「演义」。点开海报，能看到故事背景、相关人物和事件，也能找到观看入口。
+沿着[唐朝的时间轴](https://dramatimeline.vercel.app/dynasties/tang/)再往后翻，到了景云二年（711 年），[《唐朝诡事录》](https://dramatimeline.vercel.app/dramas/tangchaoguishilu/)里的苏无名和卢凌风开始联手查案。再过 33 年，就是[《长安十二时辰》](https://dramatimeline.vercel.app/dramas/changan12shichen/)里的天宝三载。
 
-如果你想找的是某年播过的剧，[剧集目录](https://dramatimeline.vercel.app/dramas/)按首播年份排列。
-
-## 哪些剧里有诸葛亮？
-
-在「历史人物」里搜「孔明」，就能找到[诸葛亮](https://dramatimeline.vercel.app/people/zhugeliang/)。只记得字号或称号时，也可以这样找。
-
-在两版三国里，他从隆中出山，一路辅佐刘备父子。到了《虎啸龙吟》，故事集中在他与司马懿的较量。《风起陇西》里，北伐失利牵出了一桩谍案。
-
-人物页按戏份把相关剧集分为「核心人物」「重要人物」和「出场人物」，同一组按首播年份排列。
+首页可以切换「正剧」和「演义」。如果还记得一部剧是哪年播出的，可以按首播年份翻一翻[剧集目录](https://dramatimeline.vercel.app/dramas/)。
 
 ## 马谡失街亭，演到第几集？
 
-在「历史事件」里搜[马谡失街亭](https://dramatimeline.vercel.app/events/masu-shijieting/)，能查到下面这几集。
+在 1994 年版[《三国演义》](https://dramatimeline.vercel.app/dramas/sanguoyanyi/)里，从马谡领命守街亭到诸葛亮挥泪执法，要看**第 70、71 集**。换成[《新三国》](https://dramatimeline.vercel.app/dramas/xinsanguo/)，可以从**第 86 集**看起。[《大军师司马懿之虎啸龙吟》](https://dramatimeline.vercel.app/dramas/huxiaolongyin/)则在**第 8 集**讲到这场失利。
 
-| 剧集 | 相关集数 | 这场失利在剧中的位置 |
-| --- | --- | --- |
-| [《三国演义》](https://dramatimeline.vercel.app/dramas/sanguoyanyi/)（1994） | 第 70、71 集 | 从马谡领命守街亭讲到诸葛亮挥泪执法 |
-| [《新三国》](https://dramatimeline.vercel.app/dramas/xinsanguo/)（2010） | 第 86 集 | 诸葛亮从布防图上看出危局，连下军令补救 |
-| [《大军师司马懿之虎啸龙吟》](https://dramatimeline.vercel.app/dramas/huxiaolongyin/) | 第 8 集 | 马谡失守街亭，魏蜀战局逆转 |
-| [《风起陇西》](https://dramatimeline.vercel.app/dramas/fengqilongxi/) | 第 1 集 | 街亭已经失守，蜀汉开始追查一份被调换的军情 |
+到了[《风起陇西》](https://dramatimeline.vercel.app/dramas/fengqilongxi/)，街亭失守成了**第 1 集**里一桩疑案的起点。蜀汉收到的军情，究竟是谁换的？
 
-集数只列有资料可查的代表情节，剧情说明可能涉及剧透。记不清事件名时，也可以按年份或时期查找。
+打开[马谡失街亭](https://dramatimeline.vercel.app/events/masu-shijieting/)，就能把这几种讲法放在一起看。想核对集数，可以点每部剧下方的「剧情依据」。
 
-从事件点进剧集，再点开人物，随时可以点「返回」回到上一条详情。想把其中一页发给朋友，复制地址栏里的网址即可。
+<p align="center">
+  <a href="https://dramatimeline.vercel.app/events/masu-shijieting/"><img src=".github/readme/masu-shijieting.png" width="504" alt="马谡失街亭的事件详情。两版三国、《大军师司马懿之虎啸龙吟》第 8 集和《风起陇西》第 1 集的剧情与出处。"></a>
+</p>
 
-## 时间轴上的年代怎么看？
+## 哪些剧里还有诸葛亮？
 
-- **一部剧只放一次。** 《三国演义》从 184 年讲到 280 年，跨越东汉末年和三国，直到西晋统一。按主要剧情，它放在「三国」，卡片上保留全剧的时间跨度。同一时期的剧按剧情重心大致排列，年代可能重叠。
-- **同一时期可以有多个政权。** 《成吉思汗》和《射雕英雄传》都能在「南宋」找到。前者讲蒙古诸部统一与西征，后者讲郭靖在蒙古与南宋之间的选择。详情里的「相关政权」列出了故事涉及的各方。
-- **年代有时只能确定一个范围。** 推定的年份标「约」，只能确定时期的就写「北宋·仁宗朝」。正剧和演义都可能改编史实，分类只说明讲故事的方式。
+在街亭之战的详情里点开《风起陇西》，再点「历史人物」里的[诸葛亮](https://dramatimeline.vercel.app/people/zhugeliang/)。有意思的是，出现在人物页上的恰好也是这四部剧。
 
-历史分期和事件编年参考[江山时序](https://github.com/DeanChensj/jiangshan-map)。时间轴在战国之前补入春秋，把秦末到西汉建立之间的故事放在「秦与楚汉之争」。人物和事件只展示有关联剧集的条目。资料来源、整理方法与许可见[人物目录](data/人物目录.md)和[事件目录](data/事件目录.md)。
+这回可以按戏份挑。想看诸葛亮从隆中出山、一路辅佐刘备父子，可以选两版三国。想看诸葛亮和司马懿在五丈原交锋，可以看[《大军师司马懿之虎啸龙吟》](https://dramatimeline.vercel.app/dramas/huxiaolongyin/)。在《风起陇西》里，诸葛亮的北伐牵动着案情，镜头更多地跟着查案的人走。
+
+只记得字号也能找到人。试试在[历史人物](https://dramatimeline.vercel.app/people/)里搜「孔明」。剧集、人物和事件都有各自的网址，复制地址栏里的链接就能分享当前这一页。
+
+## 为什么《成吉思汗》和《射雕英雄传》排在一起？
+
+[《成吉思汗》](https://dramatimeline.vercel.app/dramas/chengjisihan/)讲铁木真统一蒙古诸部、建立大蒙古国，随后西征。[《射雕英雄传》](https://dramatimeline.vercel.app/dramas/shediaoyingxiongzhuan/)里，郭靖在蒙古和南宋之间作出选择。
+
+如果按政权分开找，很容易错过这两部剧在时间上的交集。剧典把它们放在[南宋](https://dramatimeline.vercel.app/dynasties/southern-song/)这一段。想知道故事涉及哪几方，可以看剧集详情里的「相关政权」。
+
+一部剧在时间轴上只出现一次，放在主要剧情所在的时期。《三国演义》从东汉末年讲到西晋统一，找剧时翻到[三国](https://dramatimeline.vercel.app/dynasties/three-kingdoms/)就能看到它。海报下仍然标着全剧的跨度，184 年到 280 年。
+
+## 关于资料
+
+剧典收录有明确历史背景的作品。年代能推定的标「约」，只能确定时期的就写「北宋·仁宗朝」这样的范围。正剧和演义都可能改编史实。事件页的年份取自历史编年，剧名下的文字讲的是剧中情节。集数只列有资料可查的代表片段，可能涉及剧透。
+
+历史分期、人物档案和编年资料参考[江山时序](https://github.com/DeanChensj/jiangshan-map)。剧典在战国之前补入春秋，把秦末到西汉建立之间的故事放在「秦与楚汉之争」。收录依据、资料范围和许可见[人物说明](data/人物目录.md)和[事件说明](data/事件目录.md)。
