@@ -27,12 +27,12 @@ class RatingsTest(unittest.TestCase):
     def test_selection(self):
         for rating, votes, label in [
             (9.8, None, '未达标'), (9.8, 4999, '未达标'), (7.5, 5000, '前台'),
-            (7.4, 10000, '未达标'), (7.4, 10001, '前台'),
+            (7.4, 50000, '未达标'), (7.4, 50001, '前台'),
         ]:
             self.assertEqual(scope(dict(douban_rating=rating, douban_rating_count=votes),
                                    dict(start_year=1900), True), label)
         self.assertEqual(scope(dict(douban_rating=9, douban_rating_count=90000),
-                               dict(start_year=1900), False), '无关联')
+                               dict(start_year=1900), False), '无人物关联')
 
     def test_list_page(self):
         page = parse_page("""

@@ -21,7 +21,7 @@ async (page) => {
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth), "overflow");
     for (const [era, id] of [
       ["threeKingdoms", "xinsanguo"], ["threeKingdoms", "sanguoyanyi"], ["fiveDynastiesTenKingdoms", "taipingnian"],
-      ["qing", "bubujingxin"], ["qing", "dazhaimeng"], ["republicOfChina", "liangjian"],
+      ["qing", "bubujingxin"], ["qing", "dazhaimeng"], ["republicOfChina", "weidadechangzheng"],
     ]) assert(await page.locator(`#${era} [data-drama-id="${id}"]`).count() === 1, id);
     const khan = page.locator('#southernSong [data-drama-id="chengjisihan"]');
     assert((await khan.innerText()).includes("大蒙古国"), "concurrent polity");
@@ -143,7 +143,7 @@ async (page) => {
     await search.fill("天可汗");
     assert(await people.count() === 1 && (await people.innerText()).includes("李世民"), "title");
     await people.click();
-    assert((await dialog.innerText()).includes("相关剧集 · 14"), "Tang dramas");
+    assert((await dialog.innerText()).includes("相关剧集 · 11"), "Tang dramas");
     await mode("关闭").click();
     await dialog.waitFor({state:"hidden"});
     await search.fill("孔明");
@@ -153,7 +153,7 @@ async (page) => {
     assert(await title.innerText() === "诸葛亮", "alias");
     await checkModal();
     const details = await dialog.innerText();
-    assert(details.includes("相关剧集 · 5") && details.indexOf("虎啸龙吟") < details.indexOf("风起陇西"), "roles");
+    assert(details.includes("相关剧集 · 4") && details.indexOf("虎啸龙吟") < details.indexOf("风起陇西"), "roles");
     await dialog.locator("summary").click();
     await related.click();
     const chips = dialog.locator("#drama-people a");
@@ -187,11 +187,8 @@ async (page) => {
     await page.goto(home+"#view=people&scope=all&person=libai");
     await page.waitForFunction(expected=>location.pathname==="/people/" && !document.querySelector("dialog") && document.querySelectorAll("[data-person-id]").length===expected,peopleCount,{timeout:3500});
     await mode("朝代时间轴").click();
-    await page.locator('[data-drama-id="liangjian"]').click();
-    await dialog.locator("h1").waitFor();
-    assert(await dialog.locator("#drama-people").count()===0, "hide empty section");
-    await mode("关闭").click();
-    await dialog.waitFor({state:"hidden"});
+    await cards.first().waitFor();
+    assert(!await page.locator('[data-drama-id="liangjian"]').count(), "event alone cannot qualify");
     results.push(width);
   }
   for (const [hash, path] of [

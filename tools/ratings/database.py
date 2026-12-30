@@ -51,7 +51,7 @@ def scope(drama, dynasty, linked):
     if dynasty['start_year'] is None:
         return '仅存档'
     if not linked:
-        return '无关联'
+        return '无人物关联'
     votes = drama.get('douban_rating_count') or 0
     high_score = (drama.get('douban_rating') or 0) >= RULE['rating'] and votes >= RULE['minRatingVotes']
     if high_score or votes > RULE['votes']:
@@ -62,8 +62,7 @@ def scope(drama, dynasty, linked):
 def build(db, catalog, baseline, records):
     db.executescript('BEGIN;\n' + SCHEMA)
     dynasties = {d['id']: d for d in json.loads((ROOT / 'data/dynasties.json').read_text())}
-    linked = {row['drama_id'] for name in ('drama-people', 'drama-events')
-              for row in json.loads((ROOT / 'data' / (name + '.json')).read_text())}
+    linked = {row['drama_id'] for row in json.loads((ROOT / 'data/drama-people.json').read_text())}
     current = {}
     for d in catalog:
         subject = d['rating_source'].split('/')[-2]

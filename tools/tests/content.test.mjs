@@ -4,8 +4,7 @@ import test from "node:test";
 import { validateContent } from "../../web/lib/content.mjs";
 
 const dynasties = JSON.parse(readFileSync(new URL("../../data/dynasties.json", import.meta.url)));
-const linked = new Set(["drama-people", "drama-events"].flatMap(name =>
-  JSON.parse(readFileSync(new URL("../../data/" + name + ".json", import.meta.url))).map(l => l.drama_id)));
+const linked = new Set(JSON.parse(readFileSync(new URL("../../data/drama-people.json", import.meta.url))).map(l => l.drama_id));
 const dramas = JSON.parse(readFileSync(new URL("../../data/dramas.json", import.meta.url)));
 
 test("accepts the current catalog, including stories within a single year", () => {
@@ -37,7 +36,7 @@ test("catalog catches empty inputs, invalid links, unknown fields and invented d
 test("each published drama appears once in its main era, ordered by narrative focus", () => {
   const rows = buildIndex(dynasties, dramas);
   assert.deepEqual(rows.flatMap(r => r.dramas.map(d => d.id)).sort(), dramas.filter(d => linked.has(d.id) && d.dynasty_id !== "unassigned" &&
-    ((d.douban_rating >= 7.5 && d.douban_rating_count >= 5000) || d.douban_rating_count > 10000)).map(d => d.id).sort());
+    ((d.douban_rating >= 7.5 && d.douban_rating_count >= 5000) || d.douban_rating_count > 50000)).map(d => d.id).sort());
   for (const row of rows) {
     for (const d of row.dramas) {
       assert.equal(row.dynasty.id, d.dynasty_id);
@@ -56,9 +55,10 @@ test("main era must intersect a dated story, but can exclude both endpoints", ()
     assert.match(validateContent(dynasties, [{ ...drama, dynasty_id }]), /没有交集/);
   assert.match(validateContent(dynasties, [{ ...drama, display_order: undefined }]), /display_order/);
   assert.ok(validateContent(dynasties, [{ ...drama, period_end_year: 280 }]));
-  const entries = buildIndex(dynasties, [...dramas].reverse()).flatMap(r => r.dramas);
+  const entries = buildArchiveIndex(dynasties, [...dramas].reverse()).flatMap(r => r.dramas);
   const index = title => entries.findIndex(d => d.title === title);
   assert.ok(index("三国演义") < index("风起陇西"));
+  assert.ok(index("亮剑") >= 0);
   assert.ok(index("亮剑") < index("北平无战事"));
   assert.deepEqual(entries[index("大宅门")].periods, ["清", "民国"]);
   assert.equal(entries[index("如懿传")].main_period, "乾隆朝");
@@ -164,14 +164,15 @@ test("periods follow the atlas while polities can coexist and span periods", () 
 });
 
 test("either Douban threshold restores a hidden drama without changing its identity", () => {
-  const drama = { ...dramas.find(d => d.id === "sanguoyanyi"), douban_rating: 7.4, douban_rating_count: 10000 };
+  const drama = { ...dramas.find(d => d.id === "sanguoyanyi"), douban_rating: 7.4, douban_rating_count: 50000 };
   const ids = patch => buildIndex(dynasties, [{ ...drama, ...patch }]).flatMap(r => r.dramas.map(d => d.id));
   assert.deepEqual(ids({ id: "unlinked", douban_rating: 9, douban_rating_count: 80000 }), []);
+  assert.deepEqual(ids({ id: "liangjian", douban_rating: 9, douban_rating_count: 80000 }), []);
   assert.deepEqual(ids({}), []);
   assert.deepEqual(ids({ douban_rating: null, douban_rating_count: null }), []);
   assert.deepEqual(ids({ douban_rating: 9.8, douban_rating_count: 4999 }), []);
   assert.deepEqual(ids({ douban_rating: 7.5, douban_rating_count: 5000 }), [drama.id]);
   assert.deepEqual(ids({ douban_rating: 7.5 }), [drama.id]);
-  assert.deepEqual(ids({ douban_rating_count: 10001 }), [drama.id]);
+  assert.deepEqual(ids({ douban_rating_count: 50001 }), [drama.id]);
   assert.deepEqual(ids({ douban_rating: 9, douban_rating_count: 80000 }), [drama.id]);
 });

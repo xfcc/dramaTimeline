@@ -39,9 +39,9 @@ test("剧集按版本绑定人物，保留剧中称呼与出场依据", () => {
     assert.deepEqual(Object.keys(l).sort(), ["character", "description", "drama_id", "person_id", "role", "sources"]);
     assert.ok(l.sources.length && l.sources.every(s => new URL(s).protocol === "https:"));
   }
-  assert.equal(new Set(links.map(l => l.drama_id)).size, 270);
-  assert.equal(new Set(links.map(l => l.person_id)).size, 160);
-  assert.equal(pairs.size, 649);
+  assert.equal(new Set(links.map(l => l.drama_id)).size, 276);
+  assert.equal(new Set(links.map(l => l.person_id)).size, 161);
+  assert.equal(pairs.size, 655);
   const notes = read("people-review-notes");
   const linked = new Set(links.map(l => l.drama_id));
   assert.equal(new Set(notes.map(r => r.drama_id)).size, notes.length);

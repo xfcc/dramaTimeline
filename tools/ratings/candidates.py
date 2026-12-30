@@ -101,30 +101,28 @@ def rebuild():
             FROM list_entries
           )
           SELECT subject,title,year,rating,votes,CASE
-            WHEN drama_id IN (SELECT id FROM dramas WHERE scope='无关联') THEN '无关联'
-            WHEN drama_id IN (SELECT id FROM dramas WHERE scope='仅存档') THEN '仅存档'
-            WHEN drama_id IS NOT NULL THEN '已收录'
+            WHEN drama_id IS NOT NULL THEN (SELECT scope FROM dramas WHERE id=drama_id)
             WHEN decision='排除' THEN '不收录'
             WHEN (rating >= {float(RULE['rating'])} AND votes >= {int(RULE['minRatingVotes'])})
                  OR votes > {int(RULE['votes'])}
-                THEN CASE WHEN decision='历史题材' THEN '达标待补录' ELSE '达标待核题材' END
+                THEN CASE WHEN decision='历史题材' THEN '达标待核人物' ELSE '达标待核题材' END
             WHEN rating IS NULL OR votes IS NULL THEN '待出分或核数'
             ELSE '未达标' END AS status,decision,reason,info,checked,url,drama_id
           FROM ranked JOIN candidate_review USING(subject) WHERE n=1
         """)
         rows = db.execute("""SELECT title,year,rating,votes,status,decision,reason,subject,
                  'https://movie.douban.com/subject/'||subject||'/',info,checked,url,drama_id
-                 FROM candidates ORDER BY CASE status WHEN '达标待补录' THEN 1 WHEN '达标待核题材' THEN 2
+                 FROM candidates ORDER BY CASE status WHEN '达标待核人物' THEN 1 WHEN '达标待核题材' THEN 2
                    WHEN '未达标' THEN 3 WHEN '待出分或核数' THEN 4 WHEN '不收录' THEN 5 ELSE 6 END,
                    votes DESC,rating DESC""").fetchall()
         def write_csv(filename, values):
             with (DIRECTORY / filename).open('w', encoding='utf-8-sig', newline='') as f:
                 out = csv.writer(f)
-                out.writerow('剧名 年份 评分 评价人数 状态 题材初筛 备注 豆瓣ID 豆瓣条目 片单资料 读取时间 取数页 已收录ID'.split())
+                out.writerow('剧名 年份 评分 评价人数 状态 题材初筛 备注 豆瓣ID 豆瓣条目 片单资料 读取时间 取数页 本地剧集ID'.split())
                 out.writerows(values)
 
         write_csv('候选剧集.csv', rows)
-        write_csv('达标待补录.csv', (r for r in rows if r[4] == '达标待补录'))
+        write_csv('达标待补录.csv', (r for r in rows if r[4] == '达标待核人物'))
         print('pages, gaps, entries, unique', len(pages),sum(p['gaps'] for p in pages),
               db.execute('select count(*) from list_entries').fetchone()[0],len(rows))
         print(db.execute('select status,count(*) from candidates group by status').fetchall())

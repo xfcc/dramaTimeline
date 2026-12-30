@@ -20,9 +20,9 @@ tr:hover{background:#f0ede2}strong{color:#943e29}
 </style>
 <small>华夏剧典　/　本地资料　·　DAY_TOKEN</small>
 <h1>选剧试算</h1>
-<p>高分剧须同时达到评分和最低评价人数门槛。热门剧只看评价人数。试算只统计豆瓣门槛。时期待定或缺少江山时序关联的剧集即使达到门槛也不展示，调整不会改变网站。评价人数反映长期关注度，近期变化可参考人数增量。</p>
+<p>高分剧须同时达到评分和最低评价人数门槛。热门剧只看评价人数。试算只统计豆瓣门槛。时期待定或未确认江山时序人物实际出场的剧集即使达到门槛也不展示，调整不会改变网站。评价人数反映长期关注度，近期变化可参考人数增量。</p>
 <section>
-<select id="scope" aria-label="剧集范围"><option value="">全部剧集</option><option>前台</option><option>未达标</option><option>无关联</option><option>仅存档</option></select>
+<select id="scope" aria-label="剧集范围"><option value="">全部剧集</option><option>前台</option><option>未达标</option><option>无人物关联</option><option>仅存档</option></select>
 <label>豆瓣评分 ≥ <input type="number" id="score" min="0" max="10" step=".1" value="RATING_TOKEN"></label>
 且 <label>评价人数 ≥ <input type="number" id="minCount" min="0" step="1" value="MIN_COUNT_TOKEN"></label>
 或 <label>评价人数 &gt; <input type="number" id="votes" min="0" step="1" value="VOTES_TOKEN"></label>
