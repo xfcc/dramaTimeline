@@ -5,8 +5,8 @@ export function years(start, end, basis, period = "") {
     (start === end ? "" : " – " + format(end)) + "年";
 }
 
-// Input is validated first. An editorial choice places each story in its main era, independently of its span.
-export function buildIndex(dynasties, dramas) {
+// Local review tools need every classified version, including hidden titles.
+export function buildArchiveIndex(dynasties, dramas) {
   const groups = new Map(dynasties.filter(d => d.start_year !== null)
     .sort((a,b) => a.display_order - b.display_order)
     .map(d => [d.id, { dynasty: d, dramas: [] }]));

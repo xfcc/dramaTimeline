@@ -5,6 +5,8 @@ async (page) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   const home = page.url().split("#")[0];
+  const eventCount = (await (await page.request.get(home + "events.json")).json()).events.length;
+  const peopleCount = (await (await page.request.get(home + "people.json")).json()).people.length;
   const results = [];
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({width, height: 844});
@@ -84,7 +86,7 @@ async (page) => {
     const search = page.getByRole("searchbox");
     await search.waitFor({timeout:3000});
     const events = page.locator("[data-event-id]");
-    assert(await events.count() === 184, "linked events");
+    assert(await events.count() === eventCount, "linked events");
     await search.fill("208");
     assert((await events.allTextContents()).every(t=>t.includes("208年")) && await events.count() > 0,"year");
     await search.fill("马谡失街亭");
@@ -132,16 +134,16 @@ async (page) => {
     await page.waitForFunction(() => document.querySelectorAll("[data-event-id]").length === 1);
     assert(await events.count()===1 && await search.inputValue()==="马谡失街亭","shared event reload");
     await page.goto(home+"#view=events&scope=all&event=js-zhanguo-b403-1");
-    await page.waitForFunction(()=>location.pathname==="/events/" && !document.querySelector("dialog") && document.querySelectorAll("[data-event-id]").length===184,undefined,{timeout:3500});
+    await page.waitForFunction(expected=>location.pathname==="/events/" && !document.querySelector("dialog") && document.querySelectorAll("[data-event-id]").length===expected,eventCount,{timeout:3500});
     await mode("历史人物").click();
     const people = page.locator("[data-person-id]");
     await people.first().waitFor({timeout:3000});
-    assert(await people.count() === 134, "linked people");
+    assert(await people.count() === peopleCount, "linked people");
     assert((await people.first().innerText()).includes("生年不详"), "unknown year");
     await search.fill("天可汗");
     assert(await people.count() === 1 && (await people.innerText()).includes("李世民"), "title");
     await people.click();
-    assert((await dialog.innerText()).includes("相关剧集 · 7"), "Tang dramas");
+    assert((await dialog.innerText()).includes("相关剧集 · 14"), "Tang dramas");
     await mode("关闭").click();
     await dialog.waitFor({state:"hidden"});
     await search.fill("孔明");
@@ -151,7 +153,7 @@ async (page) => {
     assert(await title.innerText() === "诸葛亮", "alias");
     await checkModal();
     const details = await dialog.innerText();
-    assert(details.includes("相关剧集 · 4") && details.indexOf("虎啸龙吟") < details.indexOf("风起陇西"), "roles");
+    assert(details.includes("相关剧集 · 5") && details.indexOf("虎啸龙吟") < details.indexOf("风起陇西"), "roles");
     await dialog.locator("summary").click();
     await related.click();
     const chips = dialog.locator("#drama-people a");
@@ -181,9 +183,9 @@ async (page) => {
     await search.fill("李白");
     assert(!await people.count() && !await button("全部历史人物").count(),"unlinked person excluded");
     await mode("清除搜索和时期").click();
-    assert(await people.count()===134,"linked people restored");
+    assert(await people.count()===peopleCount,"linked people restored");
     await page.goto(home+"#view=people&scope=all&person=libai");
-    await page.waitForFunction(()=>location.pathname==="/people/" && !document.querySelector("dialog") && document.querySelectorAll("[data-person-id]").length===134,undefined,{timeout:3500});
+    await page.waitForFunction(expected=>location.pathname==="/people/" && !document.querySelector("dialog") && document.querySelectorAll("[data-person-id]").length===expected,peopleCount,{timeout:3500});
     await mode("朝代时间轴").click();
     await page.locator('[data-drama-id="liangjian"]').click();
     await dialog.locator("h1").waitFor();

@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { buildIndex } from "../../web/lib/timeline.mjs";
 
 const read = name => JSON.parse(readFileSync("data/" + name + ".json", "utf8"));
 const people = read("people");
@@ -25,12 +24,14 @@ test("江山时序人物档案与锁定源版本一致", () => {
 });
 
 test("剧集按版本绑定人物，保留剧中称呼与出场依据", () => {
-  const ids = new Set(buildIndex(read("dynasties"), read("dramas")).flatMap(row => row.dramas.map(d => d.id)));
-  assert.equal(ids.size, 112);
+  const dramas = read("dramas");
+  const archived = new Set(dramas.map(d => d.id));
+  const ids = new Set(dramas.filter(d => d.dynasty_id !== "unassigned").map(d => d.id));
+  assert.equal(ids.size, 629);
   const pairs = new Set();
   for (const l of links) {
     const key = l.drama_id + "/" + l.person_id;
-    assert.ok(ids.has(l.drama_id) && people.some(p => p.key === l.person_id), key);
+    assert.ok(archived.has(l.drama_id) && people.some(p => p.key === l.person_id), key);
     assert.ok(!pairs.has(key), key);
     pairs.add(key);
     assert.ok(l.description && l.character);
@@ -38,9 +39,9 @@ test("剧集按版本绑定人物，保留剧中称呼与出场依据", () => {
     assert.deepEqual(Object.keys(l).sort(), ["character", "description", "drama_id", "person_id", "role", "sources"]);
     assert.ok(l.sources.length && l.sources.every(s => new URL(s).protocol === "https:"));
   }
-  assert.equal(new Set(links.map(l => l.drama_id)).size, 88);
-  assert.equal(new Set(links.map(l => l.person_id)).size, 134);
-  assert.equal(pairs.size, 328);
+  assert.equal(new Set(links.map(l => l.drama_id)).size, 270);
+  assert.equal(new Set(links.map(l => l.person_id)).size, 160);
+  assert.equal(pairs.size, 649);
   const notes = read("people-review-notes");
   const linked = new Set(links.map(l => l.drama_id));
   assert.equal(new Set(notes.map(r => r.drama_id)).size, notes.length);
@@ -49,7 +50,7 @@ test("剧集按版本绑定人物，保留剧中称呼与出场依据", () => {
     assert.equal(r.status, linked.has(r.drama_id) ? "partial" : "unlinked");
     assert.ok(r.sources.length && r.sources.every(s => new URL(s).protocol === "https:"));
   }
-  assert.deepEqual(new Set([...linked, ...notes.map(r => r.drama_id)]), ids);
+  assert.deepEqual(new Set([...linked].filter(id => ids.has(id)).concat(notes.map(r => r.drama_id))), ids);
 });
 
 test("异名可归一，冒名、原型与删减戏份不直接关联", () => {
@@ -65,6 +66,6 @@ test("异名可归一，冒名、原型与删减戏份不直接关联", () => {
   assert.ok(!has("女医明妃传","于谦"));
   assert.ok(!has("苍穹之昴","李鸿章"));
   assert.deepEqual(links.filter(l => l.person_id === "zhugeliang").map(l => l.drama_id).sort(),
-    ["sanguoyanyi", "xinsanguo", "huxiaolongyin", "fengqilongxi"].sort());
+    ["sanguoyanyi", "xinsanguo", "huxiaolongyin", "fengqilongxi", "zhugeliang1985", "wushenzhaozilong2016"].sort());
   assert.ok(!links.some(l => l.drama_id === "wumeiniangchuanqi" && l.character === "李牧"));
 });

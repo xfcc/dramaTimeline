@@ -1,14 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildIndex } from "../../web/lib/timeline.mjs";
+import { buildIndex } from "../../web/lib/catalog.mjs";
 import { publicPath, publishedRows, siteOrigin } from "../../web/lib/urls.mjs";
 
 const data = name => JSON.parse(readFileSync("data/" + name + ".json","utf8"));
 test("published paths are unique and cover only public entries", () => {
   const rows = buildIndex(data("dynasties"), data("dramas"));
   const dramas = rows.flatMap(r => r.dramas);
-  const linked = (file, field) => new Set(data(file).map(link => link[field]));
+  const visible = new Set(dramas.map(d => d.id));
+  const linked = (file, field) => new Set(data(file).filter(l => visible.has(l.drama_id)).map(link => link[field]));
   const ids = linked("drama-people","person_id");
   const events = linked("drama-events","event_id");
   const people = data("people").filter(p => ids.has(p.key));

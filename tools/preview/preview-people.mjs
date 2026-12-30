@@ -1,11 +1,11 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { buildIndex } from "../../web/lib/timeline.mjs";
+import { buildArchiveIndex } from "../../web/lib/timeline.mjs";
 
 const read = name => JSON.parse(readFileSync("data/" + name + ".json", "utf8"));
 const links = read("drama-people");
 const eras = read("dynasties");
 const ids = new Set(links.map(l=>l.drama_id));
-const dramas = buildIndex(eras, read("dramas")).flatMap(row=>row.dramas)
+const dramas = buildArchiveIndex(eras, read("dramas")).flatMap(row=>row.dramas)
   .map(d=>({
     id:d.id, title:d.title, era:d.mainEra, year:d.release_year, episodes:d.episode_count,
     intro:d.historical_anchor,

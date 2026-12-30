@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>华夏剧典 · 选剧试算</title>
+<style>
+body{background:#faf8f1;color:#262925;font:15px/1.6 system-ui;margin:4vw auto;max-width:1080px;padding:0 18px}
+h1{font:600 32px 'Songti SC',serif;margin:12px 0}
+small,p{color:#686960} small{letter-spacing:2px}
+section,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+section{border-block:1px solid #c8c2b3;padding:18px 0}
+input,select,button{font:inherit;color:inherit;border:1px solid #cbc7ba;background:#fffdf8;border-radius:5px;padding:6px 10px}
+input{width:105px}button{cursor:pointer}button[aria-pressed=true]{background:#264b40;color:white;border-color:#264b40}
+nav{margin:18px 0}div{overflow:auto;max-height:65vh}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #e2ded3}
+th{background:#eeeade;position:sticky;top:0;font-weight:500}
+:is(th,td):first-child{text-align:left}a{color:#225348;text-underline-offset:4px}
+tr:hover{background:#f0ede2}strong{color:#943e29}
+</style>
+<small>华夏剧典　/　本地资料　·　DAY_TOKEN</small>
+<h1>选剧试算</h1>
+<p>高分剧须同时达到评分和最低评价人数门槛。热门剧只看评价人数。试算只统计豆瓣门槛。时期待定或缺少江山时序关联的剧集即使达到门槛也不展示，调整不会改变网站。评价人数反映长期关注度，近期变化可参考人数增量。</p>
+<section>
+<select id="scope" aria-label="剧集范围"><option value="">全部剧集</option><option>前台</option><option>未达标</option><option>无关联</option><option>仅存档</option></select>
+<label>豆瓣评分 ≥ <input type="number" id="score" min="0" max="10" step=".1" value="RATING_TOKEN"></label>
+且 <label>评价人数 ≥ <input type="number" id="minCount" min="0" step="1" value="MIN_COUNT_TOKEN"></label>
+或 <label>评价人数 &gt; <input type="number" id="votes" min="0" step="1" value="VOTES_TOKEN"></label>
+<strong id="summary"></strong>
+</section>
+<nav id="tabs"></nav>
+<nav><input type="search" id="query" placeholder="搜索剧名" aria-label="搜索剧名">
+<select id="sort" aria-label="排序"><option value="3">评价人数从高到低</option><option value="2">评分从高到低</option><option value="9">人数增量从高到低</option><option value="1">首播年从近到远</option></select><span id="count"></span></nav>
+<div><table><thead><tr><th>剧名 ↗ 豆瓣</th><th>范围</th><th>首播年</th><th>评分</th><th>评价人数</th><th>评分变化</th><th>人数增量</th><th>上次日期</th><th>有效日期</th><th>试算结果</th></tr></thead><tbody></tbody></table></div>
+<script>
+const data=DATA_TOKEN;
+const get=id=>document.getElementById(id);
+const groups=['全部','仅高分','仅热门','两者兼有','均未达到','待核对'];
+let group=0;
+const number=n=>n==null?'—':n.toLocaleString('zh-CN');
+const change=n=>n>0?'+'+number(n):number(n);
+function draw(){
+  const score=get('score'), minCount=get('minCount'), votes=get('votes');
+  if(![score,minCount,votes].every(x=>x.value && x.validity.valid))return;
+  const rows=data.filter(r=>!get("scope").value||r[18]===get("scope").value).map(r=>({r,g:r[10]!=='已核对'?5:
+    (Number(r[2]>=+score.value && r[3]>=+minCount.value)+2*Number(r[3]>+votes.value)||4)}));
+  const totals=groups.map((_,i)=>rows.filter(x=>!i||x.g===i).length);
+  get('summary').textContent='评分或人数达标 '+(totals[1]+totals[2]+totals[3])+' 部，共 '+rows.length+' 部';
+  get('tabs').replaceChildren(...groups.map((name,i)=>{
+    const b=document.createElement('button');
+    b.textContent=name+' '+totals[i];
+    b.setAttribute('aria-pressed',group===i);
+    b.onclick=()=>{group=i;draw()};
+    return b;
+  }));
+  const key=get('sort').value;
+  const visible=rows.filter(({r,g})=>(!group||g===group)&&r[0].includes(get('query').value.trim()))
+    .sort((a,b)=>(b.r[key]??-Infinity)-(a.r[key]??-Infinity));
+  get('count').textContent=visible.length+' 部';
+  const body=document.querySelector('tbody');
+  body.replaceChildren();
+  for(const {r,g} of visible){
+    const tr=body.insertRow(), a=document.createElement('a');
+    a.href=r[14];a.target='_blank';a.rel='noopener noreferrer';a.textContent=r[0];
+    tr.insertCell().append(a);
+    for(const value of [r[18],r[1],r[2]?.toFixed(1),number(r[3]),change(r[8]),change(r[9]),r[7]?.slice(0,10),r[6]?.slice(0,10),groups[g]])
+      tr.insertCell().textContent=value??'—';
+  }
+}
+document.addEventListener('input',draw);draw();
+</script></html>

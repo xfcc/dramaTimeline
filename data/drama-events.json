@@ -2827,5 +2827,1701 @@
     ],
     "description": "平津战役进入尾声，北平和平解放，方孟敖一家面临去留。",
     "source": "https://mtmadm.tvmao.com/drama/ZCYwHy4%3D/episode/17-53"
+  },
+  {
+    "drama_id": "weidadechangzheng",
+    "event_id": "js-roc-1934-2",
+    "role": "重要情节",
+    "episodes": [
+      2
+    ],
+    "description": "广昌保卫战中，红军以堡垒对堡垒，付出惨重代价。",
+    "source": "https://www.iqiyi.com/a_tvpbj5vrrx.html"
+  },
+  {
+    "drama_id": "weidadechangzheng",
+    "event_id": "js-roc-1934-1",
+    "role": "核心事件",
+    "episodes": [
+      5
+    ],
+    "description": "中央红军架起浮桥，携带辎重渡过于都河。",
+    "source": "https://www.iqiyi.com/a_tvpbj5vrrx.html"
+  },
+  {
+    "drama_id": "weidadechangzheng",
+    "event_id": "js-roc-1935-1",
+    "role": "重要情节",
+    "episodes": [
+      17
+    ],
+    "description": "遵义会议上，与会者围绕第五次反围剿失利的原因展开争论。",
+    "source": "https://www.iqiyi.com/a_tvpbj5vrrx.html",
+    "additional_sources": [
+      "https://whlyj.sh.gov.cn/gbds/20261009/f614ad27306c4dd39fc75f9bc237c00b.html"
+    ]
+  },
+  {
+    "drama_id": "wencangmang",
+    "event_id": "js-roc-1921-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "故事从中国共产党成立之际展开。",
+    "source": "https://tv.cctv.com/2023/12/11/VIDAUkUiRzruY7MpZjVpGdAA231211.shtml",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "wencangmang",
+    "event_id": "js-roc-1924-1",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "国共两党走向合作，毛泽东参与国民革命。",
+    "source": "https://tv.cctv.com/2023/12/11/VIDAUkUiRzruY7MpZjVpGdAA231211.shtml",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "wencangmang",
+    "event_id": "js-roc-1926-1",
+    "role": "重要情节",
+    "episodes": [
+      31
+    ],
+    "description": "蒋介石致电唐生智，要求调集部队协力北伐。",
+    "source": "https://tv.cctv.com/2024/01/22/VIDEYIcSaN7ArNQLysFKxd8A240122.shtml"
+  },
+  {
+    "drama_id": "wencangmang",
+    "event_id": "js-roc-1927-1",
+    "role": "核心事件",
+    "episodes": [
+      32
+    ],
+    "description": "汪精卫在武汉决定分共，第一次国共合作破裂。",
+    "source": "https://tv.cctv.com/2024/01/23/VIDEByyRhlrm5XF4Va8cmCZD240123.shtml"
+  },
+  {
+    "drama_id": "tangminghuang",
+    "event_id": "js-tang-755-1",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "安禄山起兵，玄宗晚年的朝局急转直下。",
+    "source": "https://www.iqiyi.com/a_19rrhfx5s5.html",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "tangminghuang",
+    "event_id": "js-tang-756-2",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "西行途中，杨贵妃在马嵬坡遇难。",
+    "source": "https://www.iqiyi.com/a_19rrhfx5s5.html",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "weidadechangzheng",
+    "event_id": "js-roc-1935-2",
+    "role": "重要情节",
+    "episodes": [
+      49
+    ],
+    "description": "中央红军抵达陕北吴起镇，得知陕北根据地正在肃反。",
+    "source": "https://www.iqiyi.com/a_tvpbj5vrrx.html"
+  },
+  {
+    "drama_id": "weidadechangzheng",
+    "event_id": "js-roc-1935-3",
+    "role": "核心事件",
+    "episodes": [
+      59
+    ],
+    "description": "红二方面军抵达将台堡，三大主力完成会师。",
+    "source": "https://www.tvmao.com/kanju/XWNfZmsj/episode/19-59"
+  },
+  {
+    "drama_id": "weidadechangzheng",
+    "event_id": "js-roc-1936-1",
+    "role": "重要情节",
+    "episodes": [
+      60
+    ],
+    "description": "张学良和杨虎城发动西安事变，邀请中共方面赴西安商议。",
+    "source": "https://www.tvmao.com/kanju/XWNfZmsj/episode/19-60"
+  },
+  {
+    "drama_id": "liangjingshiwuri",
+    "event_id": "js-ming-1421-1",
+    "role": "历史背景",
+    "episodes": [
+      1
+    ],
+    "description": "开篇交代迁都北京后，金陵作为留都的由来。",
+    "source": "https://www.iqiyi.com/a_uu6qr7xu7d.html"
+  },
+  {
+    "drama_id": "fengyuchao",
+    "event_id": "js-roc-1945-1",
+    "role": "重要情节",
+    "episodes": [
+      31
+    ],
+    "description": "日本宣布无条件投降，澳门街头的人们庆祝胜利。",
+    "source": "https://www.tvmao.com/kanju/JGFiZGBz/episode/dajieju"
+  },
+  {
+    "drama_id": "fengyuchao",
+    "event_id": "js-prc-1949-1",
+    "role": "重要情节",
+    "episodes": [
+      31
+    ],
+    "description": "何贤与澳门各界人士筹备庆祝新中国成立的集会。",
+    "source": "https://www.tvmao.com/kanju/JGFiZGBz/episode/dajieju"
+  },
+  {
+    "drama_id": "chenmoderongyao",
+    "event_id": "js-roc-1949-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "国民党政权向台湾转移之际，吴石受命赴台任职。",
+    "source": "https://zh.wikipedia.org/wiki/%E6%B2%89%E9%BB%98%E7%9A%84%E8%8D%A3%E8%80%80",
+    "note": "以迁台为背景，不将吴石赴台等同于政府正式迁台。",
+    "additional_sources": [
+      "https://www.iqiyi.com/a_2gh7n3tgnyp.html"
+    ]
+  },
+  {
+    "drama_id": "dongfangshuo",
+    "event_id": "js-xihan-b134-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "汉武帝采纳董仲舒的建议，转而推崇儒学。",
+    "source": "https://bkso.baidu.com/item/%E3%80%8A%E4%B8%9C%E6%96%B9%E6%9C%94%E3%80%8B/9453818?fromModule=lemma_inlink",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "zhaojunchusai",
+    "event_id": "js-xihan-b33-1",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "王昭君离开汉宫，赴塞外与呼韩邪单于成婚。",
+    "source": "https://tv.cctv.com/2012/12/01/VIDA1354367967797878.shtml",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "muyitianxia",
+    "event_id": "js-xihan-b33-1",
+    "role": "重要情节",
+    "episodes": [
+      20
+    ],
+    "description": "匈奴提出和亲，王昭君主动请行。",
+    "source": "https://www.tvmao.com/drama/NWxYTw%3D%3D/episode/6-20"
+  },
+  {
+    "drama_id": "shaoniankangxi",
+    "event_id": "js-qing-1669-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "面对鳌拜专权，康熙谋划反击，将他擒下。",
+    "source": "https://www.tvmao.com/drama/YS4pHS0%3D",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "shaoniankangxi",
+    "event_id": "js-qing-1673-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "康熙低估藩王实力，下令撤藩，引发叛乱。",
+    "source": "https://www.tvmao.com/drama/YS4pHS0%3D",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "xunlu",
+    "event_id": "js-roc-1927-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "四一二事变后，国共合作走向破裂。",
+    "source": "https://news.enorth.com.cn/system/2012/09/24/010052811.shtml",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "xunlu",
+    "event_id": "js-roc-1927-2",
+    "role": "重要情节",
+    "episodes": [
+      3
+    ],
+    "description": "周恩来等人领导部队在南昌起义。",
+    "source": "https://www.youtube.com/watch?v=AwAIBQd2bkc"
+  },
+  {
+    "drama_id": "xunlu",
+    "event_id": "js-roc-1927-3",
+    "role": "重要情节",
+    "episodes": [
+      3
+    ],
+    "description": "毛泽东赴湖南组织秋收起义。",
+    "source": "https://www.youtube.com/watch?v=AwAIBQd2bkc"
+  },
+  {
+    "drama_id": "xunlu",
+    "event_id": "js-roc-1930-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "中原大战爆发之际，党内对革命形势有不同判断。",
+    "source": "https://news.enorth.com.cn/system/2012/09/24/010052811.shtml",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "xianshibian",
+    "event_id": "js-roc-1936-1",
+    "role": "核心事件",
+    "episodes": [
+      36
+    ],
+    "description": "宋美龄飞抵西安，围绕释放蒋介石与周恩来等人谈判。",
+    "source": "https://tv.cctv.com/2009/12/18/VIDE1355964077081105.shtml"
+  },
+  {
+    "drama_id": "jiyizhicheng",
+    "event_id": "js-roc-1937-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "七七事变打破周家在北平的生活。",
+    "source": "https://bkso.baidu.com/item/%E8%AE%B0%E5%BF%86%E4%B9%8B%E5%9F%8E/6658329?fromModule=lemma_inlink",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "xuebao",
+    "event_id": "js-roc-1937-2",
+    "role": "重要情节",
+    "episodes": [
+      8
+    ],
+    "description": "上海沦陷之际，周卫国所在部队掩护主力撤退。",
+    "source": "https://www.iqiyi.com/a_19rrj67lfl.html"
+  },
+  {
+    "drama_id": "xuebao",
+    "event_id": "js-roc-1937-4",
+    "role": "重要情节",
+    "episodes": [
+      9
+    ],
+    "description": "日军攻入南京，萧雅所在的女中也遭到侵袭。",
+    "source": "https://www.iqiyi.com/a_19rrj67lfl.html"
+  },
+  {
+    "drama_id": "pannizhe",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "抗战胜利前夕，林楠笙成为共产党员，转入新的潜伏任务。",
+    "source": "https://www.iqiyi.com/a_19rrhlr4f1.html",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "zhuifengzhe",
+    "event_id": "js-roc-1934-1",
+    "role": "历史背景",
+    "episodes": [
+      38
+    ],
+    "description": "主力红军踏上长征，魏若来在苏区的经历告一段落。",
+    "source": "https://www.iqiyi.com/a_1xtqqb80d81.html"
+  },
+  {
+    "drama_id": "haerbinyijiusisi",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "地下工作者迎来抗战胜利，结局回望战后众人的不同命运。",
+    "source": "https://www.iqiyi.com/a_pjedrvakx1.html",
+    "note": "已核对情节，集号待核。"
+  },
+  {
+    "drama_id": "chuanyueshikongdeailian2002",
+    "event_id": "js-ming-1399-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "皇位继承让皇太孙朱允炆与燕王朱棣渐行渐远。从现代误入明朝的两名女子，分别爱上叔侄两人。",
+    "source": "https://bkso.baidu.com/item/%E7%A9%BF%E8%B6%8A%E6%97%B6%E7%A9%BA%E7%9A%84%E7%88%B1%E6%81%8B/22406",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "ludingji2020",
+    "event_id": "js-qing-1669-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "清廷面对权臣、藩王与反清势力的挑战。韦小宝既是皇帝心腹，又是天地会堂主，两重身份难以两全。",
+    "source": "https://m.tvmao.com/drama/ZWRlayFg",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "xinshijie2020",
+    "event_id": "js-roc-1948-3",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "北平城中各方等待守军与解放军谈判的结果。徐天追查未婚妻遇害案，结义三兄弟却被推向不同阵营。",
+    "source": "https://m.tvmao.com/drama/YWRvJFti",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "xiaobaoyukangxi2000",
+    "event_id": "js-qing-1669-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "皇帝谋除权臣，民间反清势力仍在活动。韦小宝周旋于宫廷和江湖，两个阵营都把他当作自己人。",
+    "source": "https://www.tvzn.com/2991/juqingjieshao/159599.html",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "wulongchuangqingguan2002",
+    "event_id": "js-xihan-b91-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "巫蛊之祸后太子一脉几近覆灭。刘病已在民间长大，身世揭开后被推向皇位。",
+    "source": "https://www.tvmao.com/drama/M3BaUw%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "baqianliluyunheyue2026",
+    "event_id": "js-roc-1937-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "淞沪战场溃败后军民各奔东西。被抓去当兵的厨子受托送信，背上了旅长一家的生计。",
+    "source": "https://www.tvmao.com/drama/YmdlayNe?s=drama_home_focus",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "wodexiongdijiaoshunliu2009",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "新四军在敌后伏击日伪军。神枪手顺溜等到仇人现身，却接到了停火命令。",
+    "source": "https://www.tvmao.com/drama/UDVqWA%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "dajuezhan2021",
+    "event_id": "js-roc-1948-1",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "辽沈战役是剧中展现的历史节点。双方统帅调兵决战，前线部队的进退还取决于后方补给。",
+    "source": "https://www.tvmao.com/drama/YW8iZGNj",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "dajuezhan2021",
+    "event_id": "js-roc-1948-2",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "淮海战役是剧中展现的历史节点。双方统帅调兵决战，前线部队的进退还取决于后方补给。",
+    "source": "https://www.tvmao.com/drama/YW8iZGNj",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "dajuezhan2021",
+    "event_id": "js-roc-1948-3",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "平津战役是剧中展现的历史节点。双方统帅调兵决战，前线部队的进退还取决于后方补给。",
+    "source": "https://www.tvmao.com/drama/YW8iZGNj",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "xiaoyiduohe2009",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "日本战败，东北的日本移民家庭离散。多鹤被张家收留，孩子的出生让一家人不得不隐瞒她的身份。",
+    "source": "https://m.tvmao.com/drama/MXFTUw%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "ludingji2008",
+    "event_id": "js-qing-1669-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "清廷平定内乱，天地会在民间活动。韦小宝兼有宫廷和帮会身份，皇帝要他作出取舍。",
+    "source": "https://www.tvmao.com/drama/LCMuYSs%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "lishizhuanzhezhongdedengxiaoping2014",
+    "event_id": "js-prc-1978-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "文革结束后，国家面临教育、经济和干部政策的调整。邓小平复出，推动恢复高考和工作重心转移。",
+    "source": "https://www.tvmao.com/drama/L2MvKiU%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "sishijiuriji2014",
+    "event_id": "js-roc-1937-4",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "日军攻入南京，平民涌进教堂避难。守在教堂里的人要在搜捕中保护女学生。",
+    "source": "https://bkso.baidu.com/item/%E5%9B%9B%E5%8D%81%E4%B9%9D%E6%97%A5%C2%B7%E7%A5%AD/6297253",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "yangguifei2000",
+    "event_id": "js-tang-755-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "杨玉环由寿王妃成为贵妃，杨氏一门显赫。宫中恩宠让家人权势日盛，长安陷落后众怒转向贵妃。",
+    "source": "https://www.tvmao.com/drama/cVhQNA%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "chuhanjiaoxiong2004",
+    "event_id": "js-xihan-b202-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "秦亡后项羽分封诸侯，刘邦出汉中争天下。两人曾并肩反秦，最终在垓下决出胜负。",
+    "source": "https://m.tvmao.com/mip_drama/UTNuWQ%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "datangqingshi2002",
+    "event_id": "js-tang-626-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "玄武门之变后，唐太宗整顿朝政。高阳公主的婚事由皇帝决定，她与辩机的感情却难以割舍。",
+    "source": "https://www.tvmao.com/drama/MGxSVg%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "tangtaizonglishimin1994",
+    "event_id": "js-tang-626-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "李氏父子起兵建唐，诸子争夺储位。李世民战功日盛，与太子李建成的冲突难以调和。",
+    "source": "https://www.tvmao.com/drama/KC8eMWc%3D/playingtime",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "dongfangzhanchang2016",
+    "event_id": "js-roc-1931-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "九一八事变是剧中展现的历史节点。各方在正面战场和敌后作战，也在谈判桌上争取支持。",
+    "source": "https://www.tvmao.com/drama/Lh8vaC8%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "dongfangzhanchang2016",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "抗日战争胜利是剧中展现的历史节点。各方在正面战场和敌后作战，也在谈判桌上争取支持。",
+    "source": "https://www.tvmao.com/drama/Lh8vaC8%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "jiefang2009",
+    "event_id": "js-roc-1948-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "辽沈战役是剧中展现的历史节点。双方从争夺城市转向大兵团决战，和谈与渡江准备同时推进。",
+    "source": "https://www.tvmao.com/drama/VFIwcA%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "jiefang2009",
+    "event_id": "js-roc-1948-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "淮海战役是剧中展现的历史节点。双方从争夺城市转向大兵团决战，和谈与渡江准备同时推进。",
+    "source": "https://www.tvmao.com/drama/VFIwcA%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "jiefang2009",
+    "event_id": "js-roc-1948-3",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "平津战役是剧中展现的历史节点。双方从争夺城市转向大兵团决战，和谈与渡江准备同时推进。",
+    "source": "https://www.tvmao.com/drama/VFIwcA%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "zhenghexiaxiyang2009",
+    "event_id": "js-ming-1405-1",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "明廷派船队远航西洋。郑和要在海上应付风浪和武装冲突，回朝又要争取继续远航。",
+    "source": "https://www.tvmao.com/drama/WlgwcA%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "beiyangshuishi1992",
+    "event_id": "js-qing-1894-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "洋务派筹建北洋海军，日本海军迅速扩张。水师官兵苦练海战，临敌时却受制于军费与指挥。",
+    "source": "https://tv.sogou.com/series/orswyzlqnrqxsxzyha4tocnrwhi7hs5ozkta.html",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "jinggangshan2007",
+    "event_id": "js-roc-1927-3",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "秋收起义部队转向井冈山。毛泽东带队上山，既要立足也要争取当地武装的信任。",
+    "source": "https://www.tvmao.com/drama/WFAscg%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "riluozijincheng1998",
+    "event_id": "js-qing-1898-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "戊戌变法前后，皇帝与太后之间的矛盾加深。宫女吟儿想与未婚夫重聚，宫里的差事却让两人越走越远。",
+    "source": "https://www.tvmao.com/drama/L2gnKR8%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "juedaishuangxiong1986",
+    "event_id": "js-beisong-960-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "后周武将赵匡胤建立宋朝，南唐偏安江南。赵匡胤要统一南方，李煜却想保住江南和自己的词人生活。",
+    "source": "https://www.tvmao.com/drama/JiweNmc%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "guojiamingyun2012",
+    "event_id": "js-prc-1964-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "国家决定自主研制核武器与导弹。科研人员在外援中断、物资紧缺之际继续推进试验。",
+    "source": "https://www.tvmao.com/drama/HzNiKTI%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "kaichuangshengshi2006",
+    "event_id": "js-tang-626-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "隋朝瓦解，李唐争夺天下。李世民四处征战，回到长安还要面对兄弟之间的猜疑。",
+    "source": "https://www.tvmao.com/drama/WlA0bA%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "kangxidadi1994",
+    "event_id": "js-qing-1669-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "少年皇帝亲政，辅政大臣仍把持朝政。康熙暗中物色帮手，等待除去鳌拜的时机。",
+    "source": "https://bkso.baidu.com/item/%E5%BA%B7%E7%86%99%E5%A4%A7%E5%B8%9D/7986382?fromModule=lemma_inlink",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "huaiyinhouhanxin1991",
+    "event_id": "js-xihan-b202-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "项羽和刘邦争夺天下。韩信投奔刘邦后统兵立功，天下初定时却失去兵权。",
+    "source": "https://www.bilibili.com/video/BV1vtkKB2EUY/",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "dongbeikangrilianjun2015",
+    "event_id": "js-roc-1931-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "九一八事变后东北各地组织抗日武装。杨靖宇等人奔走联合各支队伍，在封锁中设法保存力量。",
+    "source": "https://www.tvmao.com/drama/aCwwJC4%3D/episode/14-44",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "huguojunhunchuanqi2011",
+    "event_id": "js-roc-1915-2",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "袁世凯筹划称帝，云南酝酿起兵。蔡锷受困北京，必须摆脱监视才能回到云南。",
+    "source": "https://www.juguanxi.com/series/huguojunhunchuanqi/watch.html",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "taiwanyibajiuwu2008",
+    "event_id": "js-qing-1895-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "甲午战败后清廷签约割让台湾。台湾军民筹措武器抵抗日军，来自大陆的支援却越来越少。",
+    "source": "https://jumeow.com/tv/tai-wan-yi-ba-jiu-wu",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "chuhanzhengxiong2012",
+    "event_id": "js-xihan-b202-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "反秦各军入关后重新划分势力范围。项羽有兵力优势，刘邦却不断争取对方的谋臣和将领。",
+    "source": "https://www.tvmao.com/drama/LmgmMh0%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "dasongwangchaozhaokuangyin1995",
+    "event_id": "js-beisong-960-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "后周幼主即位，禁军将领掌握重兵。赵匡胤被拥立后，开始收回昔日同袍手中的兵权。",
+    "source": "https://www.juguanxi.com/series/dasongwangchaozhaokuangyin/episodes.html",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "wangzhaojun1987",
+    "event_id": "js-xihan-b33-1",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "南匈奴单于向汉廷求亲。王昭君从宫人中应选，离开长安前往塞外。",
+    "source": "https://www.sohu.com/a/564022533_121145930",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "yuandongyinmou1996",
+    "event_id": "js-roc-1931-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "日本势力深入东北，奉系内部发生兵变。东北军将领既要处理内部分裂，又要应付日军步步进逼。",
+    "source": "https://bkso.baidu.com/item/%E8%BF%9C%E4%B8%9C%E9%98%B4%E8%B0%8B/6806450?fromModule=lemma_inlink",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "yapianzhanzhengyanyi1997",
+    "event_id": "js-qing-1839-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "虎门销烟是剧中展现的历史节点。林则徐在虎门销烟，战事爆发后主和与主战之争愈演愈烈。",
+    "source": "https://www.tvmao.com/drama/X2FvJGBi",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "yapianzhanzhengyanyi1997",
+    "event_id": "js-qing-1840-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "第一次鸦片战争爆发是剧中展现的历史节点。林则徐在虎门销烟，战事爆发后主和与主战之争愈演愈烈。",
+    "source": "https://www.tvmao.com/drama/X2FvJGBi",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "luanshiyaohou1998",
+    "event_id": "js-xijin-291-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "晋武帝去世后外戚和宗室争夺辅政权。贾南风借诸王之力清除对手，废立太子又引来兵变。",
+    "source": "https://www.juguanxi.com/series/luanshiyaohou/episodes.html",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "datangshisheng2006",
+    "event_id": "js-tang-755-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "长安由盛转衰，战乱迫使百姓离乡。杜甫一心入仕济世，流离途中却常常连家人也难以照顾。",
+    "source": "https://www.tvmao.com/drama/LmEnLB8%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "jianzhendongdu2007",
+    "event_id": "js-tang-753-1",
+    "role": "核心事件",
+    "episodes": [],
+    "description": "日本僧人来唐延请高僧赴日传戒。鉴真接连渡海失败，双目失明后仍决定再次启程。",
+    "source": "https://www.tvmao.com/drama/VVItag%3D%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "yongledadi1997",
+    "event_id": "js-ming-1399-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "明太祖立皇太孙，继位的建文帝着手削藩。燕王朱棣不愿坐等削夺兵权，从北平起兵南下。",
+    "source": "https://waptv.sogou.com/teleplay/orswyzlqnrqxsxzug4zdimbvbhj4bqgwwtz3lwy.html",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "yanzhi2016",
+    "event_id": "js-roc-1937-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "上海各方情报人员争夺日军的秘密文件。蓝胭脂偶然得到情报，从此与最亲密的朋友分属不同阵营。",
+    "source": "https://www.tvmao.com/drama/ITRnKik%3D",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "leitingzhanjiang2020",
+    "event_id": "js-roc-1948-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "王云山所部从抗日战场转战至淮海战场。独立团团长王云山与友军将领有不同的指挥习惯，却要合力守住阵地。",
+    "source": "https://www.tvmao.com/drama/I19hX2Bw",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "changshabaoweizhan2014",
+    "event_id": "js-roc-1942-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "日军沿湘北向长沙进攻，第九战区组织防御。薛岳试图诱敌深入，前线部队必须在撤退与坚守之间掌握时机。",
+    "source": "https://waptv.sogou.com/teleplay/orswyzlqnrqxsxzugi2dknztbgz2jsntwgr45qgvxu.html",
+    "note": "已核对剧情背景，代表集号待核。"
+  },
+  {
+    "drama_id": "meizhewujiang2018",
+    "event_id": "js-wudai-907-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "朱温代唐建立后梁，晋王李克用拒绝臣服，晋梁之争牵动姽婳城的行动。",
+    "source": "https://wapbaike.baidu.com/item/%E5%AA%9A%E8%80%85%E6%97%A0%E7%96%86/22120657",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "honggaoliang2014",
+    "event_id": "js-roc-1937-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "七七事变后日军进入山东，高密各方势力面对日军进犯重新作出选择。",
+    "source": "https://www.iq.com/album/%E7%BA%A2%E9%AB%98%E7%B2%B1-2014-19rrhbzf1l?lang=zh_cn",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "huajianghuzhibuliangren2016",
+    "event_id": "js-wudai-907-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "朱温灭唐称帝，李星云隐瞒唐室后人的身份行走江湖。",
+    "source": "https://wapbaike.baidu.com/item/%E7%94%BB%E6%B1%9F%E6%B9%96%E4%B9%8B%E4%B8%8D%E8%89%AF%E4%BA%BA/18862817?fromid=19505527&fromtitle=%E4%B8%8D%E8%89%AF%E4%BA%BA",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "wuhuizhuizong1996",
+    "event_id": "js-prc-1949-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "开国大典当天，肖大力在维持游行秩序时对冯静波的身份起疑。",
+    "source": "https://www.iqiyi.com/a_19rrj6vf6d.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "juzhongren2020",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "抗战胜利后沈放重回组织，兄弟二人在战后南京分属不同阵营。",
+    "source": "https://bkso.baidu.com/item/%E3%80%8A%E5%B1%80%E4%B8%AD%E4%BA%BA%E3%80%8B/23321052?fromModule=lemma_inlink",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "guangrongshidai2019",
+    "event_id": "js-roc-1948-1",
+    "role": "历史背景",
+    "episodes": [
+      1
+    ],
+    "description": "辽沈战役前夕，北平地下党员被捕，郑朝阳面临身份暴露的危险。",
+    "source": "https://www.tvmao.com/drama/Y3IgXGRh/episode"
+  },
+  {
+    "drama_id": "xingchendahai2021",
+    "event_id": "js-prc-2001-1",
+    "role": "历史背景",
+    "episodes": [
+      28
+    ],
+    "description": "中国加入世贸组织后，简爱看到了扩大外贸业务的机会。",
+    "source": "https://m.tvmao.com/mip_drama/XWRfaWsl/episode/9-28"
+  },
+  {
+    "drama_id": "badahaoxia2005",
+    "event_id": "js-nansong-1141-1",
+    "role": "历史背景",
+    "episodes": [
+      1
+    ],
+    "description": "岳飞被害后，抗金力量转入暗中活动，成为豪侠结盟的缘由。",
+    "source": "https://www.tvmao.com/drama/U1Yzag%3D%3D/episode"
+  },
+  {
+    "drama_id": "banyaoqingcheng2016",
+    "event_id": "js-qing-1900-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "八国联军攻入北京，倾城一家的命运也因这场兵乱改变。",
+    "source": "https://www.tvmao.com/drama/Lxw1Yic%3D",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "fanhua2023",
+    "event_id": "js-prc-1990-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "浦东开发让黄河路之外的土地有了新的价值，陆家嘴的变化也见证了阿宝所处的时代。",
+    "source": "https://news.shsjb.com/Article/index/aid/8183555.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "renshijian2022",
+    "event_id": "js-prc-1978-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "十一届三中全会后改革开放起步，周家兄妹的求学、工作和家庭选择随之改变。",
+    "source": "https://www.infzm.com/contents/223347?source=202&source_1=223345",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "wangpaibudui2021",
+    "event_id": "js-prc-1997-1",
+    "role": "历史背景",
+    "episodes": [
+      30
+    ],
+    "description": "江南征与战友聚餐庆祝香港回归，高粱赶来和大家会合。",
+    "source": "https://m.tvmao.com/mip_drama/KDAgLWg%3D/episode/30"
+  },
+  {
+    "drama_id": "dajiangdahe2018",
+    "event_id": "js-prc-1978-1",
+    "role": "历史背景",
+    "episodes": [
+      2
+    ],
+    "description": "十一届三中全会的消息传来，宋运辉等人开始谈论改革开放带来的机会。",
+    "source": "https://m.tvmao.com/drama/IVtoYGVv/episode/5-16"
+  },
+  {
+    "drama_id": "beishang2025",
+    "event_id": "js-prc-2008-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "剧中以北京奥运会开幕式等画面交代运河边一代人的成长经历。",
+    "source": "https://fun.youth.cn/gnzx/202503/t20250313_15880548.htm",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "shenhua2010",
+    "event_id": "js-qin-b206-2",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "项羽设宴想除掉刘邦，易小川卷入鸿门宴上的生死较量。",
+    "source": "https://ent.sina.com.cn/v/m/2010-01-03/16072832457.shtml?from=wap",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "shenhua2010",
+    "event_id": "js-qin-b210-2",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "秦始皇病逝，长生药的去向关系到易小川等人的命运。",
+    "source": "https://ent.sina.com.cn/v/m/2010-01-16/17492846050.shtml",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "nanlaibeiwang2024",
+    "event_id": "js-prc-1978-1",
+    "role": "历史背景",
+    "episodes": [
+      8
+    ],
+    "description": "人物争论时援引十一届三中全会的消息，反映铁路职工生活中的观念变化。",
+    "source": "https://www.iq.com/wiki/zh_cn/album/1zy7k70xlt9/ep-8"
+  },
+  {
+    "drama_id": "xuanyuanjianzhitianzhihen2012",
+    "event_id": "js-sui-589-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "隋灭陈后，陈国皇子陈靖仇背负复国使命，踏上寻找神器的道路。",
+    "source": "https://www.iqiyi.com/dianshiju/xujztzhzt.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "liehuojunxiao2019",
+    "event_id": "js-qing-1911-1",
+    "role": "历史背景",
+    "episodes": [
+      1
+    ],
+    "description": "开篇从辛亥革命和清政府覆亡讲起，交代谢襄入学前的政局。",
+    "source": "https://www.tvmao.com/drama/YWspXWdj/episode"
+  },
+  {
+    "drama_id": "rexuetongxing2020",
+    "event_id": "js-qing-1911-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "革命浪潮中阿易投身革命党，崇利明逐渐改变立场，参与南北和谈。",
+    "source": "https://zh.wikipedia.org/wiki/%E7%83%AD%E8%A1%80%E5%90%8C%E8%A1%8C",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "rexuetongxing2020",
+    "event_id": "js-roc-1915-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "护国战争是剧中从清末走向民国的历史节点，崇利明与同伴重新选择效忠对象。",
+    "source": "https://zh.wikipedia.org/wiki/%E7%83%AD%E8%A1%80%E5%90%8C%E8%A1%8C",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "lixiangzhaoyaozhongguo2021",
+    "event_id": "js-prc-1949-1",
+    "role": "历史背景",
+    "episodes": [
+      37
+    ],
+    "description": "播音员齐越和丁一岚在天安门前向全国直播开国大典。",
+    "source": "https://www.58tvgo.com/show/17-163632.html"
+  },
+  {
+    "drama_id": "shaonianzhangsanfeng2001",
+    "event_id": "js-nansong-1140-3",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "岳飞率军进逼朱仙镇，试图收复失地。",
+    "source": "https://www.1905.com/mdb/teleplay/1000000043/scenario/",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "shaonianzhangsanfeng2001",
+    "event_id": "js-nansong-1140-4",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "岳飞接到金牌奉命班师，武林人士赶往途中营救。",
+    "source": "https://www.1905.com/mdb/teleplay/1000000043/scenario/",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "laojiu2025",
+    "event_id": "js-prc-2008-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "北京奥运会开幕在即，街头出现五环标志，崔家人的生活也进入了二〇〇八年。",
+    "source": "https://www.tvzn.com/16886/juqingjieshao4.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "laojiuguan2019",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [
+      45
+    ],
+    "description": "陈怀海摆酒庆祝抗战胜利，请街坊喝酒，追念为抗战牺牲的人。",
+    "source": "https://www.juqingba.cn/zjuqing/72225_45.html"
+  },
+  {
+    "drama_id": "renshengzhilu2023",
+    "event_id": "js-prc-1990-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "浦东开发开放为高加林等人到上海发展提供了新的机会。",
+    "source": "https://www.sohu.com/a/658394642_121332532",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "anyeyuliming2024",
+    "event_id": "js-prc-1949-1",
+    "role": "历史背景",
+    "episodes": [
+      27
+    ],
+    "description": "敌特冒用筹备开国大典庆祝活动的名义混进仓库，林少白追查破坏计划。",
+    "source": "https://www.tvmao.com/kanju/Z2JwJlxm/episode/8-27"
+  },
+  {
+    "drama_id": "hutong2022",
+    "event_id": "js-prc-1978-1",
+    "role": "历史背景",
+    "episodes": [
+      18
+    ],
+    "description": "十一届三中全会后个体经济兴起，胡同里的居民开始尝试做生意。",
+    "source": "https://www.tvmao.com/drama/ZmolXGZf/episode/5-18"
+  },
+  {
+    "drama_id": "chuanjia2022",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "抗战胜利的消息传来，易钟秀却无法等到陆培归来。",
+    "source": "https://www.juguanxi.com/series/chuanjia/schedule.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "xiangaishinian2014",
+    "event_id": "js-prc-1997-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "香港回归之际，肖然向朋友们宣布自己要开公司。",
+    "source": "https://www.iqiyi.com/a_19rrgifoc1.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "tielihua2010",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "剧末回望抗战胜利，赵元庚多年的抗日经历也成为家人重新评价他的依据。",
+    "source": "https://wap.tvzn.com/6135/juqingjieshao/134102.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "shanhezhiying2023",
+    "event_id": "js-ming-1399-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "燕王起兵前后的权力之争牵动锦衣卫，李雾与陆铮被卷入其中。",
+    "source": "https://game.3loumao.org/364056474",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "jiangshidaozhang1995",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "日本投降后各地陆续光复，毛小方在战后的社会动荡中降伏僵尸。",
+    "source": "https://bkso.baidu.com/item/%E5%83%B5%E5%B0%B8%E9%81%93%E9%95%BF/7680058",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "baobing2023",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [
+      31
+    ],
+    "description": "日本宣布无条件投降，陈浅与钱胖子喝酒庆祝。",
+    "source": "https://www.tvmao.com/drama/ciFgZ2Nm/episode/10-31"
+  },
+  {
+    "drama_id": "wenchengchuanqi2012",
+    "event_id": "js-ming-1508-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "王守仁被贬至贵州龙场，在困境中重新思考圣人之道，形成新的治学方向。",
+    "source": "https://bkso.baidu.com/item/%E6%96%87%E6%88%90%E4%BC%A0%E5%A5%87/69705164?fromModule=lemma_inlink",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "jinhun2007",
+    "event_id": "js-prc-1997-1",
+    "role": "历史背景",
+    "episodes": [
+      42
+    ],
+    "description": "厂里为香港回归举办庆祝会，佟志在会上重遇故人。",
+    "source": "https://ent.sina.com.cn/v/m/2007-08-31/ba1697507.shtml?from=wap"
+  },
+  {
+    "drama_id": "qiuchan2020",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [
+      49
+    ],
+    "description": "日军宣布无条件投降，叶冲和战友们等到了胜利的消息。",
+    "source": "https://www.tvmao.com/drama/IWFhX2Bw/episode/dajieju"
+  },
+  {
+    "drama_id": "longzhuchuanqizhiwujiandao2017",
+    "event_id": "js-qing-1662-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "永历帝被杀后，南明旧部聚集起来谋划复国。",
+    "source": "https://wapbaike.baidu.com/item/%E9%BE%99%E7%8F%A0%E4%BC%A0%E5%A5%87%E4%B9%8B%E6%97%A0%E9%97%B4%E9%81%93/19667380?fromModule=tashuo-article_bottom-lemma",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "wodeshanyuhai2026",
+    "event_id": "js-prc-1997-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "剧中以香港回归标记方婉之等人在深圳奋斗时经历的时代变化。",
+    "source": "https://finance.sina.com.cn/wm/2026-03-19/doc-inhrpwvm8489737.shtml",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "guangrongshidai2019",
+    "event_id": "js-roc-1948-3",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "北平和平解放后，郑朝阳和同事接手城市治安，追查潜伏特务。",
+    "source": "https://media.people.com.cn/n1/2019/1029/c36148-31426525.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "qinshimingyue2015",
+    "event_id": "js-qin-b221-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "秦统一六国后，盖聂带着荆天明逃亡，各地反秦势力仍在活动。",
+    "source": "https://zh.wikipedia.org/wiki/%E7%A7%A6%E6%97%B6%E6%98%8E%E6%9C%88_%28%E7%94%B5%E8%A7%86%E5%89%A7%29",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "wujian2023",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [
+      40
+    ],
+    "description": "日本宣布无条件投降后，陆风和花向雨先后回到同一家包子店。",
+    "source": "https://www.tvmao.com/drama/W2lfZWoh/episode/dajieju"
+  },
+  {
+    "drama_id": "gegeyaochujia2002",
+    "event_id": "js-ming-1644-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "李自成攻破京城，吴三桂转向多尔衮借兵。",
+    "source": "https://bkso.baidu.com/item/%E6%A0%BC%E6%A0%BC%E8%A6%81%E5%87%BA%E5%AB%81/2830357?fromModule=lemma_inlink",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "wenchengchuanqi2012",
+    "event_id": "js-ming-1519-1",
+    "role": "重要情节",
+    "episodes": [
+      25,
+      28
+    ],
+    "description": "王守仁在途中得知宁王朱宸濠起兵，随即着手应对叛乱。",
+    "source": "https://www.yingleku.com/tvs/3019278tv/dive25.html",
+    "additional_sources": [
+      "https://www.yingleku.com/tvs/3019278tv/dive28.html"
+    ]
+  },
+  {
+    "drama_id": "qiaojiadeernu2021",
+    "event_id": "js-prc-1997-1",
+    "role": "历史背景",
+    "episodes": [
+      23
+    ],
+    "description": "镜头转到香港回归的这一年，乔家兄妹各自的工作和感情也有了变化。",
+    "source": "https://www.tvsou.com/storys/920cfcc106/"
+  },
+  {
+    "drama_id": "yanzhi2016",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [
+      45
+    ],
+    "description": "结尾跨过抗战胜利和解放战争，交代蓝胭脂后来的工作。",
+    "source": "https://www.iq.com/play/%E8%83%AD%E8%84%82-%E7%AC%AC45%E9%9B%86-19rr9982b0?lang=zh_cn"
+  },
+  {
+    "drama_id": "menghui2019",
+    "event_id": "js-qing-1722-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "康熙临终安排身后事，将江山托付给胤禛。",
+    "source": "https://zh.wikipedia.org/wiki/%E6%A2%A6%E5%9B%9E",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "hutong2022",
+    "event_id": "js-roc-1948-3",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "傅作义接受和平改编，解放军进城前夕，田枣等人面对潜伏特务的威胁。",
+    "source": "https://watch.plex.tv/zh/show/hu-tong-2/season/1",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "hutong2022",
+    "event_id": "js-prc-1949-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "开国大典临近，田枣和同伴协助排查威胁典礼安全的特务。",
+    "source": "https://watch.plex.tv/zh/show/hu-tong-2/season/1",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "longzhuchuanqizhiwujiandao2017",
+    "event_id": "js-qing-1669-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "康熙与鳌拜的矛盾公开，李易欢在擒鳌拜期间得知龙三的身份。",
+    "source": "https://m.mnw.cn/tv/guonei/1710864.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "zhimahutong2019",
+    "event_id": "js-roc-1948-3",
+    "role": "历史背景",
+    "episodes": [
+      28
+    ],
+    "description": "宝凤拿来报纸，向院里人宣读北平和平解放的消息。",
+    "source": "https://www.tvsou.com/storys/05302784cc/"
+  },
+  {
+    "drama_id": "wodeshanyuhai2026",
+    "event_id": "js-prc-1980-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "深圳经济特区的设立为方婉之南下谋生提供了新的机会。",
+    "source": "https://finance.sina.cn/2026-03-19/detail-inhrpwvm8489737.d.html?wm=3049_0015",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "leitingzhanjiang2020",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "抗战胜利后王云山率部转战，战争进入新的阶段。",
+    "source": "https://www.tvmao.com/drama/I19hX2Bw",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "qinshimingyue2015",
+    "event_id": "js-xihan-b202-1",
+    "role": "重要情节",
+    "episodes": [
+      58
+    ],
+    "description": "项羽兵败，虞姬拔剑自刎，项羽来到江边面对是否渡江的选择。",
+    "source": "https://www.tvmao.com/drama/LiweLmc%3D/episode/19-58"
+  },
+  {
+    "drama_id": "gegeyaochujia2002",
+    "event_id": "js-qing-1644-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "吴三桂向多尔衮借兵，清军入关前的局势由此改变。",
+    "source": "https://bkso.baidu.com/item/%E6%A0%BC%E6%A0%BC%E8%A6%81%E5%87%BA%E5%AB%81/2830357?fromModule=lemma_inlink",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "weizhuangzhe",
+    "event_id": "js-roc-1937-2",
+    "role": "历史背景",
+    "episodes": [
+      1
+    ],
+    "description": "开篇从淞沪会战后的上海讲起，明楼以汪伪政府官员的身份回到沦陷区开展秘密工作。",
+    "source": "https://m.tvmao.com/drama/ITZiKzA%3D/episode"
+  },
+  {
+    "drama_id": "xinshanghaitan",
+    "event_id": "js-roc-1919-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "许文强因参加五四运动被捕，出狱后孤身来到上海谋生。",
+    "source": "https://www.sohu.com/a/443883134_120954853",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "xianweijingxiadedaming",
+    "event_id": "js-ming-1581-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "黄凝道从邸报得知张居正在推行清丈，想借帅家默的丝绢税案清查金安府隐田。",
+    "source": "https://tidenews.com.cn/news.html?id=2216578",
+    "additional_sources": [
+      "https://zh.wikipedia.org/wiki/%E6%98%BE%E5%BE%AE%E9%95%9C%E4%B8%8B%E7%9A%84%E5%A4%A7%E6%98%8E%E4%B9%8B%E4%B8%9D%E7%BB%A2%E6%A1%88"
+    ],
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "yucixiaowuzuo2021",
+    "event_id": "js-tang-835-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "甘露之变中陈璎奉诏救驾遭诬，旧案成为萧瑾瑜追查父辈遭遇的线索。",
+    "source": "https://bkso.baidu.com/item/%E9%99%88%E7%92%8E/62753017?fromModule=lemma_inlink",
+    "additional_sources": [
+      "https://zh.wikipedia.org/wiki/%E5%BE%A1%E8%B5%90%E5%B0%8F%E4%BB%B5%E4%BD%9C"
+    ],
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "shengwanwu2025",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "宁绣绣和村民经历日军侵占与反抗，故事延伸到抗战胜利。",
+    "source": "https://jsnews.jschina.com.cn/jsyw/202509/t20250918_s68cb47c7e4b08690e4b7cc92.shtml",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "yinmierweida2020",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "抗战胜利后，顾耀东进入上海警局，开始接触战后的地下情报工作。",
+    "source": "https://wapbaike.baidu.com/item/%E9%9A%90%E7%A7%98%E8%80%8C%E4%BC%9F%E5%A4%A7/22454129?structureClickId=22454129&structureId=dfe13240914b5868bfb97f1b",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "binbianbushihaitanghong2020",
+    "event_id": "js-roc-1937-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "七七事变后北平沦陷，商细蕊和程凤台面对日军进城带来的变故。",
+    "source": "https://www.guanxiweb.com/GuanXiWeb/SocialGroup/ViewSubject?boardId=4&subjectId=3185",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "bailuyuan2017",
+    "event_id": "js-qing-1911-1",
+    "role": "历史背景",
+    "episodes": [
+      69
+    ],
+    "description": "白灵获救后听救命恩人讲述丈夫跟随孙中山参加辛亥革命的经历。",
+    "source": "https://m.tvmao.com/drama/IC1jLCk%3D/episode/22-69"
+  },
+  {
+    "drama_id": "yibaqing2015",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "抗战胜利后空军飞行员和眷属回到南京，朱青在战后结识郭轸。",
+    "source": "https://www.iq.com/album/%E4%B8%80%E6%8A%8A%E9%9D%92-2015-19rrhbfzq9?lang=zh_cn",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "yibaqing2015",
+    "event_id": "js-roc-1948-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "郭轸等飞行员被派往东北战场，辽沈战役改变了空军眷属的生活。",
+    "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E6%8A%8A%E9%9D%92",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "yibaqing2015",
+    "event_id": "js-roc-1949-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "国民政府迁台，幸存的空军眷属在台湾眷村重新安家。",
+    "source": "https://zh.wikipedia.org/wiki/%E4%B8%80%E6%8A%8A%E9%9D%92",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "tianxingjian2024",
+    "event_id": "js-qing-1898-2",
+    "role": "历史背景",
+    "episodes": [
+      1
+    ],
+    "description": "开篇回溯戊戌政变与光绪被囚，交代门三刀等人所处的晚清政局。",
+    "source": "https://www.tvmao.com/drama/cCNcal9l/episode"
+  },
+  {
+    "drama_id": "tianxingjian2024",
+    "event_id": "js-qing-1908-2",
+    "role": "历史背景",
+    "episodes": [
+      1
+    ],
+    "description": "剧中回顾光绪和慈禧相继去世，随后转入宣统年间的宫廷危局。",
+    "source": "https://www.tvmao.com/drama/cCNcal9l/episode"
+  },
+  {
+    "drama_id": "tianxingjian2024",
+    "event_id": "js-qing-1911-1",
+    "role": "历史背景",
+    "episodes": [
+      36
+    ],
+    "description": "武昌起义成功的消息传来，穆青在电话中说这只是一个开始。",
+    "source": "https://m.yingleku.com/tvs/3036711tv/dive36.html"
+  },
+  {
+    "drama_id": "fanrenleibaoxing2025",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [
+      20
+    ],
+    "description": "日本投降后，玉兰将保存下来的特别名录寄出，给后人追查七三一部队罪行留下线索。",
+    "source": "https://www.tvmao.com/kanju/Jl9iZGBz/episode/6-20"
+  },
+  {
+    "drama_id": "gongxun2021",
+    "event_id": "js-prc-1964-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "《黄旭华的深潜》单元第3集讲到第一颗原子弹爆炸成功后，黄旭华带着积累的研究成果继续推进核潜艇研制。",
+    "source": "https://www.12371.cn/2021/10/06/VIDE1633529702204896.shtml",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "jinguoxiaoxiongzhiyihaihaoqing2010",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "剧中通过广播传达日本宣布无条件投降的消息，刘醒和九姑娘经历的广州沦陷时期走向终结。",
+    "source": "https://zh.wikipedia.org/wiki/%E5%B7%BE%E5%B9%97%E6%A2%9F%E9%9B%84%E4%B9%8B%E7%BE%A9%E6%B5%B7%E8%B1%AA%E6%83%85",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "renshengruoruchujian2025",
+    "event_id": "js-qing-1900-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "八国联军侵入北京，慈禧携光绪出逃，梁乡等青年在国难中选择赴日求学。",
+    "source": "https://wapbaike.baidu.com/item/%E4%BA%BA%E7%94%9F%E8%8B%A5%E5%A6%82%E5%88%9D%E8%A7%81/24211057?structureClickId=24211057&structureId=5274c6266ccff9fb8a4e8369",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "renshengruoruchujian2025",
+    "event_id": "js-qing-1911-1",
+    "role": "历史背景",
+    "episodes": [
+      40
+    ],
+    "description": "武昌起义后，清廷面对革命军的进攻，梁乡试图摆脱袁世凯的控制。",
+    "source": "https://www.tvmao.com/drama/YWFgaGsk/episode/13-40"
+  },
+  {
+    "drama_id": "renshengruoruchujian2025",
+    "event_id": "js-roc-1912-1",
+    "role": "历史背景",
+    "episodes": [
+      40
+    ],
+    "description": "孙中山就任临时大总统，剧中由此交代南北政局的变化。",
+    "source": "https://www.tvmao.com/drama/YWFgaGsk/episode/13-40"
+  },
+  {
+    "drama_id": "renshengruoruchujian2025",
+    "event_id": "js-roc-1912-2",
+    "role": "历史背景",
+    "episodes": [
+      40
+    ],
+    "description": "袁世凯向清廷施压，隆裕太后面临接受退位条件的抉择。",
+    "source": "https://www.tvmao.com/drama/YWFgaGsk/episode/13-40"
+  },
+  {
+    "drama_id": "jinghuayanyun2005",
+    "event_id": "js-qing-1900-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "义和团运动和战乱迫使姚家离京避难，木兰在途中失散，与曾家结缘。",
+    "source": "https://ent.sina.com.cn/2004-11-09/0916559286.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "shuihuzhuan2011",
+    "event_id": "js-beisong-1121-1",
+    "role": "重要情节",
+    "episodes": [
+      84
+    ],
+    "description": "梁山军征讨方腊，张青与孙二娘截击方腊残部，双双战死。",
+    "source": "https://www.tvmao.com/drama/V08zcQ%3D%3D/episode/27-84"
+  },
+  {
+    "drama_id": "shenyixilaile2003",
+    "event_id": "js-qing-1898-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "戊戌变法失败后，支持维新的靖王爷受到牵连，喜来乐也面临追捕。",
+    "source": "https://bkso.baidu.com/item/%E7%A5%9E%E5%8C%BB%E5%96%9C%E6%9D%A5%E4%B9%90/2732590?fromModule=lemma_inlink",
+    "additional_sources": [
+      "https://zh.wikipedia.org/wiki/%E7%A5%9E%E5%8C%BB%E5%96%9C%E6%9D%A5%E4%B9%90"
+    ],
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "shanghaitan1980",
+    "event_id": "js-roc-1919-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "许文强在五四运动中被捕，出狱后离开北平来到上海。",
+    "source": "https://bkso.baidu.com/item/%E3%80%8A%E4%B8%8A%E6%B5%B7%E6%BB%A9%E3%80%8B/374639",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "zhanhuozhongdeqingchun2023",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [
+      36
+    ],
+    "description": "抗战胜利，程嘉树回国，流亡求学的师生迎来新的生活。",
+    "source": "https://www.tvmao.com/drama/ZmFuJl1j"
+  },
+  {
+    "drama_id": "zhanhuozhongdeqingchun2023",
+    "event_id": "js-roc-1937-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "七七事变后平津局势恶化，北大、清华、南开师生被迫南迁。",
+    "source": "https://zh.wikipedia.org/wiki/%E6%88%98%E7%81%AB%E4%B8%AD%E7%9A%84%E9%9D%92%E6%98%A5",
+    "additional_sources": [
+      "https://www.juqing001.com/orG6e/index.html"
+    ],
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "guzhou2024",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "日本宣布投降后，顾易中等人的潜伏生涯走向终点，周知非等人受到追究。",
+    "source": "https://jsgd.jiangsu.gov.cn/art/2026/7/8/art_91545_11800845.html",
+    "additional_sources": [
+      "https://www.iqiyi.com/a_1fj6iyqbfcd.html?list=1jkhvij8xhm"
+    ],
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "shengsixian2009",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "抗战胜利之际，沽宁城内仍有日军负隅顽抗，四道风等人面临最后的战斗。",
+    "source": "https://m.yunnan.cn/system/2020/08/08/030867367.shtml",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "chenghuashisinian2020",
+    "event_id": "js-ming-1449-1",
+    "role": "重要情节",
+    "episodes": [
+      40
+    ],
+    "description": "瓦剌提出送回土木堡之变中与先帝一同被俘的军士，汪植将消息禀报朝廷。",
+    "source": "https://www.tvmao.com/drama/X2VrIVtk/episode/13-40"
+  },
+  {
+    "drama_id": "chaguan2010",
+    "event_id": "js-qing-1898-2",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "戊戌变法失败，裕泰茶馆里的客人议论国事也要提防密探。",
+    "source": "https://bkso.baidu.com/item/%E8%8C%B6%E9%A6%86/4959552?fromModule=lemma_inlink",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "guidui2025",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "日本投降后，失散的东北抗联小队成员各自面对战后的生活。",
+    "source": "https://www.sohu.com/a/1027262503_122053268",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "bixuejian2000",
+    "event_id": "js-ming-1644-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "李自成率义军攻入京城，袁承志在明朝覆亡之际得知阿九的身世。",
+    "source": "https://zh.wikipedia.org/wiki/%E7%A2%A7%E8%A1%80%E5%8A%8D_%282000%E5%B9%B4%E9%9B%BB%E8%A6%96%E5%8A%87%29",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "fenghuojiaren2013",
+    "event_id": "js-roc-1926-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "佟毓婉经历北伐战争前后的政局变化，在动荡中经营实业。",
+    "source": "https://www.iqiyi.com/a_19rrgjdp51.htmlr",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "yidaixiaoxiong2014",
+    "event_id": "js-roc-1945-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "日本宣布投降后，三号监狱传来大赦的消息，何辅堂等人看到了出狱的希望。",
+    "source": "https://www.1905.com/mdb/teleplay/1000000199/scenario/",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "daqinghougong2006",
+    "event_id": "js-qing-1900-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "八国联军攻入北京时，广海带领宫人出逃。",
+    "source": "https://www.tvmao.com/drama/LmxSWA%3D%3D/episode/dajieju",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "biaomen2014",
+    "event_id": "js-qing-1911-1",
+    "role": "历史背景",
+    "episodes": [],
+    "description": "辛亥革命前后政局更迭，刘安顺和同行面对传统镖局生计的变化。",
+    "source": "https://ent.sina.cn/tv/tv/2014-12-22/detail-icesifvy0762214.d.html",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "feichanggongmin2002",
+    "event_id": "js-roc-1931-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "九一八事变后，日本方面加紧拉拢和控制溥仪。",
+    "source": "https://zh.wikipedia.org/wiki/%E9%9D%9E%E5%B8%B8%E5%85%AC%E6%B0%91",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "feichanggongmin2002",
+    "event_id": "js-roc-1932-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "溥仪在日方诱骗下前往长春，成为伪满洲国的傀儡统治者。",
+    "source": "https://zh.wikipedia.org/wiki/%E9%9D%9E%E5%B8%B8%E5%85%AC%E6%B0%91",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "feichanggongmin2002",
+    "event_id": "js-roc-1945-1",
+    "role": "重要情节",
+    "episodes": [
+      24
+    ],
+    "description": "日本宣布无条件投降，溥仪与身边人仓促出逃，婉容的处境随之改变。",
+    "source": "https://www.tvsou.com/storys/d1f5301ea0/"
+  },
+  {
+    "drama_id": "modaihuangdi1988",
+    "event_id": "js-qing-1908-2",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "光绪与慈禧相继去世，年幼的溥仪登上皇位。",
+    "source": "https://wapbaike.baidu.com/item/%E6%9C%AB%E4%BB%A3%E7%9A%87%E5%B8%9D/2331638",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "modaihuangdi1988",
+    "event_id": "js-qing-1911-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "武昌起义后革命形势发展，清廷与革命党人展开谈判。",
+    "source": "https://wapbaike.baidu.com/item/%E6%9C%AB%E4%BB%A3%E7%9A%87%E5%B8%9D/2331638",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "modaihuangdi1988",
+    "event_id": "js-roc-1932-1",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "溥仪在日本操纵下前往东北，从清朝废帝变成伪满洲国的傀儡统治者。",
+    "source": "https://wapbaike.baidu.com/item/%E6%9C%AB%E4%BB%A3%E7%9A%87%E5%B8%9D/2331638",
+    "note": "已核实剧情关联，具体集号待核。"
+  },
+  {
+    "drama_id": "modaihuangdi1988",
+    "event_id": "js-roc-1912-2",
+    "role": "重要情节",
+    "episodes": [],
+    "description": "孙中山提出清帝退位的条件，溥仪失去帝位后仍暂居紫禁城。",
+    "source": "https://wapbaike.baidu.com/item/%E6%9C%AB%E4%BB%A3%E7%9A%87%E5%B8%9D/2331638",
+    "note": "已核实剧情关联，具体集号待核。"
   }
 ]

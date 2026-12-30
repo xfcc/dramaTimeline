@@ -1,9 +1,11 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { POSTER_SIZES } from "../posters/poster-assets.mjs";
+import { publicPath } from "../../web/lib/urls.mjs";
 import { validateContent } from "../../web/lib/content.mjs";
-import { buildIndex, warnings } from "../../web/lib/timeline.mjs";
+import { buildIndex } from "../../web/lib/catalog.mjs";
+import { warnings } from "../../web/lib/timeline.mjs";
 
 const read = file => readFileSync(new URL("../../" + file, import.meta.url), "utf8");
 const dynasties = JSON.parse(read("data/dynasties.json"));
@@ -21,8 +23,15 @@ const entries = exported ? buildIndex(dynasties, dramas).flatMap(row => row.dram
 if (exported) {
   const data = name => JSON.parse(read("data/" + name + ".json"));
   const license = read("data/LICENSE-jiangshan.txt");
-  const eventLinks = data("drama-events");
-  const personLinks = data("drama-people");
+  const visible = new Set(entries.map(d => d.id));
+  const timeline = JSON.parse(read(base + "/timeline.json")).flatMap(row => row.dramas);
+  if (JSON.stringify(timeline) !== JSON.stringify(entries)) throw new Error("时间轴数据与公开剧集不一致");
+  for (const drama of dramas.filter(d => !visible.has(d.id))) {
+    const paths = [publicPath("drama", drama.id), ...POSTER_SIZES.map(s => "/posters/" + s.name + "/" + drama.id + ".webp")];
+    if (paths.some(path => existsSync(base + path))) throw new Error("导出含隐藏剧集：" + drama.title);
+  }
+  const eventLinks = data("drama-events").filter(l => visible.has(l.drama_id));
+  const personLinks = data("drama-people").filter(l => visible.has(l.drama_id));
   const events = data("events").filter(e => eventLinks.some(l => l.event_id === e.id));
   const sources = data("jiangshan-milestones").filter(s => events.some(e => e.source_id === s.id));
   const people = data("people").filter(p => personLinks.some(l => l.person_id === p.key));

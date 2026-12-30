@@ -31,9 +31,12 @@ export const dynastySchema = z
 const platforms = new Map([
   ["www.iqiyi.com", ["爱奇艺", /^\/(a|v)_[\w-]+\.html$/]],
   ["www.iq.com", ["爱奇艺国际版", /^\/(album|play)\/.+/]],
+  ["www.le.com", ["乐视视频", /^\/ptv\/vplay\/\d+\.html$/]],
+  ["hongguoduanju.com", ["红果短剧", /^\/detail$/]],
+  ["wetv.vip", ["WeTV", /^\/zh-cn\/play\/[a-z0-9]+$/]],
   ["v.qq.com", ["腾讯视频", /^\/x\/(cover|page)\/.+\.html$/]],
   ["v.youku.com", ["优酷", /^\/v_show\/id_.+/]],
-  ["tv.cctv.com", ["央视网", /^\/\d{4}\/\d{2}\/\d{2}\/VID.+\.shtml$/]],
+  ["tv.cctv.com", ["央视网", /^\/(?:\d{4}\/\d{2}\/\d{2}\/VID.+\.shtml|v\/vd\/VIDA\d+\.html)$/]],
   ["www.mgtv.com", ["芒果TV", /^\/(h|b)\/.+\.html$/]],
   ["m.yangshipin.cn", ["央视频", /^\/video$/]],
   ["w.yangshipin.cn", ["央视频", /^\/video$/]],
@@ -52,6 +55,7 @@ export const platformSchema = z.strictObject({
   const provider = platforms.get(u.hostname);
   if (!provider || provider[0] !== p.name || !provider[1].test(u.pathname)
     || u.username || u.password || u.port || p.url !== p.url.trim()) return false;
+  if (p.name === "红果短剧") return /^\d+$/.test(u.searchParams.get("series_id") ?? "");
   if (p.name === "央视频") return !!u.searchParams.get("vid");
   if (p.name === "YouTube") return !!u.searchParams.get(u.pathname === "/watch" ? "v" : "list");
   return true;

@@ -1,7 +1,7 @@
 import { readFile, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildIndex } from "../../web/lib/timeline.mjs";
+import { buildIndex } from "../../web/lib/catalog.mjs";
 import { POSTER_SIZES } from "../posters/poster-assets.mjs";
 
 // Next copies all of public/. Only publish live variants referenced by this catalog.
