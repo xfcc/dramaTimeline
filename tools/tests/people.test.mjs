@@ -39,9 +39,9 @@ test("剧集按版本绑定人物，保留剧中称呼与出场依据", () => {
     assert.deepEqual(Object.keys(l).sort(), ["character", "description", "drama_id", "person_id", "role", "sources"]);
     assert.ok(l.sources.length && l.sources.every(s => new URL(s).protocol === "https:"));
   }
-  assert.equal(new Set(links.map(l => l.drama_id)).size, 276);
-  assert.equal(new Set(links.map(l => l.person_id)).size, 161);
-  assert.equal(pairs.size, 655);
+  assert.equal(new Set(links.map(l => l.drama_id)).size, 265);
+  assert.equal(new Set(links.map(l => l.person_id)).size, 159);
+  assert.equal(pairs.size, 640);
   const notes = read("people-review-notes");
   const linked = new Set(links.map(l => l.drama_id));
   assert.equal(new Set(notes.map(r => r.drama_id)).size, notes.length);
@@ -62,6 +62,10 @@ test("异名可归一，冒名、原型与删减戏份不直接关联", () => {
   assert.ok(has("孝庄秘史","袁崇焕"));
   assert.ok(has("鹿鼎记","李自成"));
   assert.ok(has("长安的荔枝","杜甫"));
+  assert.ok(has("长安十二时辰","唐玄宗"));
+  assert.ok(!has("轩辕剑之天之痕","李渊"));
+  assert.ok(!has("楚汉传奇","陈胜"));
+  assert.ok(!has("风起洛阳","武则天"));
   assert.ok(!has("寻秦记","秦始皇"));
   assert.ok(!has("女医明妃传","于谦"));
   assert.ok(!has("苍穹之昴","李鸿章"));

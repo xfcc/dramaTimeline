@@ -11,14 +11,14 @@
 [![华夏剧典首页，春秋和战国的剧集按故事年代排列，海报下标有剧名和年代](.github/readme/timeline.png)](https://dramatimeline.vercel.app/)
 
 <!-- catalog:start -->
-目前展示 157 部电视剧，横跨 17 个历史时期。可以从剧中查到 141 位历史人物和 180 个历史事件。
+目前展示 146 部电视剧，横跨 17 个历史时期。可以从剧中查到 138 位历史人物和 180 个历史事件。
 <!-- catalog:end -->
 
 ## 看完《贞观之治》，接着看什么？
 
 [《贞观之治》](https://dramatimeline.vercel.app/dramas/zhenguanzhizhi/)讲到唐太宗去世的那一年，公元 649 年。想接着看唐宫里的权力更迭，可以选[《武则天》](https://dramatimeline.vercel.app/dramas/wuzetian/)。它从贞观十五年讲起，先带你回到唐太宗在位的最后几年，再一路讲到武则天称帝和晚年。
 
-沿着[唐朝的时间轴](https://dramatimeline.vercel.app/dynasties/tang/)再往后翻，到了景云二年（711 年），[《唐朝诡事录》](https://dramatimeline.vercel.app/dramas/tangchaoguishilu/)里的苏无名和卢凌风开始联手查案。再过 33 年，就是[《长安十二时辰》](https://dramatimeline.vercel.app/dramas/changan12shichen/)里的天宝三载。
+沿着[唐朝的时间轴](https://dramatimeline.vercel.app/dynasties/tang/)再往后翻 95 年，就到了[《长安十二时辰》](https://dramatimeline.vercel.app/dramas/changan12shichen/)里的天宝三载（744 年）。
 
 首页可以切换「正剧」和「演义」。如果还记得一部剧是哪年播出的，可以按首播年份翻一翻[剧集目录](https://dramatimeline.vercel.app/dramas/)。
 

@@ -66,10 +66,11 @@ async (page) => {
         undefined, { timeout: 3000 });
       assert(await cards.count() === size && await button(label).getAttribute("aria-pressed") === "true", label);
     }
-    const card = page.locator('[data-drama-id="tangchaoguishilu"]');
+    assert(!await page.locator('[data-drama-id="tangchaoguishilu"]').count(), "unconfirmed prince excluded");
+    const card = page.locator('[data-drama-id="changan12shichen"]');
     await card.click();
     const dialog = page.getByRole("dialog");
-    assert((await dialog.innerText()).includes("711年"), "first season date");
+    assert((await dialog.innerText()).includes("744年"), "Chang’an story date");
     await page.keyboard.press("Escape");
     await page.getByRole("dialog").waitFor({state:"hidden",timeout:2500});
     assert(await card.evaluate(el => el === document.activeElement), "focus");
@@ -79,8 +80,10 @@ async (page) => {
     await dialog.waitFor({timeout:2500});
     await page.keyboard.press("Escape");
     await page.getByRole("dialog").waitFor({state:"hidden",timeout:2500});
-    await page.waitForFunction(n => document.querySelectorAll("[data-drama-id]").length === n, romance);
-    assert(await cards.count() === romance && page.url().endsWith("#type=romance"), "restore category");
+    await page.waitForFunction(n =>
+      location.pathname === "/" && location.hash === "#type=romance" &&
+      document.querySelectorAll("[data-drama-id]").length === n,
+      romance, { timeout: 3500 });
     const mode = name => page.getByRole(["历史事件","历史人物","朝代时间轴"].includes(name) ? "link" : "button",{name,exact:true});
     await mode("历史事件").click();
     const search = page.getByRole("searchbox");
